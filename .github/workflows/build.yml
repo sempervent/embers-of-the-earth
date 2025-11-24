@@ -22,7 +22,7 @@ jobs:
             platform: macOS
     
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
       
       - name: Setup Godot
         uses: godotengine/godot-actions@v1.2.0
@@ -50,7 +50,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
       
       - name: Setup Python
         uses: actions/setup-python@v4
