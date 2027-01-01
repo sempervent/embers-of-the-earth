@@ -6,7 +6,7 @@ class_name FilePathManager
 static func get_user_data_dir() -> String:
 	## Get platform-specific user data directory
 	var os_name = OS.get_name()
-	
+
 	match os_name:
 		"Windows":
 			return OS.get_user_data_dir().path_join("EmbersOfTheEarth")
@@ -37,7 +37,7 @@ static func get_save_path(slot: int = -1) -> String:
 	## Get save file path for specific slot
 	var save_dir = get_save_directory()
 	_ensure_directory_exists(save_dir)
-	
+
 	if slot == -1:
 		return save_dir.path_join("save_auto.json")
 	else:
@@ -84,9 +84,9 @@ static func _ensure_directory_exists(path: String):
 			var parent = path.get_base_dir()
 			if not DirAccess.dir_exists_absolute(parent):
 				_ensure_directory_exists(parent)
-			
+
 			dir = DirAccess.open(path.get_base_dir())
-		
+
 		if dir:
 			var dir_name = path.get_file()
 			if not dir.dir_exists(dir_name):
@@ -103,4 +103,3 @@ static func get_feedback_path() -> String:
 	_ensure_directory_exists(feedback_dir)
 	var timestamp = Time.get_unix_time_from_system()
 	return feedback_dir.path_join("feedback_" + str(timestamp) + ".json")
-

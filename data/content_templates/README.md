@@ -7,6 +7,7 @@ Use these templates to add new content to Embers of the Earth without touching c
 ### 1. Crop Template (`crop_template.json`)
 
 **Usage:**
+
 1. Copy `crop_template.json`
 2. Rename to your crop name (e.g., `steelwheat.json`)
 3. Fill in all fields
@@ -14,6 +15,7 @@ Use these templates to add new content to Embers of the Earth without touching c
 5. Game automatically loads new crops
 
 **Key Fields:**
+
 - `name`: Unique identifier (no spaces)
 - `growth_stages`: Number of growth stages (3-7)
 - `requires`: Resources needed (array)
@@ -24,6 +26,7 @@ Use these templates to add new content to Embers of the Earth without touching c
 - `lore`: Backstory and legend
 
 **Example:**
+
 ```json
 {
   "name": "Steelwheat",
@@ -39,6 +42,7 @@ Use these templates to add new content to Embers of the Earth without touching c
 ### 2. NPC Template (`npc_template.json`)
 
 **Usage:**
+
 1. Copy `npc_template.json`
 2. Fill in NPC details
 3. Add quotes for different opinion levels
@@ -46,6 +50,7 @@ Use these templates to add new content to Embers of the Earth without touching c
 5. NPCs appear at specified settlements
 
 **Key Fields:**
+
 - `id`: Unique identifier
 - `name`: Display name
 - `faction`: Faction affiliation
@@ -57,6 +62,7 @@ Use these templates to add new content to Embers of the Earth without touching c
 ### 3. Event Template (`event_template.json`)
 
 **Usage:**
+
 1. Copy `event_template.json`
 2. Define trigger conditions
 3. Set effects
@@ -64,6 +70,7 @@ Use these templates to add new content to Embers of the Earth without touching c
 5. Place in `data/world/events/world_events.json` (add to array)
 
 **Key Fields:**
+
 - `trigger_conditions`: When event occurs (year, entropy, travel, etc.)
 - `effects`: What changes in the world
 - `rumors`: Templates for rumors generated
@@ -113,12 +120,14 @@ Use these templates to add new content to Embers of the Earth without touching c
 ## Expansion Goals
 
 ### Current Content
+
 - Crops: 4
 - NPCs: 6
 - Events: 6
 - Heirlooms: 6
 
 ### Target Content
+
 - Crops: 12
 - NPCs: 20
 - Events: 15
@@ -127,4 +136,3 @@ Use these templates to add new content to Embers of the Earth without touching c
 ---
 
 Use these templates to expand the world without touching code!
-

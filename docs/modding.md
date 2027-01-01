@@ -2,7 +2,8 @@
 
 ## Overview
 
-Embers of the Earth is designed to be moddable through JSON data files and content packs. You can modify game content without editing code.
+Embers of the Earth is designed to be moddable through JSON data files and content packs. You can modify game content
+without editing code.
 
 ## Data File Structure
 
@@ -23,6 +24,7 @@ Embers of the Earth is designed to be moddable through JSON data files and conte
 ```
 
 **Keys:**
+
 - `name`: Unique crop identifier
 - `growth_stages`: Number of growth stages
 - `requires`: Array of required resources
@@ -47,6 +49,7 @@ Embers of the Earth is designed to be moddable through JSON data files and conte
 ```
 
 **Keys:**
+
 - `name`: Unique soil identifier
 - `display_name`: Human-readable name
 - `machine_affinity_base`: Machine affinity (0.0-1.0)
@@ -87,6 +90,7 @@ Embers of the Earth is designed to be moddable through JSON data files and conte
 ```
 
 **Keys:**
+
 - `id`: Unique encounter identifier
 - `name`: Display name
 - `weight`: Encounter probability weight
@@ -189,7 +193,7 @@ Content packs allow adding/replacing assets without modifying core files.
 
 ### Pack Structure
 
-```
+```text
 assets/packs/<pack_name>/
 ├── manifest.json
 ├── sprites/
@@ -220,6 +224,7 @@ assets/packs/<pack_name>/
 ```
 
 **Keys:**
+
 - `sprites`: Dictionary mapping sprite categories to file arrays
 - `audio`: Dictionary mapping audio categories to file arrays
 - `shaders`: Array of shader file names
@@ -234,11 +239,13 @@ assets/packs/<pack_name>/
 ### Hot-Reloading
 
 Use dev console command (if implemented):
-```
+
+```text
 reload_content_packs
 ```
 
 Or call from code:
+
 ```gdscript
 var content_loader = get_tree().get_first_node_in_group("content") as ContentLoader
 content_loader.reload_packs()
@@ -249,11 +256,13 @@ content_loader.reload_packs()
 ### Common Patterns
 
 **Items Dictionary:**
+
 ```json
 {"item_id": quantity}
 ```
 
 **Effects Dictionary:**
+
 ```json
 {
   "lose_items": ["item1", "item2"],
@@ -264,6 +273,7 @@ content_loader.reload_packs()
 ```
 
 **Requirements Dictionary:**
+
 ```json
 {
   "traits": ["strong", "diplomatic"],
@@ -273,6 +283,7 @@ content_loader.reload_packs()
 ```
 
 **Choices Array:**
+
 ```json
 [
   {
@@ -324,27 +335,29 @@ Mods that change data structures may break saves:
 ## Troubleshooting
 
 **Mod not loading:**
+
 - Check JSON syntax (validate with JSON linter)
 - Verify file paths match manifest
 - Check console for errors
 
 **Assets not appearing:**
+
 - Verify asset paths in manifest
 - Check file formats (PNG, OGG, etc.)
 - Ensure assets are in correct subdirectories
 
 **Save file errors:**
+
 - Backup saves before modding
 - Check schema version compatibility
 - Clear saves if needed
 
 ## Resources
 
-- JSON Schema Validator: https://json-schema.org/
-- Godot Asset Formats: https://docs.godotengine.org/
+- JSON Schema Validator: <https://json-schema.org/>
+- Godot Asset Formats: <https://docs.godotengine.org/>
 - Game Data Files: `data/` directory
 
 ---
 
 For questions or issues, see main README.md or open an issue on GitHub.
-

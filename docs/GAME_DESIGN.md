@@ -10,7 +10,8 @@ Build: Early Access • Docs v1.0
 
 ## At a Glance
 
-**Embers of the Earth** is a post-apocalyptic steampunk farming RPG where players manage a bloodline across generations. The core experience centers on soil memory, faction diplomacy, dual-path entropy, and legacy building.
+**Embers of the Earth** is a post-apocalyptic steampunk farming RPG where players manage a bloodline across generations.
+The core experience centers on soil memory, faction diplomacy, dual-path entropy, and legacy building.
 
 ### Core Loop
 
@@ -27,25 +28,30 @@ Build: Early Access • Docs v1.0
 
 ### 1. Soil Remembers
 
-Every tile tracks its history: crops planted, years used, mood (content → resentful → exhausted). Players must manage soil memory or face declining yields. Crop rotation, fertilization, and respecting soil preferences prevent degradation.
+Every tile tracks its history: crops planted, years used, mood (content → resentful → exhausted). Players must manage
+soil memory or face declining yields. Crop rotation, fertilization, and respecting soil preferences prevent degradation.
 
 **Player Impact**: Farming decisions have long-term consequences. Neglect soil health, and the land rebels.
 
 ### 2. Bloodline Continuity
 
-When the player character dies, control passes to a child. Traits, heirlooms, and reputation echo across generations. NPCs remember your grandfather's broken contract. Shame persists.
+When the player character dies, control passes to a child. Traits, heirlooms, and reputation echo across generations.
+NPCs remember your grandfather's broken contract. Shame persists.
 
 **Player Impact**: Every generation must live with past choices. Redemption is possible but costly.
 
 ### 3. Entropy Paths
 
-Two futures war beneath the earth: **Order** (machines, steam, steel) and **Wild** (nature, roots, pure biology). Player actions push the meter. Reach 75% on either path → ending triggers.
+Two futures war beneath the earth: **Order** (machines, steam, steel) and **Wild** (nature, roots, pure biology). Player
+actions push the meter. Reach 75% on either path → ending triggers.
 
-**Player Impact**: Farming biomechanical crops pushes Order. Favoring nature pushes Wild. The endgame depends on your path.
+**Player Impact** : Farming biomechanical crops pushes Order. Favoring nature pushes Wild. The endgame depends on your
+path.
 
 ### 4. Barter Diplomacy
 
-Marriages seal faction alliances. Contracts include dowries, obligations (tribute, apprenticeship), and benefits (tech, seeds, protection). Break a contract → shame echoes. Honor obligations → reputation grows.
+Marriages seal faction alliances. Contracts include dowries, obligations (tribute, apprenticeship), and benefits (tech,
+seeds, protection). Break a contract → shame echoes. Honor obligations → reputation grows.
 
 **Player Impact**: Diplomacy is permanent. Choose factions carefully.
 
@@ -67,6 +73,7 @@ Marriages seal faction alliances. Contracts include dowries, obligations (tribut
 **Goal**: Establish the farm, learn systems, survive first winter
 
 **Activities**:
+
 - Plant first crops
 - Learn soil types and memory
 - Visit nearest settlement
@@ -79,6 +86,7 @@ Marriages seal faction alliances. Contracts include dowries, obligations (tribut
 **Goal**: Build production capacity, establish faction relationships
 
 **Activities**:
+
 - Place first building (boiler, mill)
 - Arrange first marriage
 - Expand crop variety
@@ -91,6 +99,7 @@ Marriages seal faction alliances. Contracts include dowries, obligations (tribut
 **Goal**: Build legacy, pass to second generation
 
 **Activities**:
+
 - Multiple marriages
 - Production chains (input → output)
 - Long-distance trade
@@ -103,6 +112,7 @@ Marriages seal faction alliances. Contracts include dowries, obligations (tribut
 **Goal**: Commit to Order or Wild, shape the ending
 
 **Activities**:
+
 - Build advanced buildings (machine path) or nurture pure soil (wild path)
 - Major faction decisions
 - Entropy events trigger
@@ -115,6 +125,7 @@ Marriages seal faction alliances. Contracts include dowries, obligations (tribut
 **Goal**: Reach ending, see the consequences
 
 **Activities**:
+
 - Final entropy push (>75%)
 - Complete family obligations
 - Witness ending (Order/Wild/Extinction)
@@ -147,18 +158,21 @@ Marriages seal faction alliances. Contracts include dowries, obligations (tribut
 ## Player Goals Per Generation
 
 ### Generation 1: Survival
+
 - Survive first winter
 - Establish farm
 - First marriage
 - Build basic production
 
 ### Generation 2: Growth
+
 - Expand production
 - Multiple marriages
 - Faction relationships
 - Soil memory management
 
 ### Generation 3+: Legacy
+
 - Shape entropy path
 - Honor/break family obligations
 - Build reputation or accept shame
@@ -170,35 +184,42 @@ Marriages seal faction alliances. Contracts include dowries, obligations (tribut
 
 ### Hostile But Fair
 
-The world challenges players but never cheats. Death probabilities increase with age (realistic). Resource costs are transparent. RNG exists but is weighted toward interesting outcomes.
+The world challenges players but never cheats. Death probabilities increase with age (realistic). Resource costs are
+transparent. RNG exists but is weighted toward interesting outcomes.
 
 ### Story > Grind
 
-Progression comes from choices, not repetition. Titles earned through milestones (harvest 200 crops), not XP. Stat gains from actions, not grinding.
+Progression comes from choices, not repetition. Titles earned through milestones (harvest 200 crops), not XP. Stat gains
+from actions, not grinding.
 
 ### Consequences Matter
 
-Every choice echoes. Plant the same crop repeatedly → soil resents. Break a contract → faction remembers. Push entropy hard → ending triggers early.
+Every choice echoes. Plant the same crop repeatedly → soil resents. Break a contract → faction remembers. Push entropy
+hard → ending triggers early.
 
 ### Emergent Narrative
 
-No scripted story. The story emerges from player choices, NPC memories, rumors, and world events. Each playthrough tells a different tale.
+No scripted story. The story emerges from player choices, NPC memories, rumors, and world events. Each playthrough tells
+a different tale.
 
 ---
 
 ## Balance Levers
 
 ### Economy
+
 - **Crop yields**: Base output + soil mood modifier + soilcraft stat
 - **Trade prices**: Base price × faction reputation modifier
 - **Travel costs**: Days × food/fuel consumption
 
 ### Time
+
 - **Day advancement**: Manual (player clicks "Advance Day")
 - **Year length**: 120 days (4 seasons × 30 days)
 - **Aging**: 1 year per year (duh)
 
 ### Difficulty
+
 - **Death probability**: 1% base + (age - 43) × 2% + injuries × 5%
 - **Encounter rate**: Configurable (default 30% per travel day)
 - **Weather frequency**: 10-20% chance per year for major events
@@ -225,5 +246,5 @@ No scripted story. The story emerges from player choices, NPC memories, rumors, 
 
 **Cross-References:**
 
-- [Lore Bible](LORE_BIBLE.md) • [Systems](../SYSTEMS/farming_system.md) • [Player Guide](PLAYER_GUIDE/getting_started.md) • [Technical](TECHNICAL/architecture_overview.md)
-
+- [Lore Bible](LORE_BIBLE.md) • [Systems](../SYSTEMS/farming_system.md) • [Player
+  Guide](PLAYER_GUIDE/getting_started.md) • [Technical](TECHNICAL/architecture_overview.md)

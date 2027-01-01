@@ -4,20 +4,27 @@
 
 Build: Early Access • Docs v1.0
 
-> *"The earth remembers. Every seed planted, every harvest taken. The machine-god sleeps beneath, but the soil holds our history." — First Farmer's Letter*
+> *"The earth remembers. Every seed planted, every harvest taken. The machine-god sleeps beneath, but the soil holds our
+history." — First Farmer's Letter*
 
 ---
 
 ## At a Glance
 
-**Embers of the Earth** is a post-apocalyptic steampunk farming RPG with generational bloodlines, soil memory, faction diplomacy, and dual-path endings. This documentation serves as both a field manual for players and a technical reference for contributors.
+**Embers of the Earth** is a post-apocalyptic steampunk farming RPG with generational bloodlines, soil memory, faction
+diplomacy, and dual-path endings. This documentation serves as both a field manual for players and a technical reference
+for contributors.
 
 ### Project Pillars
 
-- **Soil Remembers**: Every tile tracks its history. Monoculture abuse yields resentment; crop rotation fosters content soil. The land learns your patterns.
-- **Bloodline Continuity**: When you die, control passes to an heir. Traits, heirlooms, and shame echo across generations.
-- **Entropy Paths**: Two futures war beneath the earth. Order (machines, steam, steel) or Wild (nature, roots, pure soil). Your choices push the meter.
-- **Barter Diplomacy**: Marriages seal faction alliances. Reputation affects prices. NPCs remember broken contracts for generations.
+- **Soil Remembers** : Every tile tracks its history. Monoculture abuse yields resentment; crop rotation fosters content
+  soil. The land learns your patterns.
+- **Bloodline Continuity** : When you die, control passes to an heir. Traits, heirlooms, and shame echo across
+  generations.
+- **Entropy Paths** : Two futures war beneath the earth. Order (machines, steam, steel) or Wild (nature, roots, pure
+  soil). Your choices push the meter.
+- **Barter Diplomacy** : Marriages seal faction alliances. Reputation affects prices. NPCs remember broken contracts for
+  generations.
 
 ---
 
@@ -59,7 +66,7 @@ Build: Early Access • Docs v1.0
 
 ## What's in This Repository
 
-```
+```text
 embers-of-the-earth/
 ├── scripts/          # GDScript game logic (50+ files)
 ├── scenes/           # Godot scene files
@@ -89,16 +96,19 @@ embers-of-the-earth/
 ## Recommended Reading Path
 
 ### New Players
+
 1. **[Getting Started](PLAYER_GUIDE/getting_started.md)** — First session guide
 2. **[Survival Guide](PLAYER_GUIDE/survival_guide.md)** — Essential mechanics
 3. **[Lore Bible](LORE_BIBLE.md)** — Understand the world
 
 ### Returning Players
+
 1. **[Lineage & Heirs](PLAYER_GUIDE/lineage_and_heirs.md)** — Generational mechanics
 2. **[Travel & Trade](PLAYER_GUIDE/travel_and_trade.md)** — Settlement strategies
 3. **[Marriage & Factions](PLAYER_GUIDE/marriage_and_factions.md)** — Alliance building
 
 ### Contributors & Modders
+
 1. **[Game Design](GAME_DESIGN.md)** — Design philosophy
 2. **[Modding Guide](TECHNICAL/modding_guide.md)** — How to add content
 3. **[Content Pipelines](TECHNICAL/content_pipelines.md)** — Data formats
@@ -110,7 +120,8 @@ embers-of-the-earth/
 
 ### In-Game Feedback
 
-Press **ESC** → "Send Feedback" to report bugs, suggest features, or share your experience. The feedback system captures screenshots and game state automatically.
+Press **ESC** → "Send Feedback" to report bugs, suggest features, or share your experience. The feedback system captures
+screenshots and game state automatically.
 
 ### Playtesting
 
@@ -133,16 +144,19 @@ Current version: **v0.1.0 (Early Access)**
 ## Quick Links
 
 **Player Resources:**
+
 - [Getting Started](PLAYER_GUIDE/getting_started.md)
 - [Survival Guide](PLAYER_GUIDE/survival_guide.md)
 - [Lore Bible](LORE_BIBLE.md)
 
 **Technical Resources:**
+
 - [Architecture Overview](TECHNICAL/architecture_overview.md)
 - [Modding Guide](TECHNICAL/modding_guide.md)
 - [Systems Documentation](SYSTEMS/)
 
 **Design Resources:**
+
 - [Game Design](GAME_DESIGN.md)
 - [Art Direction](AUDIO_VISUAL/art_direction.md)
 - [Procedural Music](AUDIO_VISUAL/procedural_music.md)
@@ -151,5 +165,5 @@ Current version: **v0.1.0 (Early Access)**
 
 **Cross-References:**
 
-- [Game Design](GAME_DESIGN.md) • [Lore Bible](LORE_BIBLE.md) • [Systems](../SYSTEMS/farming_system.md) • [Player Guide](PLAYER_GUIDE/getting_started.md) • [Technical](TECHNICAL/architecture_overview.md)
-
+- [Game Design](GAME_DESIGN.md) • [Lore Bible](LORE_BIBLE.md) • [Systems](../SYSTEMS/farming_system.md) • [Player
+  Guide](PLAYER_GUIDE/getting_started.md) • [Technical](TECHNICAL/architecture_overview.md)

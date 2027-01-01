@@ -32,12 +32,12 @@ func place_building(building_id: String, position: Vector2) -> bool:
 	var definition = _get_building_definition(building_id)
 	if definition.is_empty():
 		return false
-	
+
 	# Check if player can afford it
 	var cost = definition.get("cost", {})
 	if not player:
 		return false
-	
+
 	var inventory = player.get_inventory()
 	for item in cost:
 		var required = cost[item]
@@ -45,11 +45,11 @@ func place_building(building_id: String, position: Vector2) -> bool:
 		if available < required:
 			push_warning("Cannot afford building! Need " + str(required) + " " + item)
 			return false
-	
+
 	# Pay cost
 	for item in cost:
 		player.remove_item(item, cost[item])
-	
+
 	# Create building
 	var building_data = {
 		"id": building_id,
@@ -59,10 +59,10 @@ func place_building(building_id: String, position: Vector2) -> bool:
 		"time_remaining": 0,
 		"queue": []
 	}
-	
+
 	buildings[building_id] = building_data
 	production_queues[building_id] = []
-	
+
 	production_started.emit(building_id, "placed")
 	return true
 
@@ -71,31 +71,31 @@ func start_production(building_id: String, recipe_name: String) -> bool:
 	var building = buildings.get(building_id)
 	if not building:
 		return false
-	
+
 	var recipe = _get_recipe(recipe_name, building_id)
 	if recipe.is_empty():
 		return false
-	
+
 	# Check if inputs are available
 	var inputs = recipe.get("in", {})
 	var inventory = player.get_inventory()
-	
+
 	for item in inputs:
 		var required = inputs[item]
 		var available = inventory.get(item, 0)
 		if available < required:
 			push_warning("Not enough " + item + "! Need " + str(required))
 			return false
-	
+
 	# Consume inputs
 	for item in inputs:
 		player.remove_item(item, inputs[item])
-	
+
 	# Start production
 	var production_time = recipe.get("time", 1)
 	building["current_recipe"] = recipe
 	building["time_remaining"] = production_time
-	
+
 	production_started.emit(building_id, recipe_name)
 	return true
 
@@ -104,15 +104,15 @@ func queue_recipe(building_id: String, recipe_name: String) -> bool:
 	var building = buildings.get(building_id)
 	if not building:
 		return false
-	
+
 	var recipe = _get_recipe(recipe_name, building_id)
 	if recipe.is_empty():
 		return false
-	
+
 	# Add to queue
 	if not production_queues.has(building_id):
 		production_queues[building_id] = []
-	
+
 	production_queues[building_id].append(recipe)
 	return true
 
@@ -120,30 +120,30 @@ func process_day():
 	## Process all production buildings for one day
 	for building_id in buildings:
 		var building = buildings[building_id]
-		
+
 		if building["current_recipe"] == null:
 			# Try to start next queued recipe
 			var queue = production_queues.get(building_id, [])
 			if not queue.is_empty():
 				var recipe = queue.pop_front()
-				
+
 				# Check if inputs available
 				var inputs = recipe.get("in", {})
 				var inventory = player.get_inventory()
 				var can_start = true
-				
+
 				for item in inputs:
 					var required = inputs[item]
 					var available = inventory.get(item, 0)
 					if available < required:
 						can_start = false
 						break
-				
+
 				if can_start:
 					# Consume inputs
 					for item in inputs:
 						player.remove_item(item, inputs[item])
-					
+
 					# Start production
 					var production_time = recipe.get("time", 1)
 					building["current_recipe"] = recipe
@@ -151,18 +151,18 @@ func process_day():
 		else:
 			# Process current recipe
 			building["time_remaining"] = building.get("time_remaining", 0) - 1
-			
+
 			if building["time_remaining"] <= 0:
 				# Production complete
 				var recipe = building["current_recipe"]
 				var outputs = recipe.get("out", {})
-				
+
 				# Add outputs to inventory
 				for item in outputs:
 					player.add_item(item, outputs[item])
-				
+
 				production_completed.emit(building_id, outputs)
-				
+
 				# Clear current recipe
 				building["current_recipe"] = null
 				building["time_remaining"] = 0
@@ -193,11 +193,11 @@ func get_production_data() -> Dictionary:
 		"buildings": {},
 		"queues": {}
 	}
-	
+
 	for building_id in buildings:
 		data["buildings"][building_id] = buildings[building_id].duplicate()
 		data["queues"][building_id] = production_queues.get(building_id, []).duplicate()
-	
+
 	return data
 
 func load_production_data(data: Dictionary):
@@ -206,4 +206,3 @@ func load_production_data(data: Dictionary):
 		buildings = data.get("buildings", {})
 	if data.has("queues"):
 		production_queues = data.get("queues", {})
-

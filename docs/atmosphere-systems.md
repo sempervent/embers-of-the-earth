@@ -24,6 +24,7 @@ All atmosphere systems are managed by `AtmosphereManager`, which:
 ### `ProceduralMusic.gd`
 
 Generates adaptive music using:
+
 - **Markov Chain Chord Progressions** - Western minor pentatonic, Dorian modes
 - **Dynamic Layering** - Instruments add/remove based on conditions
 - **Conditional Changes** - Music adapts to gameplay state
@@ -50,6 +51,7 @@ Generates adaptive music using:
 ### Chord Progression Generation
 
 Uses Markov chains with transitions:
+
 - `i` → `iv`, `v`, `i`, `vi` (Minor tonic)
 - `iv` → `i`, `v`, `vi` (Subdominant)
 - `v` → `i`, `vi`, `iv` (Dominant)
@@ -70,6 +72,7 @@ Manages continuous environmental sounds:
 ### Dynamic Mixing
 
 Sounds layer based on:
+
 - **Time of Day**: Crickets at night
 - **Weather**: Wind strength affects volume
 - **Steam Activity**: Hissing when active
@@ -102,6 +105,7 @@ Procedural weather with visual and audio effects.
 ### Integration
 
 Weather affects:
+
 - Music (dust storm → tense music)
 - Ambient sounds (wind volume)
 - Visual effects (particles, lighting)
@@ -115,7 +119,7 @@ Handles all visual atmosphere:
 
 ### Effects
 
-- **Post-Processing**: 
+- **Post-Processing**:
   - Canvas modulate (color grading)
   - Vignette (dark edges)
   - Dust overlay (color tint)
@@ -137,6 +141,7 @@ Handles all visual atmosphere:
 ### Time of Day Modulation
 
 Canvas modulate adjusts by time:
+
 - **Morning**: Warm (1.0, 0.95, 0.9)
 - **Noon**: Bright (1.0, 1.0, 0.95)
 - **Evening**: Golden (0.95, 0.85, 0.8)
@@ -162,6 +167,7 @@ Procedurally generates journal entries based on gameplay:
 ### Templates
 
 Each entry type has multiple templates:
+
 ```gdscript
 "first_harvest": [
     "The first {crop} of this generation. The soil whispers {mood}. —{name}",
@@ -224,13 +230,14 @@ atmosphere_manager.journal_system.journal_entry_added.connect(
 ## Configuration
 
 All systems can be configured via:
+
 - Data files (JSON)
 - Script parameters
 - Godot project settings
 
 Modify constants in each script to adjust:
+
 - Tempo, chord progressions (music)
 - Volume levels, fade times (sound)
 - Weather probabilities, durations (weather)
 - Particle counts, colors (visual)
-

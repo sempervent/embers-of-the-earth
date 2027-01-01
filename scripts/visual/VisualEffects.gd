@@ -38,11 +38,11 @@ func _setup_post_processing():
 	canvas_modulate = CanvasModulate.new()
 	canvas_modulate.color = Color(0.9, 0.85, 0.8, 1.0)  # Slight desaturation
 	add_child(canvas_modulate)
-	
+
 	# Vignette effect (darker edges)
 	vignette_shader = preload("res://shaders/vignette.gdshader") if ResourceLoader.exists("res://shaders/vignette.gdshader") else null
 	# Would apply to a ColorRect with shader material
-	
+
 	# Dust overlay (slight color tint)
 	dust_overlay = ColorRect.new()
 	dust_overlay.color = Color(0.7, 0.6, 0.5, 0.1)  # Dusty overlay
@@ -58,12 +58,12 @@ func _setup_parallax():
 	## Setup parallax layers for background atmosphere
 	parallax_background = ParallaxBackground.new()
 	add_child(parallax_background)
-	
+
 	# Ash clouds layer
 	ash_clouds_layer = ParallaxLayer.new()
 	ash_clouds_layer.motion_scale = Vector2(0.5, 0.5)
 	parallax_background.add_child(ash_clouds_layer)
-	
+
 	# Pollen layer
 	pollen_layer = ParallaxLayer.new()
 	pollen_layer.motion_scale = Vector2(0.3, 0.3)
@@ -73,7 +73,7 @@ func _start_effects():
 	## Start continuous visual effects
 	# Start steam vents (will be positioned by farm tiles)
 	_create_steam_vent(Vector2(100, 100))
-	
+
 	# Start UI flicker
 	_start_ui_flicker()
 
@@ -82,7 +82,7 @@ func _start_ui_flicker():
 	if ui_lamp_nodes.is_empty():
 		# Find UI lamp nodes (would be tagged in UI)
 		pass
-	
+
 	# Periodic flicker
 	_trigger_ui_flicker()
 	var next_flicker = randf_range(3.0, 10.0)
@@ -103,14 +103,14 @@ func _create_steam_vent(position: Vector2):
 	particles.position = position
 	particles.emitting = true
 	particles.amount = 50
-	
+
 	var material = ParticlesMaterial.new()
 	material.gravity = Vector3(0, -30, 0)
 	material.initial_velocity_min = 20.0
 	material.initial_velocity_max = 40.0
 	material.color = Color(0.9, 0.9, 0.9, 0.7)
 	particles.process_material = material
-	
+
 	add_child(particles)
 	steam_vents.append(particles)
 
@@ -122,7 +122,7 @@ func flash_lightning():
 	flash.anchor_right = 1.0
 	flash.anchor_bottom = 1.0
 	add_child(flash)
-	
+
 	var tween = create_tween()
 	tween.tween_property(flash, "color:a", 0.0, 0.2)
 	tween.tween_callback(flash.queue_free)
@@ -157,4 +157,3 @@ func set_time_of_day_modulation(time: String):
 func add_ui_lamp(lamp_node: Control):
 	## Register a UI lamp for flicker effects
 	ui_lamp_nodes.append(lamp_node)
-

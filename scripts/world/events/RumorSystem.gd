@@ -20,15 +20,15 @@ func _ready():
 	npc_system = get_tree().get_first_node_in_group("npc_system") as NPCSystem
 	atmosphere_manager = get_tree().get_first_node_in_group("atmosphere") as AtmosphereManager
 	game_manager = GameManager.instance
-	
+
 	add_to_group("rumor_system")
 
 func generate_rumor(rumor_type: String, context: Dictionary) -> Dictionary:
 	## Generate a new rumor
 	var rumor_id = rumor_type + "_" + str(Time.get_unix_time_from_system())
-	
+
 	var rumor_text = _generate_rumor_text(rumor_type, context)
-	
+
 	var rumor: Dictionary = {
 		"id": rumor_id,
 		"type": rumor_type,
@@ -39,15 +39,15 @@ func generate_rumor(rumor_type: String, context: Dictionary) -> Dictionary:
 		"propagation_count": 0,
 		"delivered_methods": []
 	}
-	
+
 	active_rumors.append(rumor)
 	rumor_history.append(rumor.duplicate())
-	
+
 	rumor_generated.emit(rumor_id, rumor_text)
-	
+
 	# Deliver rumor immediately via random method
 	_deliver_rumor(rumor)
-	
+
 	return rumor
 
 func _generate_rumor_text(rumor_type: String, context: Dictionary) -> String:
@@ -55,14 +55,14 @@ func _generate_rumor_text(rumor_type: String, context: Dictionary) -> String:
 	var templates = _get_rumor_templates(rumor_type)
 	if templates.is_empty():
 		return "Rumors spread. Their meaning is unclear."
-	
+
 	var template = templates[randi() % templates.size()]
-	
+
 	# Replace placeholders
 	var rumor_text = template
 	for key in context:
 		rumor_text = rumor_text.replace("{" + key + "}", str(context[key]))
-	
+
 	return rumor_text
 
 func _get_rumor_templates(rumor_type: String) -> Array[String]:
@@ -111,11 +111,11 @@ func _deliver_rumor(rumor: Dictionary):
 	## Deliver rumor via random method
 	var delivery_methods = ["journal", "tavern", "market", "letter", "overheard"]
 	var method = delivery_methods[randi() % delivery_methods.size()]
-	
+
 	if rumor["delivered_methods"].has(method):
 		# Try another method
 		method = delivery_methods[randi() % delivery_methods.size()]
-	
+
 	rumor["delivered_methods"].append(method)
 	_deliver_via_method(rumor, method)
 
@@ -143,7 +143,7 @@ func _deliver_via_journal(rumor: Dictionary):
 			"year": GameManager.current_year,
 			"generation": 1
 		})
-	
+
 	rumor_delivered.emit("journal", rumor["text"])
 
 func _deliver_via_tavern(rumor: Dictionary):
@@ -155,7 +155,7 @@ func _deliver_via_tavern(rumor: Dictionary):
 		var quote = npc_system.get_npc_quote(npc_id, "rumor")
 		if quote.is_empty():
 			quote = rumor["text"]
-	
+
 	rumor_delivered.emit("tavern", rumor["text"])
 
 func _deliver_via_market(rumor: Dictionary):
@@ -177,40 +177,40 @@ func _get_random_tavern_npc() -> Dictionary:
 	## Get random NPC who might be in tavern
 	if not npc_system:
 		return {}
-	
+
 	var all_npcs = npc_system.npcs.values()
 	if all_npcs.is_empty():
 		return {}
-	
+
 	# Filter NPCs who visit taverns
 	var tavern_npcs: Array[Dictionary] = []
 	for npc in all_npcs:
 		var schedule = npc.get("schedule", {})
 		if schedule.has("evening") and schedule["evening"] == "tavern":
 			tavern_npcs.append(npc)
-	
+
 	if tavern_npcs.is_empty():
 		return all_npcs[randi() % all_npcs.size()]
-	
+
 	return tavern_npcs[randi() % tavern_npcs.size()]
 
 func process_day():
 	## Process rumor propagation and decay
 	var current_day = GameManager.current_day
 	var rumors_to_remove: Array[Dictionary] = []
-	
+
 	for rumor in active_rumors:
 		var age_days = current_day - rumor["birth_day"]
-		
+
 		# Remove old rumors
 		if age_days > RUMOR_LIFETIME_DAYS:
 			rumors_to_remove.append(rumor)
 			continue
-		
+
 		# Propagate rumor (spread to new settlements/NPCs)
 		if randf() < RUMOR_PROPAGATION_CHANCE:
 			_propagate_rumor(rumor)
-	
+
 	# Remove expired rumors
 	for rumor in rumors_to_remove:
 		active_rumors.erase(rumor)
@@ -218,15 +218,15 @@ func process_day():
 func _propagate_rumor(rumor: Dictionary):
 	## Propagate rumor to new locations/NPCs
 	rumor["propagation_count"] = rumor.get("propagation_count", 0) + 1
-	
+
 	# Deliver to a new method if available
 	var delivery_methods = ["journal", "tavern", "market", "letter", "overheard"]
 	var undelivered = []
-	
+
 	for method in delivery_methods:
 		if not rumor["delivered_methods"].has(method):
 			undelivered.append(method)
-	
+
 	if not undelivered.is_empty():
 		var method = undelivered[randi() % undelivered.size()]
 		_deliver_via_method(rumor, method)
@@ -238,4 +238,3 @@ func get_active_rumors() -> Array[Dictionary]:
 func get_rumor_history() -> Array[Dictionary]:
 	## Get full rumor history
 	return rumor_history.duplicate()
-

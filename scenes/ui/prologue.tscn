@@ -75,4 +75,3 @@ offset_bottom = -10.0
 text = "Skip"
 
 [node name="CandleAnimation" type="AnimationPlayer" parent="."]
-

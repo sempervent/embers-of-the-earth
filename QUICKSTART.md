@@ -3,11 +3,13 @@
 ## Generating Sprites
 
 1. **Install Python dependencies:**
+
    ```bash
    pip install -r tools/requirements.txt
    ```
 
 2. **Generate all sprites:**
+
    ```bash
    python tools/sprite_generator.py
    ```
@@ -79,6 +81,7 @@ for entry in entries:
 ### Adjust Weather Frequency
 
 Edit `scripts/weather/WeatherSystem.gd`:
+
 ```gdscript
 var next_change_time = randf_range(30.0, 120.0)  # Change range
 ```
@@ -86,6 +89,7 @@ var next_change_time = randf_range(30.0, 120.0)  # Change range
 ### Modify Music Tempo
 
 Edit `scripts/audio/ProceduralMusic.gd`:
+
 ```gdscript
 var tempo: float = 60.0  # Change default BPM
 ```
@@ -93,6 +97,7 @@ var tempo: float = 60.0  # Change default BPM
 ### Adjust Sprite Generation
 
 Edit `tools/sprite_generator.py`:
+
 - Change color palettes
 - Modify sprite sizes (default: 32x32)
 - Adjust mutation styles
@@ -100,21 +105,25 @@ Edit `tools/sprite_generator.py`:
 ## Troubleshooting
 
 **No sprites generated:**
+
 - Ensure Pillow is installed: `pip install Pillow`
 - Check that `data/crops.json` exists
 - Verify Python 3.8+
 
 **Atmosphere systems not loading:**
+
 - Check that `AtmosphereManager` is created in `FarmScene`
 - Verify `GameManager` is set as autoload in `project.godot`
 - Check console for errors
 
 **No journal entries:**
+
 - Ensure crops are being harvested
 - Check that `AtmosphereManager` is initialized
 - Verify journal system is connected to signals
 
 **Weather not changing:**
+
 - Weather changes every 30-120 seconds by default
 - Check `WeatherSystem._start_weather_cycle()` is called
 - Verify weather system is in scene tree
@@ -146,4 +155,3 @@ Edit `tools/sprite_generator.py`:
 ---
 
 Enjoy the atmosphere! 🌬️🎵🎨
-

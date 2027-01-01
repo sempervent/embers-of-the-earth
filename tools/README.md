@@ -11,6 +11,7 @@ pip install -r requirements.txt
 ```
 
 Requires:
+
 - Python 3.8+
 - Pillow (PIL) >= 10.0.0
 
@@ -31,6 +32,7 @@ python tools/sprite_generator.py
 ```
 
 This will:
+
 - Read crop data from `data/crops.json`
 - Generate all crop sprites with growth stages
 - Generate soil tiles for all soil types
@@ -39,7 +41,7 @@ This will:
 
 ### Output Structure
 
-```
+```text
 assets/generated/
 ├── crops/
 │   ├── ironwheat_stage_1.png
@@ -55,6 +57,7 @@ assets/generated/
 ### Customization
 
 Edit `sprite_generator.py` to:
+
 - Adjust color palettes
 - Change sprite sizes (default: 32x32)
 - Modify mutation styles
@@ -64,20 +67,23 @@ Edit `sprite_generator.py` to:
 ### Sprite Generation Features
 
 #### Crop Sprites
+
 - **Base Shapes**: Wheat, root vegetables, beans, moss
 - **Growth Stages**: Animated progression through stages
-- **Biomechanical Mutations**: 
+- **Biomechanical Mutations**:
   - Rust veins
   - Gear leaves
   - Steam pipes
   - Metal joints
 
 #### Soil Tiles
+
 - **Soil Types**: 5 types with distinct colors
 - **Memory Effects**: Cracks and wear based on usage
 - **Mechanical Elements**: Pipes for ferro_soil
 
 #### Character Sprites
+
 - **Trait-Based**: Mechanical eye, prosthetic limbs, soot stains
 - **Age Effects**: Wrinkles and weathering
 - **Generation Tracking**: Visual markers per generation
@@ -96,4 +102,3 @@ After generating sprites:
 - **Batch Variants**: Generate multiple variants per sprite
 - **Animation Frames**: Generate animation sequences
 - **Shader Integration**: Generate normal maps and effects
-

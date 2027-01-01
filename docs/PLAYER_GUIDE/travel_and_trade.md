@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"The road is dangerous. But the settlements await. Trade connects all. Rumors spread. Your legacy travels with you." — Traveler's Codex*
+> *"The road is dangerous. But the settlements await. Trade connects all. Rumors spread. Your legacy travels with you."
+— Traveler's Codex*
 
 ---
 
 ## At a Glance
 
-This guide covers overworld travel, route planning, encounters, hazards, settlements, and trade mechanics. The wasteland is dangerous. Preparation and planning save lives.
+This guide covers overworld travel, route planning, encounters, hazards, settlements, and trade mechanics. The wasteland
+is dangerous. Preparation and planning save lives.
 
 ---
 
@@ -21,6 +23,7 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 **Action**: Open map (press **M**), select destination settlement
 
 **Display**:
+
 - Distance (days of travel)
 - Food cost (per day)
 - Fuel cost (per day)
@@ -67,6 +70,7 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 **Probability**: 30% chance per travel day
 
 **Types**:
+
 - **Bandits** — Gear-masked scavengers demanding tribute
 - **Merchants** — Wandering traders offering goods
 - **Machine-Beasts** — Twisted mechanical creatures
@@ -84,6 +88,7 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 **Stat Tests**: Resolve, Diplomacy, Vigor determine outcomes
 
 **Example**:
+
 - **Pay Tribute**: Lose resources, avoid combat
 - **Flee**: Test Resolve (success = escape, fail = injury)
 - **Negotiate**: Test Diplomacy (success = reduced cost, fail = higher cost)
@@ -91,7 +96,8 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 
 **[FIELD NOTE]**
 
-*Your stats matter. High Resolve improves flee/fight success. High Diplomacy improves negotiation. High Vigor reduces injury severity.*
+*Your stats matter. High Resolve improves flee/fight success. High Diplomacy improves negotiation. High Vigor reduces
+injury severity.*
 
 ---
 
@@ -140,21 +146,25 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 ### Settlement Types
 
 **Brassford** (Fortified Trading Post):
+
 - **Faction**: Brass Guild of Machinists
 - **Economy**: Metal goods, blueprints, mechanical parts
 - **Marriage Rules**: Allows machinists, requires ironwheat tribute
 
 **Root Keepers' Grove** (Hidden Settlement):
+
 - **Faction**: Root Keepers
 - **Economy**: Bio seeds, herbs, organic fertilizer
 - **Marriage Rules**: Allows Root Keepers, requires preservation oath
 
 **Rust Gate** (Military Outpost):
+
 - **Faction**: Rusted Brotherhood
 - **Economy**: Weapons, armor, security contracts
 - **Marriage Rules**: Allows Brotherhood, requires loyalty oath
 
 **Ash Caravan Camp** (Nomadic Camp):
+
 - **Faction**: Ash Caravans
 - **Economy**: General goods, provisions, maps
 - **Marriage Rules**: Allows all factions, requires protection payment
@@ -180,6 +190,7 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 **Prices**: Base price × reputation modifier
 
 **Reputation Effects**:
+
 - Reputation >20: -10% discount
 - Reputation -20 to +20: 0% markup
 - Reputation <-20: +20% markup
@@ -193,6 +204,7 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 **Action**: Visit settlement, open trade menu
 
 **Display**:
+
 - Items available (sells)
 - Items they want (buys)
 - Player inventory
@@ -206,6 +218,7 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 **Formula**: `final_price = base_price × (1 + reputation_modifier)`
 
 **Example**:
+
 - Base price: 10
 - Reputation: 30 (friendly)
 - Modifier: -10%
@@ -216,23 +229,26 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 ### Trade Strategies
 
 **Sell Excess Crops**:
+
 - Harvest more than needed
 - Sell at settlements for metal parts
 - Buy fuel/tools with profit
 
 **Buy Low, Sell High**:
+
 - Check prices at multiple settlements
 - Buy where cheap, sell where expensive
 - Profit from price differences
 
 **Faction Reputation**:
+
 - Improve reputation for better prices
 - Trade with friendly factions first
 - Accept price markup if necessary
 
 ---
 
-## Route Planning
+## Route Planning (continued)
 
 ### Safe Routes
 
@@ -269,16 +285,19 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 ### If Encounter Goes Bad
 
 **Minor Injury** (cuts, bruises):
+
 - Continue journey (with stat penalties)
 - Treat at next settlement (if possible)
 - Rest if severe (delay journey)
 
 **Serious Injury** (serious cuts):
+
 - Return to settlement immediately
 - Visit healer (costs resources)
 - Rest 2-3 days before continuing
 
 **Heirloom Theft**:
+
 - Accept loss (can't recover)
 - Continue journey (if possible)
 - Report at settlement (generates rumor)
@@ -288,11 +307,13 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 ### If Out of Supplies Mid-Journey
 
 **Food Exhausted**:
+
 - Find nearest settlement immediately
 - Trade for food (or trade heirlooms if desperate)
 - Return home before starvation
 
 **Fuel Exhausted**:
+
 - Walk to nearest settlement (slower, consumes food)
 - Trade for fuel
 - If stuck: soft fail (wait for rescue)
@@ -302,11 +323,13 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 ### If Settlement Prices Too High
 
 **Bad Reputation**:
+
 - Complete generous deeds (improve reputation)
 - Accept markup (if necessary)
 - Trade with other settlements (if accessible)
 
 **World Event**:
+
 - Wait for event to pass (prices normalize)
 - Trade elsewhere (if possible)
 - Stockpile before events (if predictable)
@@ -316,11 +339,13 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 ### If Faction Refuses Trade
 
 **Hostile Reputation**:
+
 - Complete contracts (rebuild reputation)
 - Accept shame (if grandfather's fault)
 - Trade with other factions (if accessible)
 
 **Access Restricted**:
+
 - Acquire required heirloom (if applicable)
 - Improve faction reputation (if applicable)
 - Accept limitation (can't access)
@@ -333,7 +358,8 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 
 **Strategy**: Buy low at one settlement, sell high at another
 
-**Example**: 
+**Example**:
+
 - Buy grain at Brassford (2 gold)
 - Sell grain at Ash Caravan (3 gold)
 - Profit: 1 gold per unit
@@ -364,5 +390,5 @@ This guide covers overworld travel, route planning, encounters, hazards, settlem
 
 **Cross-References:**
 
-- [Getting Started](getting_started.md) • [Survival Guide](survival_guide.md) • [Overworld System](../SYSTEMS/overworld_and_travel.md) • [Technical](../TECHNICAL/architecture_overview.md)
-
+- [Getting Started](getting_started.md) • [Survival Guide](survival_guide.md) • [Overworld
+  System](../SYSTEMS/overworld_and_travel.md) • [Technical](../TECHNICAL/architecture_overview.md)

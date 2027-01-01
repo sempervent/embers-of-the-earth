@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"When you die, control passes to your child. Your shame becomes theirs. Your heirlooms become theirs. Your legacy becomes theirs." — Bloodline Codex*
+> *"When you die, control passes to your child. Your shame becomes theirs. Your heirlooms become theirs. Your legacy
+becomes theirs." — Bloodline Codex*
 
 ---
 
 ## At a Glance
 
-This guide covers generational succession: aging, death mechanics, heir selection, trait inheritance, heirloom passing, and legacy building. When you die, control transfers to an heir. Shame and glory echo across generations.
+This guide covers generational succession: aging, death mechanics, heir selection, trait inheritance, heirloom passing,
+and legacy building. When you die, control transfers to an heir. Shame and glory echo across generations.
 
 ---
 
@@ -39,6 +41,7 @@ This guide covers generational succession: aging, death mechanics, heir selectio
 **Hard Death**: Age + injuries + bad luck
 
 **Process**:
+
 1. Death probability calculated each year
 2. RNG roll (if death triggers)
 3. Save player state
@@ -91,6 +94,7 @@ This guide covers generational succession: aging, death mechanics, heir selectio
 **Trigger**: Marriage completes (first child born 1 year later)
 
 **Process**:
+
 1. Spouse moves to farm
 2. Child born (age 0)
 3. Child added to family tree
@@ -106,6 +110,7 @@ This guide covers generational succession: aging, death mechanics, heir selectio
 **Probability**: 70% chance per parent trait
 
 **Example**:
+
 - Parent 1: ["ironblood", "soilbound"]
 - Parent 2: ["wise", "strong"]
 - Child might inherit: ["ironblood", "wise"] or ["soilbound"] or none
@@ -119,6 +124,7 @@ This guide covers generational succession: aging, death mechanics, heir selectio
 **Calculation**: Average of both parents × 0.7 + random variation
 
 **Example**:
+
 - Parent 1: Resolve 50
 - Parent 2: Resolve 40
 - Average: 45
@@ -161,6 +167,7 @@ This guide covers generational succession: aging, death mechanics, heir selectio
 **Story Items**: Provide lore, unlock events
 
 **Example Heirlooms**:
+
 - First Farmer's Letter: +2 Soilcraft
 - Cracked Music Locket: Plays ancestral theme
 - Heirloom Seeds: +15% crop yield
@@ -171,11 +178,13 @@ This guide covers generational succession: aging, death mechanics, heir selectio
 ### Heirloom Loss
 
 **Causes**:
+
 - Bandit theft (during travel encounters)
 - World events (settlement burns, faction collapse)
 - Entropy events (machine-god tremors)
 
 **Prevention**:
+
 - Avoid risky travel routes
 - Protect heirlooms at settlements (if possible)
 - Accept loss (can't always prevent)
@@ -201,11 +210,13 @@ This guide covers generational succession: aging, death mechanics, heir selectio
 ### Family Shame
 
 **Causes**:
+
 - Grandfather broke faction contract
 - Betrayal of allies
 - Lost heirlooms
 
 **Effects**:
+
 - Faction opinions permanently negative
 - NPCs remember (memory system)
 - Reputation never fully recovers
@@ -217,11 +228,13 @@ This guide covers generational succession: aging, death mechanics, heir selectio
 ### Family Glory
 
 **Causes**:
+
 - Honored contracts for generations
 - Generous deeds to factions
 - Preserved heirlooms
 
 **Effects**:
+
 - Faction opinions permanently positive
 - NPCs remember (memory system)
 - Reputation persists across generations
@@ -236,7 +249,8 @@ This guide covers generational succession: aging, death mechanics, heir selectio
 
 **Timeline**: Arrange marriage by age 35
 
-**Reasoning**: 
+**Reasoning**:
+
 - Children born 1 year after marriage
 - Child reaches 18 at player age 53+
 - Death probability high after age 50
@@ -309,5 +323,5 @@ This guide covers generational succession: aging, death mechanics, heir selectio
 
 **Cross-References:**
 
-- [Getting Started](getting_started.md) • [Marriage & Factions](marriage_and_factions.md) • [Lineage System](../SYSTEMS/lineage_system.md) • [Technical](../TECHNICAL/architecture_overview.md)
-
+- [Getting Started](getting_started.md) • [Marriage & Factions](marriage_and_factions.md) • [Lineage
+  System](../SYSTEMS/lineage_system.md) • [Technical](../TECHNICAL/architecture_overview.md)

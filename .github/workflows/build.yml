@@ -29,8 +29,14 @@ jobs:
           godot --headless --path . --import --quit 2>&1 | tee reports/godot-import.log
           godot --headless --path . --quit-after 60 2>&1 | tee reports/godot-boot.log
           test -f project.godot
+          if grep -E -n "SCRIPT ERROR|Parse Error|Compile Error|Failed to load script" \
+            reports/godot-import.log reports/godot-boot.log; then
+            echo "Godot reported script compile or parse errors"
+            exit 1
+          fi
 
       - name: Upload Godot logs
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: godot-smoke-logs

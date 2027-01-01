@@ -46,12 +46,12 @@ func _check_milestones():
 		var event_id = event.get("id", "")
 		if triggered_events.has(event_id):
 			continue
-		
+
 		var path = event.get("path", "")
 		var threshold = event.get("threshold", 0)
-		
+
 		var level = order_level if path == "order" else wild_level
-		
+
 		if level >= threshold:
 			_trigger_event(event)
 			triggered_events.append(event_id)
@@ -63,57 +63,57 @@ func _trigger_event(event: Dictionary):
 	var effects = event.get("effects", {})
 	var name = event.get("name", "Unknown Event")
 	var description = event.get("description", "")
-	
+
 	milestone_reached.emit(event_id, path)
-	
+
 	# Apply effects
 	if effects.has("ending"):
 		var ending_type = effects.get("ending")
 		ending_triggered.emit(ending_type)
 		_trigger_ending(ending_type)
-	
+
 	if effects.has("weather"):
 		var weather_type = effects.get("weather")
 		if atmosphere_manager and atmosphere_manager.weather_system:
 			# Would set weather
 			pass
-	
+
 	if effects.has("music_layer"):
 		var layer = effects.get("music_layer")
 		if atmosphere_manager and atmosphere_manager.procedural_music:
 			# Would enable music layer
 			pass
-	
+
 	if effects.has("transform_soil"):
 		var soil_type = effects.get("transform_soil")
 		_transform_soil(soil_type)
-	
+
 	if effects.has("transform_all_soil"):
 		var soil_type = effects.get("transform_all_soil")
 		_transform_all_soil(soil_type)
-	
+
 	if effects.has("spawn_steam_vents"):
 		var count = effects.get("spawn_steam_vents")
 		_spawn_steam_vents(count)
-	
+
 	if effects.has("spawn_fungal_growth"):
 		var count = effects.get("spawn_fungal_growth")
 		_spawn_fungal_growth(count)
-	
+
 	if effects.has("crop_damage"):
 		var damage_percent = effects.get("crop_damage")
 		_damage_crops(damage_percent)
-	
+
 	if effects.has("building_damage"):
 		var damage_percent = effects.get("building_damage")
 		_damage_buildings(damage_percent)
-	
+
 	# Add journal entry
 	if atmosphere_manager and atmosphere_manager.journal_system:
 		var player_name = "Unknown"
 		if game_manager and game_manager.player:
 			player_name = game_manager.player.name
-		
+
 		atmosphere_manager.journal_system.add_entry("machine_event", {
 			"name": player_name,
 			"event": name,
@@ -126,14 +126,14 @@ func _trigger_ending(ending_type: String):
 	## Trigger ending sequence
 	# Would show ending screen, credits, etc.
 	print("ENDING TRIGGERED: " + ending_type)
-	
+
 	# Update music for ending
 	if atmosphere_manager and atmosphere_manager.procedural_music:
 		if ending_type == "order":
 			atmosphere_manager.procedural_music.update_condition("machine_awakening", true)
 		elif ending_type == "wild":
 			atmosphere_manager.procedural_music.update_condition("machine_awakening", false)
-	
+
 	# Update weather
 	if atmosphere_manager and atmosphere_manager.weather_system:
 		if ending_type == "order":
@@ -149,12 +149,12 @@ func _transform_soil(soil_type: String):
 	## Transform random tiles to new soil type
 	if not game_manager or not game_manager.farm_grid:
 		return
-	
+
 	var tiles = game_manager.farm_grid.tiles
 	var tile_list = tiles.values()
 	if tile_list.is_empty():
 		return
-	
+
 	# Transform 3-5 random tiles
 	var count = randi_range(3, 5)
 	for i in range(min(count, tile_list.size())):
@@ -166,7 +166,7 @@ func _transform_all_soil(soil_type: String):
 	## Transform all tiles to new soil type
 	if not game_manager or not game_manager.farm_grid:
 		return
-	
+
 	for tile in game_manager.farm_grid.tiles.values():
 		tile.soil_type = soil_type
 		tile._load_soil_data()
@@ -187,7 +187,7 @@ func _damage_crops(damage_percent: float):
 	## Damage crops on farm
 	if not game_manager or not game_manager.farm_grid:
 		return
-	
+
 	var tiles = game_manager.farm_grid.tiles.values()
 	for tile in tiles:
 		if tile.current_crop != "" and randf() < (damage_percent / 100.0):
@@ -200,11 +200,11 @@ func _damage_buildings(damage_percent: float):
 	## Damage buildings
 	if not game_manager:
 		return
-	
+
 	var production = get_tree().get_first_node_in_group("production") as ProductionSystem
 	if not production:
 		return
-	
+
 	var buildings = production.buildings.keys()
 	for building_id in buildings:
 		if randf() < (damage_percent / 100.0):
@@ -247,4 +247,3 @@ func load_entropy_data(data: Dictionary):
 	order_level = data.get("order_level", 0.0)
 	wild_level = data.get("wild_level", 0.0)
 	triggered_events = data.get("triggered_events", [])
-

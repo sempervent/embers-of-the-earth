@@ -5,9 +5,9 @@ The repository includes design notes for soil memory, biomechanical crops,
 settlement trade, and generational play. The current tree is an incomplete
 exhibit, not a finished game.
 
-Public exhibit: [https://sempervent.github.io/embers-of-the-earth/](https://sempervent.github.io/embers-of-the-earth/)
+Public exhibit: [<https://sempervent.github.io/embers-of-the-earth/>](https://sempervent.github.io/embers-of-the-earth/)
 
-Parent index: [https://sempervent.github.io/projects/](https://sempervent.github.io/projects/)
+Parent index: [<https://sempervent.github.io/projects/>](https://sempervent.github.io/projects/)
 
 ## Current build
 

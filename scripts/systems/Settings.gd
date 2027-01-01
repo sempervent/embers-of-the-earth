@@ -36,7 +36,7 @@ func set_setting(category: String, key: String, value):
 	## Set a setting value
 	if not settings.has(category):
 		settings[category] = {}
-	
+
 	settings[category][key] = value
 	setting_changed.emit(category + "." + key, value)
 	_apply_setting(category, key, value)
@@ -64,7 +64,7 @@ func _apply_audio_setting(key: String, value):
 	var atmosphere = get_tree().get_first_node_in_group("atmosphere") as AtmosphereManager
 	if not atmosphere:
 		return
-	
+
 	match key:
 		"master_volume":
 			AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), linear_to_db(value))
@@ -92,7 +92,7 @@ func _apply_visual_setting(key: String, value):
 	var atmosphere = get_tree().get_first_node_in_group("atmosphere") as AtmosphereManager
 	if not atmosphere:
 		return
-	
+
 	match key:
 		"particle_effects":
 			if atmosphere.visual_effects:
@@ -109,7 +109,7 @@ func _save_settings():
 	if file == null:
 		push_warning("Failed to save settings")
 		return
-	
+
 	file.store_string(JSON.stringify(settings))
 	file.close()
 
@@ -117,27 +117,26 @@ func _load_settings():
 	## Load settings from file
 	if not FileAccess.file_exists("user://settings.json"):
 		return
-	
+
 	var file = FileAccess.open("user://settings.json", FileAccess.READ)
 	if file == null:
 		return
-	
+
 	var json_string = file.get_as_text()
 	file.close()
-	
+
 	var json = JSON.new()
 	var parse_result = json.parse(json_string)
-	
+
 	if parse_result != OK:
 		push_error("Settings parse error: " + json.get_error_message())
 		return
-	
+
 	var loaded_settings = json.get_data()
-	
+
 	# Merge with defaults
 	for category in loaded_settings:
 		if settings.has(category):
 			for key in loaded_settings[category]:
 				settings[category][key] = loaded_settings[category][key]
 				_apply_setting(category, key, loaded_settings[category][key])
-

@@ -10,7 +10,8 @@ Build: Early Access • Docs v1.0
 
 ## At a Glance
 
-This guide walks you through your first seven days in Embers of the Earth. From character creation to your first harvest, you'll learn the fundamentals while establishing your legacy.
+This guide walks you through your first seven days in Embers of the Earth. From character creation to your first
+harvest, you'll learn the fundamentals while establishing your legacy.
 
 ---
 
@@ -32,6 +33,7 @@ This guide walks you through your first seven days in Embers of the Earth. From 
 #### World Impact Preview
 
 As you select traits, preview how they affect:
+
 - **Faction Opinions**: Which factions will like/hate you
 - **Soil Affinity**: Which soil types favor your playstyle
 - **NPC Memories**: Starting reputation with named characters
@@ -45,7 +47,8 @@ As you select traits, preview how they affect:
 **"First Winter Letter"** cinematic plays automatically.
 
 The letter from the First Farmer sets the tone:
-> *"The earth remembers. Every seed planted, every harvest taken. The machine-god sleeps beneath, but the soil holds our history. Tend it well."*
+> *"The earth remembers. Every seed planted, every harvest taken. The machine-god sleeps beneath, but the soil holds our
+history. Tend it well."*
 
 **No action required**: Watch the sequence, let the atmosphere sink in.
 
@@ -68,7 +71,8 @@ The letter from the First Farmer sets the tone:
 
 **[FIELD NOTE]**
 
-*Soil types have machine/nature affinity. Ferro-soil favors biomechanical crops. Pure bio-soil favors biological crops. Plant accordingly.*
+*Soil types have machine/nature affinity. Ferro-soil favors biomechanical crops. Pure bio-soil favors biological crops.
+Plant accordingly.*
 
 #### Evening: Plant Your First Crop
 
@@ -78,6 +82,7 @@ The letter from the First Farmer sets the tone:
 4. Crop planted (green sprout appears)
 
 **Check Crop Info**:
+
 - Growth stages: 4
 - Days per stage: 4
 - Total time: 16 days until harvest
@@ -101,6 +106,7 @@ The letter from the First Farmer sets the tone:
 5. **Encounter**: 30% chance for random event
 
 **If Encounter Triggers**:
+
 - Read description
 - Choose action (pay, flee, negotiate, fight)
 - Stat tests determine success/failure
@@ -108,7 +114,8 @@ The letter from the First Farmer sets the tone:
 
 **[FIELD NOTE]**
 
-*Travel encounters are choice-based, not action combat. Your stats (Resolve, Diplomacy, Vigor) determine outcomes. Choose wisely.*
+*Travel encounters are choice-based, not action combat. Your stats (Resolve, Diplomacy, Vigor) determine outcomes.
+Choose wisely.*
 
 #### Day 6: First Trade
 
@@ -138,28 +145,33 @@ The letter from the First Farmer sets the tone:
 
 ## Day 1-7 Checklist
 
-**Day 1**
+### Day 1
+
 - [ ] Character created
 - [ ] Prologue watched
 - [ ] First tile tilled
 - [ ] First crop planted
 
-**Day 2-3**
+### Day 2-3
+
 - [ ] Expanded farm (3-5 tiles tilled)
 - [ ] Planted diverse crops
 - [ ] Avoided monoculture
 
-**Day 4-5**
+### Day 4-5
+
 - [ ] First settlement visit planned
 - [ ] Traveled to Brassford
 - [ ] Encounter handled (if triggered)
 
-**Day 6**
+### Day 6
+
 - [ ] First trade completed
 - [ ] Faction reputation checked
 - [ ] Supplies acquired
 
-**Day 7**
+### Day 7
+
 - [ ] Returned to farm
 - [ ] Crops checked (growing progress)
 - [ ] Journal read
@@ -172,16 +184,19 @@ The letter from the First Farmer sets the tone:
 ### Essential Preparations
 
 **Food Stockpile**:
+
 - [ ] Store 50+ grain before winter
 - [ ] Plant winter-hardy crops (if available)
 - [ ] Trade for preserved food
 
 **Fuel Reserve**:
+
 - [ ] Stockpile 30+ fuel
 - [ ] Build steam boiler (optional but helpful)
 - [ ] Trade for coal/wood
 
 **Tools & Supplies**:
+
 - [ ] Repair tools (if damaged)
 - [ ] Stockpile metal parts (for building)
 - [ ] Acquire blueprints (if faction access)
@@ -199,7 +214,8 @@ The letter from the First Farmer sets the tone:
 
 ### If You Run Out of Food
 
-**Then**: 
+**Then**:
+
 - Travel to settlement immediately
 - Trade crops for food
 - If no crops: trade tools/heirlooms (last resort)
@@ -208,6 +224,7 @@ The letter from the First Farmer sets the tone:
 ### If You Run Out of Fuel
 
 **Then**:
+
 - Walk to nearest settlement (slower, consumes food)
 - Trade crops for fuel
 - If no settlement nearby: soft fail (stuck until rescue)
@@ -215,6 +232,7 @@ The letter from the First Farmer sets the tone:
 ### If All Crops Die
 
 **Then**:
+
 - Replant immediately (if seeds available)
 - Trade for seeds (if no seeds)
 - If no resources: accept soft fail (extinction risk)
@@ -222,6 +240,7 @@ The letter from the First Farmer sets the tone:
 ### If NPC Opinion Turns Hostile
 
 **Then**:
+
 - Check memory events (what caused the drop?)
 - Complete generous deeds to rebuild reputation
 - Accept shame if grandfather's fault (can't fully recover)
@@ -229,6 +248,7 @@ The letter from the First Farmer sets the tone:
 ### If Encounter Goes Bad
 
 **Then**:
+
 - Treat injuries at settlement (if possible)
 - Accept resource loss
 - Continue journey or return home (your choice)
@@ -240,11 +260,13 @@ The letter from the First Farmer sets the tone:
 ### Soil Memory
 
 **Each tile remembers**:
+
 - Crops planted
 - Years used
 - Mood (neutral → content → resentful → exhausted)
 
 **Effects**:
+
 - **Content**: +10% yield
 - **Resentful**: -20% yield
 - **Exhausted**: -30% yield
@@ -254,11 +276,13 @@ The letter from the First Farmer sets the tone:
 ### Biomechanical vs Biological Crops
 
 **Biomechanical** (Ironwheat, Steamroot):
+
 - Pushes **Order** entropy
 - Favors ferro-soil
 - Requires metal parts
 
 **Biological** (Pure crops):
+
 - Pushes **Wild** entropy
 - Favors pure bio-soil
 - Requires organic fertilizer
@@ -266,6 +290,7 @@ The letter from the First Farmer sets the tone:
 ### Faction Reputation
 
 **Effects**:
+
 - Trade prices
 - Marriage opportunities
 - NPC opinions
@@ -280,6 +305,7 @@ The letter from the First Farmer sets the tone:
 ## Next Steps
 
 After Day 7, continue with:
+
 - **[Survival Guide](survival_guide.md)** — Weather, injuries, winter prep
 - **[Lineage & Heirs](lineage_and_heirs.md)** — Raising children, inheritance
 - **[Travel & Trade](travel_and_trade.md)** — Routes, encounters, settlements
@@ -289,5 +315,5 @@ After Day 7, continue with:
 
 **Cross-References:**
 
-- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Farming System](../SYSTEMS/farming_system.md) • [Survival Guide](survival_guide.md) • [Technical](../TECHNICAL/architecture_overview.md)
-
+- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Farming System](../SYSTEMS/farming_system.md) •
+  [Survival Guide](survival_guide.md) • [Technical](../TECHNICAL/architecture_overview.md)

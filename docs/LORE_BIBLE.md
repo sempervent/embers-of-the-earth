@@ -10,7 +10,9 @@ Build: Early Access • Docs v1.0
 
 ## At a Glance
 
-The world of Embers of the Earth exists in a post-apocalyptic steampunk setting where machines and nature war beneath the earth. This document establishes the setting, factions, timeline, and canonical elements that shape the player's experience.
+The world of Embers of the Earth exists in a post-apocalyptic steampunk setting where machines and nature war beneath
+the earth. This document establishes the setting, factions, timeline, and canonical elements that shape the player's
+experience.
 
 ---
 
@@ -18,7 +20,8 @@ The world of Embers of the Earth exists in a post-apocalyptic steampunk setting 
 
 ### Pre-Fall Era
 
-The Old World built vast mechanical cities, steam-powered machinery, and biomechanical agriculture. The machine-god slept beneath the earth, worshipped by cults of engineers.
+The Old World built vast mechanical cities, steam-powered machinery, and biomechanical agriculture. The machine-god
+slept beneath the earth, worshipped by cults of engineers.
 
 ### The Fall (Year 0)
 
@@ -26,11 +29,13 @@ A great silence. The machines stopped. The machine-god stirred. Cities fell. Ash
 
 ### The Ash Years (Years 1-50)
 
-Survivors scattered. Some clung to machines, believing they would wake again. Others rejected metal entirely, seeking pure soil and biological crops. Settlements formed around factions.
+Survivors scattered. Some clung to machines, believing they would wake again. Others rejected metal entirely, seeking
+pure soil and biological crops. Settlements formed around factions.
 
 ### Present Day (Years 50+)
 
-The current era. Factions have stabilized. Trade routes exist. Marriages seal alliances. The machine-god still stirs. Nature pushes back. Players inhabit this fragile balance.
+The current era. Factions have stabilized. Trade routes exist. Marriages seal alliances. The machine-god still stirs.
+Nature pushes back. Players inhabit this fragile balance.
 
 ---
 
@@ -112,52 +117,52 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 ### Brassford
 
-**Type**: Fortified Trading Post  
-**Faction**: Brass Guild  
-**Location**: East of home farm  
+**Type**: Fortified Trading Post
+**Faction**: Brass Guild
+**Location**: East of home farm
 **Notable NPCs**: Old Mara (elder), Thaddeus Forgehand (smith), Tav the Tale-Teller (rumor monger)
 
-**Economy**: Metal goods, blueprints, mechanical parts  
-**Culture**: Industrial, contractual, precise  
+**Economy**: Metal goods, blueprints, mechanical parts
+**Culture**: Industrial, contractual, precise
 **Rumors**: *"Brassford's walls hum with steam. Some say the whole settlement is one great machine."*
 
 ---
 
 ### Root Keepers' Grove
 
-**Type**: Hidden Settlement  
-**Faction**: Root Keepers  
-**Location**: Deep in fungal groves  
+**Type**: Hidden Settlement
+**Faction**: Root Keepers
+**Location**: Deep in fungal groves
 **Notable NPCs**: Elara Greenthumb (elder)
 
-**Economy**: Bio seeds, herbs, organic fertilizer  
-**Culture**: Mystical, traditional, secretive  
+**Economy**: Bio seeds, herbs, organic fertilizer
+**Culture**: Mystical, traditional, secretive
 **Rumors**: *"The Grove moves. Those who find it once may never find it again."*
 
 ---
 
 ### Rust Gate
 
-**Type**: Military Outpost  
-**Faction**: Rusted Brotherhood  
-**Location**: North-east, near scrap heaps  
+**Type**: Military Outpost
+**Faction**: Rusted Brotherhood
+**Location**: North-east, near scrap heaps
 **Notable NPCs**: Captain Ironwill (commander)
 
-**Economy**: Weapons, armor, security contracts  
-**Culture**: Martial, hierarchical, honor-bound  
+**Economy**: Weapons, armor, security contracts
+**Culture**: Martial, hierarchical, honor-bound
 **Rumors**: *"Rust Gate's gates have never fallen. Some say they can't."*
 
 ---
 
 ### Ash Caravan Camp
 
-**Type**: Nomadic Camp  
-**Faction**: Ash Caravans  
-**Location**: Moves seasonally  
+**Type**: Nomadic Camp
+**Faction**: Ash Caravans
+**Location**: Moves seasonally
 **Notable NPCs**: Elysium Wander (merchant)
 
-**Economy**: General goods, provisions, maps  
-**Culture**: Nomadic, diplomatic, fluid  
+**Economy**: General goods, provisions, maps
+**Culture**: Nomadic, diplomatic, fluid
 **Rumors**: *"The Caravans have no home. The road is their settlement."*
 
 ---
@@ -168,18 +173,20 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Description**: A soil-stained letter from the first Coalroot farmer. Ink faded but words remain.
 
-**Text**: *"To whoever reads this: The earth remembers. Every seed planted, every harvest taken. The machine-god sleeps beneath, but the soil holds our history. Tend it well."*
+**Text** : *"To whoever reads this: The earth remembers. Every seed planted, every harvest taken. The machine-god sleeps
+beneath, but the soil holds our history. Tend it well."*
 
-**Effect**: +2 Soilcraft, +1 Farming bonus  
+**Effect**: +2 Soilcraft, +1 Farming bonus
 **History**: Written Year 1. Passed through every generation.
 
 ---
 
 ### Cracked Music Locket
 
-**Description**: A tarnished brass locket that plays your great-grandfather's melody when opened. Gears rusted but still turn.
+**Description** : A tarnished brass locket that plays your great-grandfather's melody when opened. Gears rusted but
+still turn.
 
-**Effect**: Plays ancestral theme. +2 Family bond.  
+**Effect**: Plays ancestral theme. +2 Family bond.
 **History**: Crafted by First Farmer's spouse. Music box mechanism preserved through generations.
 
 ---
@@ -188,7 +195,7 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Description**: Pure seeds saved from before the fall. The last untainted genetics.
 
-**Effect**: +15% crop yield, preserves soil memory  
+**Effect**: +15% crop yield, preserves soil memory
 **History**: Rescued from pre-fall seed vaults. Can be stolen by bandits.
 
 ---
@@ -197,7 +204,7 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Description**: The torn contract that broke a faction's trust. A stain on the bloodline.
 
-**Effect**: -15 faction reputation, shame trait  
+**Effect**: -15 faction reputation, shame trait
 **History**: Broken in Generation 3. Faction remembers. Shame persists.
 
 ---
@@ -206,7 +213,7 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Description**: A blueprint covered in blood stains and scorch marks. The last project before the accident.
 
-**Effect**: +3 Crafting bonus, +5 Machine affinity  
+**Effect**: +3 Crafting bonus, +5 Machine affinity
 **History**: Failed experiment from Generation 2. Warning and inspiration.
 
 ---
@@ -215,7 +222,7 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Description**: A wooden seal carved with living vines. Grants access to hidden groves.
 
-**Effect**: Access to Root Keepers' Grove, +3 Nature affinity  
+**Effect**: Access to Root Keepers' Grove, +3 Nature affinity
 **History**: Gifted after saving a Root Keeper from machine-beast attack.
 
 ---
@@ -226,8 +233,8 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Description**: Desperate scavengers who wear gear-masks. Their weapons are crude but effective.
 
-**Behavior**: Block roads, demand tribute, steal heirlooms if desperate  
-**Encounter**: Weight 6 (common)  
+**Behavior**: Block roads, demand tribute, steal heirlooms if desperate
+**Encounter**: Weight 6 (common)
 **Rumor**: *"Some say the bandits' masks are the faces of old machines. Others say worse."*
 
 ---
@@ -236,8 +243,8 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Description**: Twisted mechanical creatures that stalk the wasteland. Gears grind where joints should be.
 
-**Behavior**: Aggressive, territorial, attracted to metal  
-**Encounter**: Weight 3 (uncommon)  
+**Behavior**: Aggressive, territorial, attracted to metal
+**Encounter**: Weight 3 (uncommon)
 **Rumor**: *"They say machine-beasts are the children of the sleeping god. Broken things made alive."*
 
 ---
@@ -246,8 +253,8 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Description**: Nomadic traders who move between settlements. Know every secret road.
 
-**Behavior**: Trade opportunities, spread rumors, neutral  
-**Encounter**: Weight 2 (rare)  
+**Behavior**: Trade opportunities, spread rumors, neutral
+**Encounter**: Weight 2 (rare)
 **Rumor**: *"The merchants see everything. They trade in secrets as much as goods."*
 
 ---
@@ -278,8 +285,8 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Belief**: The machine-god sleeps beneath. When it wakes, Order will reign. Steam is sacred.
 
-**Practices**: Steam prosthetics, gear worship, mechanical sacrifice  
-**Symbols**: Gears, brass, steam valves  
+**Practices**: Steam prosthetics, gear worship, mechanical sacrifice
+**Symbols**: Gears, brass, steam valves
 **Prophets**: Emerge when Order entropy >30
 
 ---
@@ -288,8 +295,8 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Belief**: Nature must be preserved. Machines corrupt. Pure soil is sacred.
 
-**Practices**: Seed preservation, soil rituals, biological purity  
-**Symbols**: Roots, vines, untainted earth  
+**Practices**: Seed preservation, soil rituals, biological purity
+**Symbols**: Roots, vines, untainted earth
 **Prophets**: Emerge when Wild entropy >30
 
 ---
@@ -298,8 +305,8 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Belief**: Mobility is survival. No allegiance but to the road. Trade connects all.
 
-**Practices**: Nomadic living, diplomatic trading, map-making  
-**Symbols**: Roads, stars, ash clouds  
+**Practices**: Nomadic living, diplomatic trading, map-making
+**Symbols**: Roads, stars, ash clouds
 **Prophets**: None. Pragmatism is their prophet.
 
 ---
@@ -318,5 +325,5 @@ The current era. Factions have stabilized. Trade routes exist. Marriages seal al
 
 **Cross-References:**
 
-- [Game Design](GAME_DESIGN.md) • [Systems](../SYSTEMS/farming_system.md) • [Player Guide](PLAYER_GUIDE/getting_started.md) • [Technical](TECHNICAL/architecture_overview.md)
-
+- [Game Design](GAME_DESIGN.md) • [Systems](../SYSTEMS/farming_system.md) • [Player
+  Guide](PLAYER_GUIDE/getting_started.md) • [Technical](TECHNICAL/architecture_overview.md)

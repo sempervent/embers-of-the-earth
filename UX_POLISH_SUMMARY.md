@@ -5,10 +5,12 @@
 ### 1. First-Time User Experience (FTUE) ✅
 
 **Files:**
+
 - `scripts/ui/TutorialDirector.gd` - State machine tutorial system
 - `scripts/ui/TutorialOverlay.gd` - Tutorial UI overlay
 
 **Features:**
+
 - ✅ Diegetic guidance via journals
 - ✅ UI nudges and highlights
 - ✅ State machine: sow → water → harvest → travel → trade → return
@@ -19,10 +21,12 @@
 ### 2. Vertical Slice Mode ✅
 
 **Files:**
+
 - `scripts/systems/SliceLoader.gd` - Slice loader system
 - `data/slices/alpha_vertical.json` - Alpha vertical slice config
 
 **Features:**
+
 - ✅ 30-40 minute contained experience
 - ✅ 2 settlements, 6 crops, 3 buildings
 - ✅ 1 marriage, 1 Entropy Tier I event → credits
@@ -33,10 +37,12 @@
 ### 3. UX & Input Polish ✅
 
 **Files:**
+
 - `scripts/ui/InputMapper.gd` - Rebindable input system
 - `scripts/ui/RadialMenu.gd` - Radial action menu
 
 **Features:**
+
 - ✅ Rebindable keys with persistence
 - ✅ Controller support ready
 - ✅ Radial action menu (hold-E / controller A-hold)
@@ -46,9 +52,11 @@
 ### 4. Economy Balancer Simulator ✅
 
 **Files:**
+
 - `tools/sim/balance_simulator.py` - Headless simulator
 
 **Features:**
+
 - ✅ Runs 1,000 seeds per config
 - ✅ Tests: crop choices, travel cadence, hazard rates
 - ✅ CSV reports: survival rate, avg days to marriage, entropy drift, bankruptcy risk
@@ -57,10 +65,12 @@
 ### 5. Dev Console & Debug Overlay ✅
 
 **Files:**
+
 - `scripts/dev/DevConsole.gd` - Developer console
 - `scripts/dev/DebugOverlay.gd` - Debug overlay
 
 **Features:**
+
 - ✅ Tilde (`) console
 - ✅ Commands: spawn items, set weather, jump day, toggle entropy
 - ✅ Command registry system
@@ -70,9 +80,11 @@
 ### 6. Autosave & Crash-Safe ✅
 
 **Files:**
+
 - `scripts/systems/AutosaveManager.gd` - Autosave system
 
 **Features:**
+
 - ✅ Rolling autosave (3 slots)
 - ✅ Transactional writes (temp file + atomic rename)
 - ✅ CRC check for corruption detection
@@ -82,10 +94,12 @@
 ### 7. CI Pipeline & Builds ✅
 
 **Files:**
+
 - `.github/workflows/build.yml` - CI workflow
 - `Makefile` - Build automation
 
 **Features:**
+
 - ✅ GitHub Actions for Linux/Windows/macOS exports
 - ✅ Artifact upload
 - ✅ Balance simulator in CI
@@ -96,6 +110,7 @@
 ### Tutorial Integration
 
 Tutorial hooks into:
+
 - Player tile interactions (till, plant, harvest)
 - Travel system (travel_started signal)
 - Trading system (trade_completed signal)
@@ -118,6 +133,7 @@ Tutorial hooks into:
 ### Dev Console Commands
 
 Available commands:
+
 - `help` - List all commands
 - `spawn <item> <qty>` - Spawn items
 - `item` - Show inventory
@@ -134,6 +150,7 @@ Available commands:
 ### Content Authoring Tools
 
 Still needed:
+
 - `scenes/tools/DataEditor.tscn` - In-engine editor
 - JSON schema validation
 - Live reload via ContentLoader
@@ -141,6 +158,7 @@ Still needed:
 ### Shaders v2
 
 Still needed:
+
 - `shaders/palette_lut.gdshader` - Palette LUT
 - `shaders/wind_sway.gdshader` - Crop wind sway
 - CRT micro-scanline toggle
@@ -149,6 +167,7 @@ Still needed:
 ### Audio Mixing
 
 Still needed:
+
 - `scripts/audio/MixBus.gd` - Mixer busses
 - Side-chain ducking on UI/journal/hazards
 - Harvest stingers
@@ -188,6 +207,7 @@ python tools/sim/balance_simulator.py
 ### Restoring Autosave
 
 Autosave slots available:
+
 - `user://autosave_0.json`
 - `user://autosave_1.json`
 - `user://autosave_2.json`
@@ -207,4 +227,3 @@ All systems maintain steampunk post-apocalyptic aesthetic:
 ---
 
 **Status**: Core UX systems complete, ready for shaders and audio mixing polish
-

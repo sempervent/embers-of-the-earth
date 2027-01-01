@@ -25,24 +25,24 @@ func _ready():
 	if not OS.is_debug_build():
 		queue_free()
 		return
-	
+
 	add_to_group("performance_profiler")
 	process_mode = PROCESS_MODE_ALWAYS
 
 func _process(delta: float):
 	if not is_profiling:
 		return
-	
+
 	# Track frame time
 	var frame_time_ms = delta * 1000.0
 	frame_times.append(frame_time_ms)
-	
+
 	if frame_times.size() > max_frame_time_history:
 		frame_times.pop_front()
-	
+
 	# Check for performance warnings
 	_check_frame_time_warnings(frame_time_ms)
-	
+
 	# Update metrics
 	_update_metrics()
 
@@ -67,7 +67,7 @@ func _check_frame_time_warnings(current_frame_time: float):
 	## Check if frame time exceeds threshold for consecutive frames
 	if current_frame_time > frame_time_warning_threshold:
 		warning_count += 1
-		
+
 		if warning_count >= consecutive_warning_frames:
 			performance_warning.emit("frame_time", current_frame_time, frame_time_warning_threshold)
 			push_warning("Performance warning: Frame time > 16.67ms for ", warning_count, " consecutive frames.")
@@ -78,22 +78,22 @@ func _check_frame_time_warnings(current_frame_time: float):
 func _update_metrics():
 	## Update performance metrics from game systems
 	var game_manager = GameManager.instance if GameManager.instance else null
-	
+
 	# Tile update count
 	if game_manager and game_manager.farm_grid:
 		tile_update_count = game_manager.farm_grid.tiles.size()
-	
+
 	# NPC count
 	var npc_system = get_tree().get_first_node_in_group("npc_system") as NPCSystem
 	if npc_system:
 		npc_count = npc_system.npcs.size()
-	
+
 	# Rumor count
 	var rumor_system = get_tree().get_first_node_in_group("rumor_system") as RumorSystem
 	if rumor_system:
 		var active_rumors = rumor_system.get_current_rumors()
 		rumor_count = active_rumors.size() if active_rumors else 0
-	
+
 	# Production queue size
 	var production = get_tree().get_first_node_in_group("production") as ProductionSystem
 	if production:
@@ -107,7 +107,7 @@ func get_average_frame_time() -> float:
 	## Get average frame time over history
 	if frame_times.is_empty():
 		return 0.0
-	
+
 	var sum = 0.0
 	for ft in frame_times:
 		sum += ft
@@ -117,7 +117,7 @@ func get_max_frame_time() -> float:
 	## Get maximum frame time over history
 	if frame_times.is_empty():
 		return 0.0
-	
+
 	var max_ft = 0.0
 	for ft in frame_times:
 		if ft > max_ft:
@@ -148,4 +148,3 @@ func _input(event):
 	## Toggle debug overlay with F3 key
 	if event.is_action_pressed("toggle_debug_overlay"):
 		toggle_debug_overlay()
-

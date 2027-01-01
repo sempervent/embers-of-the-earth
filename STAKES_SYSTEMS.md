@@ -5,12 +5,14 @@
 ### 1. Overworld & Travel ✅
 
 **Files:**
+
 - `scripts/world/WorldController.gd` - Main travel system
 - `scripts/world/EncounterTable.gd` - Weighted encounter table
 - `data/world/regions.json` - World regions and connections
 - `data/world/encounters.json` - Travel encounter definitions
 
 **Features:**
+
 - ✅ Grid-based overworld movement
 - ✅ Travel consumes days, food, fuel
 - ✅ Weighted random encounters (6 types)
@@ -19,6 +21,7 @@
 - ✅ Fast-travel debug function
 
 **Usage:**
+
 ```gdscript
 var world = WorldController.new()
 world.start_travel("brassford")
@@ -28,11 +31,13 @@ world.start_travel("brassford")
 ### 2. Settlements, Factions & Trading ✅
 
 **Files:**
+
 - `scripts/settlement/SettlementController.gd` - Trading system
 - `data/world/settlements.json` - Settlement definitions
 - `data/world/goods.json` - Trade goods catalog
 
 **Features:**
+
 - ✅ Buy/sell/barter system
 - ✅ Dynamic pricing based on faction attitude
 - ✅ Settlement stock persistence
@@ -41,6 +46,7 @@ world.start_travel("brassford")
 - ✅ Bartering with items as currency
 
 **Usage:**
+
 ```gdscript
 var settlement = SettlementController.new()
 settlement.open_settlement("brassford")
@@ -50,10 +56,12 @@ settlement.buy_item("bolts", 5)
 ### 3. Marriage Contracts & Lineage ✅
 
 **Files:**
+
 - `scripts/family/LineageSystem.gd` - Marriage and lineage
 - `data/marriage_terms.json` - Marriage contract definitions
 
 **Features:**
+
 - ✅ Marriage proposals with factions
 - ✅ Contract terms: dowry, obligations, benefits
 - ✅ Procedural spouse generation (traits, stats, appearance)
@@ -63,6 +71,7 @@ settlement.buy_item("bolts", 5)
 - ✅ Generation advancement on death
 
 **Usage:**
+
 ```gdscript
 var lineage = LineageSystem.new()
 var contract = lineage.propose_marriage("machinists")
@@ -73,11 +82,13 @@ lineage.process_year_tick()  # Process obligations
 ### 4. Production Buildings & Resource Graph ✅
 
 **Files:**
+
 - `scripts/buildings/ProductionSystem.gd` - Production management
 - `data/buildings/recipes.json` - Production recipes
 - `data/buildings/buildings.json` - Building definitions
 
 **Features:**
+
 - ✅ Place buildings with resource costs
 - ✅ Recipe-based production (input → output + time)
 - ✅ Production queues per building
@@ -86,6 +97,7 @@ lineage.process_year_tick()  # Process obligations
 - ✅ Save/load production state
 
 **Usage:**
+
 ```gdscript
 var production = ProductionSystem.new()
 production.place_building("boiler", Vector2(100, 100))
@@ -96,10 +108,12 @@ production.process_day()  # Process all buildings
 ### 5. Entropy & Machine-God Awakening ✅
 
 **Files:**
+
 - `scripts/narrative/EntropySystem.gd` - Dual path system
 - `data/narrative/awakening_events.json` - Milestone events
 
 **Features:**
+
 - ✅ Order vs Wild meters (0-100)
 - ✅ Action-based entropy accumulation
 - ✅ Threshold milestone events (3 per path)
@@ -108,11 +122,13 @@ production.process_day()  # Process all buildings
 - ✅ Integration with music, weather, visuals
 
 **Hooks:**
+
 - `on_building_placed()` - +2 order
 - `on_crop_planted()` - +0.5 order/wild based on biomechanical
 - `on_faction_choice()` - +5 order/wild based on faction
 
 **Usage:**
+
 ```gdscript
 var entropy = EntropySystem.new()
 entropy.add_order_entropy(5.0)
@@ -123,10 +139,12 @@ entropy.on_building_placed("boiler")
 ### 6. Travel Hazards & Light Combat ✅
 
 **Files:**
+
 - `scripts/world/HazardResolver.gd` - Choice-based hazard resolution
 - `data/world/hazards.json` - Hazard definitions with choices
 
 **Features:**
+
 - ✅ 5+ hazards with multiple resolution branches
 - ✅ Choice requirements (traits, items, stats)
 - ✅ Success/failure outcomes with probability
@@ -134,6 +152,7 @@ entropy.on_building_placed("boiler")
 - ✅ Integration with travel encounters
 
 **Usage:**
+
 ```gdscript
 var resolver = HazardResolver.new()
 var available = resolver.get_available_choices("bandits_road")
@@ -143,10 +162,12 @@ var result = resolver.resolve_hazard("bandits_road", "fight")
 ### 7. Content Ingestion (Asset Packs) ✅
 
 **Files:**
+
 - `scripts/content/ContentLoader.gd` - Pack loader
 - `assets/packs/*/manifest.json` - Pack manifests
 
 **Features:**
+
 - ✅ Automatic pack scanning
 - ✅ Manifest-based asset loading
 - ✅ Override system (pack assets override defaults)
@@ -154,6 +175,7 @@ var result = resolver.resolve_hazard("bandits_road", "fight")
 - ✅ Hot-reload capability
 
 **Manifest Format:**
+
 ```json
 {
   "sprites": {
@@ -168,6 +190,7 @@ var result = resolver.resolve_hazard("bandits_road", "fight")
 ```
 
 **Usage:**
+
 ```gdscript
 var loader = ContentLoader.new()
 var sprite = loader.get_sprite("ironwheat_stage_1.png")
@@ -177,11 +200,13 @@ loader.reload_packs()  # Hot-reload
 ### 8. Save/Load v2, Settings, Mod Hooks ✅
 
 **Files:**
+
 - `scripts/systems/SaveSchema.gd` - Versioned save system
 - `scripts/systems/Settings.gd` - Settings manager
 - `docs/modding.md` - Complete modding guide
 
 **Features:**
+
 - ✅ Versioned save schema (v2)
 - ✅ Save migration system
 - ✅ Complete game state serialization
@@ -192,6 +217,7 @@ loader.reload_packs()  # Hot-reload
 - ✅ Complete modding documentation
 
 **Save Schema Includes:**
+
 - Game state (day, year, season)
 - Player state (inventory, stats, traits)
 - Farm state (tiles, crops)
@@ -203,6 +229,7 @@ loader.reload_packs()  # Hot-reload
 - Entropy state (order/wild levels)
 
 **Usage:**
+
 ```gdscript
 # Save
 var save_data = SaveSchema.serialize_game_state()
@@ -228,7 +255,7 @@ SaveSchema.deserialize_game_state(data)
 
 ### Signal Flow
 
-```
+```text
 WorldController.travel_event
   → AtmosphereManager (journal, music)
   → HazardResolver (present choices)
@@ -249,7 +276,7 @@ EntropySystem.milestone_reached
 
 ## Data File Structure
 
-```
+```text
 data/
 ├── crops.json              (existing)
 ├── soil_types.json         (existing)
@@ -271,7 +298,7 @@ data/
 
 ## System Dependencies
 
-```
+```text
 GameManager
   ├── Player
   ├── FarmGrid
@@ -325,40 +352,48 @@ GameManager
 ## Acceptance Criteria Met
 
 ✅ **Overworld & Travel:**
+
 - Travel consumes days, food, fuel
 - 6 encounter types with weighted RNG
 - Encounter effects influence journals/music
 
 ✅ **Settlements & Trading:**
+
 - Buy/sell/barter system
 - Prices shift by faction attitude & reputation
 - Settlement attitude persists
 
 ✅ **Marriage & Lineage:**
+
 - Propose/accept/decline contracts
 - Obligations applied over years
 - Children generated with parent traits
 - Control passes to heir on death
 
 ✅ **Production:**
+
 - Place/upgrade buildings
 - Run recipes consuming/producing items
 - Production queues survive save/load
 
 ✅ **Entropy:**
+
 - Order vs Wild meters displayed
 - 3 tiered milestone events per path
 - Early ending triggers unique music + weather
 
 ✅ **Hazards:**
+
 - 5+ hazards with 2+ resolution branches
 - Choices affected by inventory/traits
 
 ✅ **Content Packs:**
+
 - Drop-in packs recognized at runtime
 - Loader registers and swaps placeholders
 
 ✅ **Save/Settings:**
+
 - Backward-compatible saves with schema version
 - Settings UI affects music/ambience in real time
 - External JSON edits propagate without rebuild
@@ -366,4 +401,3 @@ GameManager
 ---
 
 **Status**: ✅ All 8 systems implemented and ready for integration
-

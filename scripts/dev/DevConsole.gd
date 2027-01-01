@@ -18,14 +18,14 @@ var commands: Dictionary = {}
 func _ready():
 	set_visible(false)
 	add_to_group("dev_console")
-	
+
 	# Only show in dev builds
 	if not OS.is_debug_build():
 		queue_free()
 		return
-	
+
 	_register_commands()
-	
+
 	if command_input:
 		command_input.text_submitted.connect(_on_command_submitted)
 	if submit_button:
@@ -34,7 +34,7 @@ func _ready():
 func _input(event):
 	if event.is_action_pressed("toggle_console"):
 		toggle_console()
-	
+
 	if is_visible and event.is_action_pressed("ui_accept"):
 		_on_submit_pressed()
 
@@ -42,7 +42,7 @@ func toggle_console():
 	## Toggle console visibility
 	is_visible = !is_visible
 	set_visible(is_visible)
-	
+
 	if is_visible and command_input:
 		command_input.grab_focus()
 
@@ -78,16 +78,16 @@ func _execute_command(input: String):
 	## Execute a console command
 	if input.is_empty():
 		return
-	
+
 	command_history.append(input)
 	history_index = command_history.size()
-	
+
 	_append_output("> " + input, Color(0.8, 0.8, 0.8))
-	
+
 	var parts = input.split(" ", false)
 	var command = parts[0].to_lower()
 	var args = parts.slice(1)
-	
+
 	if commands.has(command):
 		var result = commands[command].call(args)
 		if result != null:
@@ -110,10 +110,10 @@ func _cmd_help(args: Array) -> String:
 func _cmd_spawn(args: Array) -> String:
 	if args.size() < 2:
 		return "Usage: spawn <item_id> <quantity>"
-	
+
 	var item_id = args[0]
 	var quantity = int(args[1])
-	
+
 	var player = GameManager.instance.player if GameManager.instance else null
 	if player:
 		player.add_item(item_id, quantity)
@@ -124,7 +124,7 @@ func _cmd_item(args: Array) -> String:
 	var player = GameManager.instance.player if GameManager.instance else null
 	if not player:
 		return "Player not found"
-	
+
 	var inventory = player.get_inventory()
 	var output = "Inventory:\n"
 	for item in inventory:
@@ -135,13 +135,13 @@ func _cmd_weather(args: Array) -> String:
 	var atmosphere = get_tree().get_first_node_in_group("atmosphere") as AtmosphereManager
 	if not atmosphere or not atmosphere.weather_system:
 		return "Weather system not found"
-	
+
 	if args.size() < 1:
 		return "Usage: weather <type> [intensity]"
-	
+
 	var weather_type_str = args[0].to_upper()
 	var intensity = float(args[1]) if args.size() > 1 else 1.0
-	
+
 	var weather_type = WeatherSystem.WeatherType.CLEAR
 	match weather_type_str:
 		"ASH_FALL":
@@ -154,13 +154,13 @@ func _cmd_weather(args: Array) -> String:
 			weather_type = WeatherSystem.WeatherType.STEAM_FOG
 		"DRY_WIND":
 			weather_type = WeatherSystem.WeatherType.DRY_WIND
-	
+
 	atmosphere.weather_system._transition_to_weather(weather_type, intensity, 60.0)
 	return "Weather set to: " + weather_type_str
 
 func _cmd_day(args: Array) -> String:
 	var count = int(args[0]) if args.size() > 0 else 1
-	
+
 	if GameManager.instance:
 		for i in range(count):
 			GameManager.instance.advance_day()
@@ -171,13 +171,13 @@ func _cmd_entropy(args: Array) -> String:
 	var entropy = get_tree().get_first_node_in_group("entropy") as EntropySystem
 	if not entropy:
 		return "Entropy system not found"
-	
+
 	if args.size() < 2:
 		return "Usage: entropy <order|wild> <amount>"
-	
+
 	var path = args[0].to_lower()
 	var amount = float(args[1])
-	
+
 	if path == "order":
 		entropy.add_order_entropy(amount)
 		return "Order: " + str(entropy.order_level)
@@ -190,11 +190,11 @@ func _cmd_entropy(args: Array) -> String:
 func _cmd_teleport(args: Array) -> String:
 	if args.size() < 1:
 		return "Usage: teleport <region_id>"
-	
+
 	var world = get_tree().get_first_node_in_group("world") as WorldController
 	if not world:
 		return "World controller not found"
-	
+
 	var region_id = args[0]
 	if world.fast_travel(region_id):
 		return "Teleported to " + region_id
@@ -219,15 +219,15 @@ func _cmd_marriage(args: Array) -> String:
 	var lineage = get_tree().get_first_node_in_group("lineage") as LineageSystem
 	if not lineage:
 		return "Lineage system not found"
-	
+
 	if args.size() < 1:
 		return "Usage: marriage <faction_id>"
-	
+
 	var faction_id = args[0]
 	var contract = lineage.propose_marriage(faction_id)
 	if contract.is_empty():
 		return "Marriage proposal failed"
-	
+
 	lineage.accept_marriage(contract)
 	return "Marriage accepted with " + faction_id
 
@@ -235,7 +235,7 @@ func _cmd_faction(args: Array) -> String:
 	var player = GameManager.instance.player if GameManager.instance else null
 	if not player:
 		return "Player not found"
-	
+
 	var output = "Faction Relations:\n"
 	for faction in player.faction_relations:
 		output += "  " + faction + ": " + str(player.faction_relations[faction]) + "\n"
@@ -244,15 +244,15 @@ func _cmd_faction(args: Array) -> String:
 func _cmd_build(args: Array) -> String:
 	if args.size() < 3:
 		return "Usage: build <building_id> <x> <y>"
-	
+
 	var production = get_tree().get_first_node_in_group("production") as ProductionSystem
 	if not production:
 		return "Production system not found"
-	
+
 	var building_id = args[0]
 	var x = float(args[1])
 	var y = float(args[2])
-	
+
 	if production.place_building(building_id, Vector2(x, y)):
 		return "Building placed: " + building_id
 	return "Failed to place building"
@@ -261,7 +261,7 @@ func _cmd_harvest_all(args: Array) -> String:
 	var farm_grid = GameManager.instance.farm_grid if GameManager.instance else null
 	if not farm_grid:
 		return "Farm grid not found"
-	
+
 	var harvested = 0
 	for tile in farm_grid.tiles.values():
 		if tile.is_ready_to_harvest():
@@ -271,6 +271,5 @@ func _cmd_harvest_all(args: Array) -> String:
 				if GameManager.instance and GameManager.instance.player:
 					for item in results:
 						GameManager.instance.player.add_item(item, results[item])
-	
-	return "Harvested " + str(harvested) + " crops"
 
+	return "Harvested " + str(harvested) + " crops"

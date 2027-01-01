@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"Music adapts. The soundtrack shifts with entropy. Order brings mechanical drones. Wild brings organic melodies. The machine-god stirs, and the music changes." — Composer's Manual*
+> *"Music adapts. The soundtrack shifts with entropy. Order brings mechanical drones. Wild brings organic melodies. The
+machine-god stirs, and the music changes." — Composer's Manual*
 
 ---
 
 ## At a Glance
 
-This document describes the procedural music system: instruments, Markov progression, mode shifts by time/weather/entropy, layering rules, and side-chain/ducking triggers. Written for audio designers and contributors.
+This document describes the procedural music system: instruments, Markov progression, mode shifts by
+time/weather/entropy, layering rules, and side-chain/ducking triggers. Written for audio designers and contributors.
 
 ---
 
@@ -32,20 +34,20 @@ This document describes the procedural music system: instruments, Markov progres
 
 ### Primary Instruments
 
-**Steel Guitar**: Melodic lead, Western tone  
-**Harmonica**: Melancholic melodies, frontier feel  
-**Mechanical Drums**: Steam-punk rhythms, industrial  
-**Brass Section**: Faction themes, ceremonial  
-**Organ**: Religious/cult themes, atmospheric  
+**Steel Guitar**: Melodic lead, Western tone
+**Harmonica**: Melancholic melodies, frontier feel
+**Mechanical Drums**: Steam-punk rhythms, industrial
+**Brass Section**: Faction themes, ceremonial
+**Organ**: Religious/cult themes, atmospheric
 **Strings**: Emotional depth, tension
 
 ---
 
 ### Instrument Roles
 
-**Melody**: Steel guitar, harmonica  
-**Rhythm**: Mechanical drums, bass  
-**Harmony**: Strings, brass  
+**Melody**: Steel guitar, harmonica
+**Rhythm**: Mechanical drums, bass
+**Harmony**: Strings, brass
 **Atmosphere**: Organ, ambient textures
 
 ---
@@ -54,9 +56,9 @@ This document describes the procedural music system: instruments, Markov progres
 
 ### Base Modes
 
-**Calm**: Ambient, minimal, peaceful  
-**Tense**: Increased tension, minor keys  
-**Triumph**: Major keys, uplifting (rare)  
+**Calm**: Ambient, minimal, peaceful
+**Tense**: Increased tension, minor keys
+**Triumph**: Major keys, uplifting (rare)
 **Despair**: Low notes, dissonant (rare)
 
 ---
@@ -64,6 +66,7 @@ This document describes the procedural music system: instruments, Markov progres
 ### Mode Shifts
 
 **Triggers**:
+
 - Time of day (morning = calm, evening = tense)
 - Weather (clear = calm, storm = tense)
 - Entropy (Order >50 = mechanical, Wild >50 = organic)
@@ -388,5 +391,5 @@ This document describes the procedural music system: instruments, Markov progres
 
 **Cross-References:**
 
-- [Art Direction](art_direction.md) • [Shaders & FX](shaders_and_fx.md) • [Technical](../TECHNICAL/architecture_overview.md) • [Atmosphere](../SYSTEMS/entropy_and_endings.md)
-
+- [Art Direction](art_direction.md) • [Shaders & FX](shaders_and_fx.md) •
+  [Technical](../TECHNICAL/architecture_overview.md) • [Atmosphere](../SYSTEMS/entropy_and_endings.md)

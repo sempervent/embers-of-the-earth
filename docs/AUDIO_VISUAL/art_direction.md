@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"The palette is muted: copper, ash, soot, brass. The style is pixel art: functional, worn, honest. The world is post-apocalyptic steampunk: machines rust, nature reclaims, survivors struggle." — Artist's Manual*
+> *"The palette is muted: copper, ash, soot, brass. The style is pixel art: functional, worn, honest. The world is
+post-apocalyptic steampunk: machines rust, nature reclaims, survivors struggle." — Artist's Manual*
 
 ---
 
 ## At a Glance
 
-This document describes the art direction for Embers of the Earth: pixel art style, color palettes, tile sizes, UI framing, portrait guidelines, and visual cues for gameplay elements. Written for artists and contributors.
+This document describes the art direction for Embers of the Earth: pixel art style, color palettes, tile sizes, UI
+framing, portrait guidelines, and visual cues for gameplay elements. Written for artists and contributors.
 
 ---
 
@@ -32,24 +34,27 @@ This document describes the art direction for Embers of the Earth: pixel art sty
 
 ### Primary Palette
 
-**Copper**: `#CD7F32` — Primary metal, UI accents  
-**Ash**: `#696969` — Wasteland, neutral tones  
-**Soot**: `#4B4B4B` — Dark shadows, UI backgrounds  
+**Copper**: `#CD7F32` — Primary metal, UI accents
+**Ash**: `#696969` — Wasteland, neutral tones
+**Soot**: `#4B4B4B` — Dark shadows, UI backgrounds
 **Brass**: `#B8860B` — Faction colors, UI highlights
 
 ### Biome-Specific Palettes
 
 **Ashlands**:
+
 - Gray: `#808080`
 - Brown: `#8B7355`
 - Muted tones: `#6B6B6B`
 
 **Rust Plains**:
+
 - Copper: `#CD7F32`
 - Orange: `#FF8C00`
 - Rust: `#8B0000`
 
 **Fungal Groves**:
+
 - Green: `#556B2F`
 - Brown: `#6B4423`
 - Organic: `#8B7355`
@@ -76,7 +81,8 @@ This document describes the art direction for Embers of the Earth: pixel art sty
 
 **Types**: 5 types (ferro_soil, fungal_soil, ash_soil, pure_bio_soil, scrap_heap)
 
-**Visual Cues**: 
+**Visual Cues**:
+
 - **Ferro-Soil**: Metallic brown, rust particles
 - **Pure Bio**: Dark green, organic texture
 - **Scrap Heap**: Mixed debris, metallic scraps
@@ -132,6 +138,7 @@ This document describes the art direction for Embers of the Earth: pixel art sty
 **Style**: Pixel art faces, 64×64 or 128×128 pixels
 
 **Elements**:
+
 - Face shape (based on faction/traits)
 - Eye color (varies)
 - Hair style/color (based on faction)
@@ -286,25 +293,25 @@ This document describes the art direction for Embers of the Earth: pixel art sty
 
 ### Do's
 
-✓ Use muted palette (copper, ash, soot, brass)  
-✓ Maintain pixel art aesthetic (16×16 or 32×32)  
-✓ Keep functional, worn, honest style  
-✓ Use visual cues for gameplay (soil mood, crop growth)  
+✓ Use muted palette (copper, ash, soot, brass)
+✓ Maintain pixel art aesthetic (16×16 or 32×32)
+✓ Keep functional, worn, honest style
+✓ Use visual cues for gameplay (soil mood, crop growth)
 ✓ Maintain steampunk post-apocalyptic tone
 
 ---
 
 ### Don'ts
 
-✗ Don't use bright, saturated colors  
-✗ Don't break pixel art grid  
-✗ Don't overcomplicate UI (keep functional)  
-✗ Don't lose atmospheric tone (keep dark, moody)  
+✗ Don't use bright, saturated colors
+✗ Don't break pixel art grid
+✗ Don't overcomplicate UI (keep functional)
+✗ Don't lose atmospheric tone (keep dark, moody)
 ✗ Don't ignore gameplay clarity (visual cues must help)
 
 ---
 
 **Cross-References:**
 
-- [Procedural Music](procedural_music.md) • [Shaders & FX](shaders_and_fx.md) • [Technical](../TECHNICAL/architecture_overview.md) • [Game Design](../GAME_DESIGN.md)
-
+- [Procedural Music](procedural_music.md) • [Shaders & FX](shaders_and_fx.md) •
+  [Technical](../TECHNICAL/architecture_overview.md) • [Game Design](../GAME_DESIGN.md)

@@ -40,7 +40,7 @@ func _physics_process(delta):
 
 func _handle_movement(delta):
 	var direction = Vector2.ZERO
-	
+
 	if Input.is_action_pressed("ui_up"):
 		direction.y -= 1
 	if Input.is_action_pressed("ui_down"):
@@ -49,12 +49,12 @@ func _handle_movement(delta):
 		direction.x -= 1
 	if Input.is_action_pressed("ui_right"):
 		direction.x += 1
-	
+
 	direction = direction.normalized()
 	velocity = direction * SPEED
-	
+
 	move_and_slide()
-	
+
 	# Snap to grid (optional - for pixel perfect movement)
 	position = Vector2(
 		round(position.x / TILE_SIZE) * TILE_SIZE,
@@ -67,7 +67,7 @@ func _handle_interaction():
 			int(position.x / TILE_SIZE),
 			int(position.y / TILE_SIZE)
 		)
-		
+
 		if farm_grid:
 			var tile = farm_grid.get_tile(tile_pos)
 			if tile:
@@ -82,14 +82,14 @@ func _perform_action(tile: Node2D):  # tile will be Tile type
 			current_action = Action.TILL
 		elif tile.is_tilled and tile.current_crop == "":
 			current_action = Action.PLANT
-	
+
 	match current_action:
 		Action.TILL:
 			if tile.till_soil():
 				print("Tilled tile at ", tile.tile_position)
 				tile_interacted.emit(tile, "tilled")
 			current_action = Action.NONE  # Reset after action
-		
+
 		Action.PLANT:
 			if tile.plant_crop(selected_crop):
 				print("Planted ", selected_crop, " at ", tile.tile_position)
@@ -98,7 +98,7 @@ func _perform_action(tile: Node2D):  # tile will be Tile type
 				if GameManager.instance and GameManager.instance.player:
 					GameManager.instance.player.remove_item(selected_crop.to_lower() + "_seed", 1)
 			current_action = Action.NONE  # Reset after action
-		
+
 		Action.HARVEST:
 			if tile.is_ready_to_harvest():
 				var results = tile.harvest()
@@ -110,7 +110,7 @@ func _perform_action(tile: Node2D):  # tile will be Tile type
 						for item in results:
 							GameManager.instance.player.add_item(item, results[item])
 			current_action = Action.NONE  # Reset after action
-		
+
 		_:
 			# Default: select tile for inspection
 			current_selected_tile = tile
@@ -130,4 +130,3 @@ func get_tile_under_player() -> Node2D:  # Returns Tile
 		)
 		return farm_grid.get_tile(tile_pos)
 	return null
-

@@ -4,19 +4,21 @@
 
 Build: Early Access • Docs v1.0
 
-> *"Every file has its place. Every script connects. Every asset belongs. The repository is a map of the game's soul." — Developer's Codex*
+> *"Every file has its place. Every script connects. Every asset belongs. The repository is a map of the game's soul." —
+Developer's Codex*
 
 ---
 
 ## At a Glance
 
-This document describes the repository structure of Embers of the Earth: top-level directories, notable files, and organization patterns. Written for contributors and modders.
+This document describes the repository structure of Embers of the Earth: top-level directories, notable files, and
+organization patterns. Written for contributors and modders.
 
 ---
 
 ## Repository Tree
 
-```
+```text
 embers-of-the-earth/
 ├── assets/
 │   ├── generated/      # Procedurally generated sprites
@@ -244,6 +246,7 @@ embers-of-the-earth/
 **Format**: `PascalCase.gd`
 
 **Examples**:
+
 - `GameManager.gd`
 - `NPCSystem.gd`
 - `CharacterCreation.gd`
@@ -255,6 +258,7 @@ embers-of-the-earth/
 **Format**: `snake_case.json`
 
 **Examples**:
+
 - `crops.json`
 - `world_events.json`
 - `rpg_stats.json`
@@ -266,6 +270,7 @@ embers-of-the-earth/
 **Format**: `snake_case.tscn`
 
 **Examples**:
+
 - `farm.tscn`
 - `character_creation.tscn`
 - `main_menu.tscn`
@@ -277,6 +282,7 @@ embers-of-the-earth/
 **Format**: `snake_case.png` (or `.ogg`, `.mp3`, etc.)
 
 **Examples**:
+
 - `ironwheat_sprite.png`
 - `farm_background.png`
 - `title_theme.ogg`
@@ -365,6 +371,7 @@ embers-of-the-earth/
 **Pattern**: Systems emit signals, other systems connect
 
 **Example**:
+
 ```gdscript
 GameManager.day_advanced.connect(_on_day_advanced)
 ```
@@ -383,5 +390,5 @@ GameManager.day_advanced.connect(_on_day_advanced)
 
 **Cross-References:**
 
-- [Architecture Overview](architecture_overview.md) • [Modding Guide](modding_guide.md) • [Content Pipelines](content_pipelines.md) • [Save System](save_system.md) • [Game Design](../GAME_DESIGN.md)
-
+- [Architecture Overview](architecture_overview.md) • [Modding Guide](modding_guide.md) • [Content
+  Pipelines](content_pipelines.md) • [Save System](save_system.md) • [Game Design](../GAME_DESIGN.md)

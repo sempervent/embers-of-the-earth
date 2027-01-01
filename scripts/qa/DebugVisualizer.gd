@@ -24,7 +24,7 @@ func _ready():
 	if not OS.is_debug_build():
 		queue_free()
 		return
-	
+
 	game_manager = GameManager.instance
 	set_visible(false)
 	add_to_group("debug_viz")
@@ -43,10 +43,10 @@ func toggle_visualization(viz_type: String):
 	## Toggle visualization
 	if not visualizations.has(viz_type):
 		return
-	
+
 	visualizations[viz_type] = !visualizations[viz_type]
 	visualization_toggled.emit(viz_type, visualizations[viz_type])
-	
+
 	# Show/hide visualization
 	_update_visualization(viz_type)
 
@@ -57,17 +57,17 @@ func _update_visualization(viz_type: String):
 			if resource_overlay:
 				resource_overlay.visible = visualizations[viz_type]
 			_draw_resource_flow()
-		
+
 		"entropy_trajectory":
 			if entropy_graph:
 				entropy_graph.visible = visualizations[viz_type]
 			_draw_entropy_trajectory()
-		
+
 		"npc_opinions":
 			if npc_map:
 				npc_map.visible = visualizations[viz_type]
 			_draw_npc_opinions()
-		
+
 		"tile_mood_heatmap":
 			if heatmap_overlay:
 				heatmap_overlay.visible = visualizations[viz_type]
@@ -77,9 +77,9 @@ func _draw_resource_flow():
 	## Draw resource flow visualization
 	if not resource_overlay:
 		return
-	
+
 	resource_overlay.queue_redraw()
-	
+
 	# Would draw arrows showing resource flow between systems
 	# Player inventory → Farm → Production → Settlement
 
@@ -87,22 +87,22 @@ func _draw_entropy_trajectory():
 	## Draw entropy trajectory graph
 	if not entropy_graph:
 		return
-	
+
 	var entropy = get_tree().get_first_node_in_group("entropy") as EntropySystem
 	if not entropy:
 		return
-	
+
 	# Record current entropy
 	entropy_history.append({
 		"year": GameManager.current_year,
 		"order": entropy.order_level,
 		"wild": entropy.wild_level
 	})
-	
+
 	# Keep only last 100 data points
 	if entropy_history.size() > 100:
 		entropy_history.pop_front()
-	
+
 	# Draw graph (would use Line2D or custom drawing)
 	entropy_graph.queue_redraw()
 
@@ -110,11 +110,11 @@ func _draw_npc_opinions():
 	## Draw NPC opinion map
 	if not npc_map:
 		return
-	
+
 	var npc_system = get_tree().get_first_node_in_group("npc_system") as NPCSystem
 	if not npc_system:
 		return
-	
+
 	# Would draw settlement map with NPC opinion indicators
 	# Green = positive, Red = negative, Yellow = neutral
 	npc_map.queue_redraw()
@@ -123,7 +123,7 @@ func _draw_tile_mood_heatmap():
 	## Draw tile mood heatmap
 	if not game_manager or not game_manager.farm_grid:
 		return
-	
+
 	# Would overlay color-coded mood indicators on tiles
 	# Content = green, Tired = yellow, Resentful = red
 	heatmap_overlay.queue_redraw()
@@ -134,4 +134,3 @@ func _process(_delta):
 		_draw_entropy_trajectory()
 	if visualizations.get("tile_mood_heatmap", false):
 		_draw_tile_mood_heatmap()
-

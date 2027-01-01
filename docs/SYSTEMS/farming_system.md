@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"The soil remembers. Plant the same crop year after year, and it will resent you. Rotate, and it grows content." — Soil Keeper's Manual*
+> *"The soil remembers. Plant the same crop year after year, and it will resent you. Rotate, and it grows content." —
+Soil Keeper's Manual*
 
 ---
 
 ## At a Glance
 
-The farming system manages tile-based crop cultivation with soil memory, biomechanical plants, and mood-based yield modifiers. Every action alters soil memory. Neglect → resentment → exhaustion.
+The farming system manages tile-based crop cultivation with soil memory, biomechanical plants, and mood-based yield
+modifiers. Every action alters soil memory. Neglect → resentment → exhaustion.
 
 ---
 
@@ -113,7 +115,7 @@ Each tile stores:
 ### Harvest
 
 - **Action**: Stand on mature crop, press E
-- **Effect**: 
+- **Effect**:
   - Crop removed
   - Output items added to inventory
   - Soil memory updated (years_used++, mood may degrade)
@@ -134,12 +136,14 @@ Each tile stores:
 ### Memory Events
 
 Soil tracks:
+
 - Crops planted (with mood impact)
 - Growth stages reached
 - Harvests completed
 - Years used (cumulative)
 
 **Example Memory**:
+
 ```json
 {
   "last_crop": "Ironwheat",
@@ -159,7 +163,7 @@ Soil tracks:
 
 ### Stage Progression
 
-```
+```text
 Day 0:   Plant crop → Stage 0
 Day 3:   Advance → Stage 1 (if days_per_stage = 3)
 Day 6:   Advance → Stage 2
@@ -170,9 +174,9 @@ Day 15:  Advance → Stage 5 (ready to harvest)
 
 ### Yield Calculation
 
-```
+```text
 Base Output: crop.output (e.g., grain: 3)
-Soil Mood Modifier: 
+Soil Mood Modifier:
   - Content: +10%
   - Neutral: +0%
   - Resentful: -20%
@@ -195,11 +199,13 @@ Final Yield: Base × (1 + mood_mod + compat_mod)
 - **Soil Affinity**: Base machine/nature values per soil type
 
 **Safe Tweaks**:
+
 - Adjust `days_per_stage` (±1 day) for pacing
 - Modify mood thresholds (±1 year) for difficulty
 - Tune yield modifiers (±5%) for economy
 
 **Risky Tweaks**:
+
 - Changing soil affinity base values (affects all crops)
 - Removing mood system (removes core mechanic)
 
@@ -253,5 +259,5 @@ Final Yield: Base × (1 + mood_mod + compat_mod)
 
 **Cross-References:**
 
-- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Lineage System](lineage_system.md) • [Player Guide](../PLAYER_GUIDE/getting_started.md) • [Technical](../TECHNICAL/architecture_overview.md)
-
+- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Lineage System](lineage_system.md) • [Player
+  Guide](../PLAYER_GUIDE/getting_started.md) • [Technical](../TECHNICAL/architecture_overview.md)

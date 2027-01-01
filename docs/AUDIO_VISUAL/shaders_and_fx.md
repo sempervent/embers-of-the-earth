@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"The world is post-apocalyptic. The visuals reflect that. Dust overlays. Ash particles. Heat shimmer. Rust effects. The shaders tell the story." — Shader Artist's Manual*
+> *"The world is post-apocalyptic. The visuals reflect that. Dust overlays. Ash particles. Heat shimmer. Rust effects.
+The shaders tell the story." — Shader Artist's Manual*
 
 ---
 
 ## At a Glance
 
-This document describes the visual effects and shaders used in Embers of the Earth: dust/ash overlays, vignette, lightning flash rhythm, parallax layers, and post-processing effects. Written for artists and technical contributors.
+This document describes the visual effects and shaders used in Embers of the Earth: dust/ash overlays, vignette,
+lightning flash rhythm, parallax layers, and post-processing effects. Written for artists and technical contributors.
 
 ---
 
@@ -23,6 +25,7 @@ This document describes the visual effects and shaders used in Embers of the Ear
 **Style**: Particle overlay (dust motes, ash flakes)
 
 **Intensity**: Varies with weather
+
 - **Clear**: Minimal (10% opacity)
 - **Ashfall**: Strong (50% opacity)
 - **Storms**: Moderate (30% opacity)
@@ -80,6 +83,7 @@ This document describes the visual effects and shaders used in Embers of the Ear
 **Style**: Falling ash flakes
 
 **Intensity**: Varies with ashfall severity
+
 - **Light**: Sparse particles (10-20 per screen)
 - **Moderate**: Moderate particles (30-50 per screen)
 - **Heavy**: Dense particles (50-100 per screen)
@@ -121,6 +125,7 @@ This document describes the visual effects and shaders used in Embers of the Ear
 **Style**: Falling rain droplets
 
 **Intensity**: Varies with storm severity
+
 - **Light**: Sparse rain (20-40 particles per screen)
 - **Moderate**: Moderate rain (40-60 particles per screen)
 - **Heavy**: Dense rain (60-100 particles per screen)
@@ -317,5 +322,5 @@ This document describes the visual effects and shaders used in Embers of the Ear
 
 **Cross-References:**
 
-- [Art Direction](art_direction.md) • [Procedural Music](procedural_music.md) • [Technical](../TECHNICAL/architecture_overview.md) • [Atmosphere](../SYSTEMS/entropy_and_endings.md)
-
+- [Art Direction](art_direction.md) • [Procedural Music](procedural_music.md) •
+  [Technical](../TECHNICAL/architecture_overview.md) • [Atmosphere](../SYSTEMS/entropy_and_endings.md)

@@ -42,7 +42,7 @@ func _initialize_audio_players():
 		player.volume_db = ambient_volume
 		add_child(player)
 		ambient_players[sound_type] = player
-	
+
 	# Event sounds
 	var event_types = ["valve_click", "gear_click", "owl_gear", "heartbeat", "soil_pulse"]
 	for sound_type in event_types:
@@ -75,7 +75,7 @@ func _update_ambient_sounds():
 				pass
 		else:
 			wind_player.stop()
-	
+
 	# Steam - if steam is active
 	var steam_player = ambient_players.get("steam")
 	if steam_player:
@@ -86,7 +86,7 @@ func _update_ambient_sounds():
 				pass
 		else:
 			steam_player.stop()
-	
+
 	# Crickets - at night
 	var cricket_player = ambient_players.get("crickets")
 	if cricket_player:
@@ -97,7 +97,7 @@ func _update_ambient_sounds():
 				pass
 		else:
 			cricket_player.stop()
-	
+
 	# Distant pipes - always slightly present
 	var pipes_player = ambient_players.get("distant_pipes")
 	if pipes_player:
@@ -154,4 +154,3 @@ func fade_out_all(duration: float = 2.0):
 	for player in event_players.values():
 		if player.playing:
 			tween.parallel().tween_property(player, "volume_db", -80.0, duration)
-

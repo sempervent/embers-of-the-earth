@@ -16,14 +16,16 @@ build may print different messages. The screenshots below are from that run.
 
 ## Title screen
 
-![Title screen showing EMBERS OF THE EARTH and the subtitle The earth remembers. The bloodline continues.](assets/screenshots/01-title-screen.png)
+![Title screen showing EMBERS OF THE EARTH and the subtitle The earth remembers. The bloodline
+continues.](assets/screenshots/01-title-screen.png)
 
 `scenes/ui/title_screen.tscn` draws the title and subtitle. After input, the
 script changes to the main menu.
 
 ## Main menu
 
-![Main menu with New Game, Load Game, Settings, Quit, and Version 0.1.0 - Alpha Build](assets/screenshots/02-main-menu.png)
+![Main menu with New Game, Load Game, Settings, Quit, and Version 0.1.0 - Alpha
+Build](assets/screenshots/02-main-menu.png)
 
 The menu scene draws four buttons, a Save Slots label, and the version line.
 New Game changes to character creation. Quit exits the tree. Settings only emits
@@ -32,7 +34,8 @@ files. The GameManager save helper writes `user://savegame.json`.
 
 ## Character creation
 
-![Character creation form with name fields, empty dropdowns, Begin Your Legacy, and Cancel](assets/screenshots/03-character-creation.png)
+![Character creation form with name fields, empty dropdowns, Begin Your Legacy, and
+Cancel](assets/screenshots/03-character-creation.png)
 
 The scene file loads, but `scripts/ui/CharacterCreation.gd` failed to parse:
 
@@ -60,7 +63,8 @@ at: GDScript::reload (res://scripts/ui/PrologueSequence.gd:40)
 
 ## Farm scene
 
-![Farm scene with a flat gray field and a HUD showing Year 1, Day 1, Elias Coalroot - Age 43, empty inventory, and Advance Day](assets/screenshots/05-farm-scene.png)
+![Farm scene with a flat gray field and a HUD showing Year 1, Day 1, Elias Coalroot - Age 43, empty inventory, and
+Advance Day](assets/screenshots/05-farm-scene.png)
 
 The farm scene loads a 10 x 10 grid of tile nodes and a HUD. In the same run:
 

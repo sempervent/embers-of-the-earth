@@ -31,28 +31,28 @@ func _initialize_systems():
 	procedural_music = ProceduralMusicClass.new()
 	procedural_music.name = "ProceduralMusic"
 	add_child(procedural_music)
-	
+
 	ambient_sound = AmbientSoundManagerClass.new()
 	ambient_sound.name = "AmbientSound"
 	add_child(ambient_sound)
-	
+
 	weather_system = WeatherSystemClass.new()
 	weather_system.name = "WeatherSystem"
 	add_child(weather_system)
-	
+
 	visual_effects = VisualEffectsClass.new()
 	visual_effects.name = "VisualEffects"
 	add_child(visual_effects)
-	
+
 	journal_system = JournalSystemClass.new()
 	journal_system.name = "JournalSystem"
 	add_child(journal_system)
-	
+
 	# Connect cross-system references
 	weather_system.ambient_sound = ambient_sound
 	weather_system.procedural_music = procedural_music
 	weather_system.visual_effects = visual_effects
-	
+
 	atmosphere_initialized.emit()
 
 func _connect_signals():
@@ -61,18 +61,18 @@ func _connect_signals():
 	if not game_manager:
 		push_error("GameManager not found!")
 		return
-	
+
 	# Connect game manager signals
 	game_manager.day_advanced.connect(_on_day_advanced)
 	game_manager.year_advanced.connect(_on_year_advanced)
-	
+
 	if game_manager.player:
 		game_manager.player.player_aged.connect(_on_player_aged)
 		game_manager.player.player_died.connect(_on_player_died)
-	
+
 	# Connect weather signals
 	weather_system.weather_changed.connect(_on_weather_changed)
-	
+
 	# Connect journal signals
 	journal_system.journal_entry_added.connect(_on_journal_entry_added)
 
@@ -80,7 +80,7 @@ func _on_day_advanced(day: int):
 	## Handle day advancement
 	# Update time of day for systems
 	var time_of_day = _get_time_of_day(day)
-	
+
 	procedural_music.update_condition("time_of_day", time_of_day)
 	ambient_sound.update_condition("time_of_day", time_of_day)
 	visual_effects.set_time_of_day_modulation(time_of_day)
@@ -89,7 +89,7 @@ func _on_year_advanced(year: int):
 	## Handle year advancement
 	if journal_system:
 		journal_system.set_year(year)
-	
+
 	# Add yearly journal entry
 	if game_manager and game_manager.player:
 		var crop_count = _count_crops()
@@ -102,7 +102,7 @@ func _on_year_advanced(year: int):
 func _on_player_aged(new_age: int):
 	## Handle player aging
 	procedural_music.update_condition("player_age", new_age)
-	
+
 	# Slow down music as player ages
 	if new_age > 60:
 		procedural_music.update_condition("player_dying", true)
@@ -117,10 +117,10 @@ func _on_player_died(successor: Dictionary):
 			successor.get("name", "Unknown"),
 			"age"
 		)
-	
+
 	# Trigger death music
 	procedural_music.update_condition("player_dying", true)
-	
+
 	# Fade out ambient sounds
 	ambient_sound.fade_out_all(3.0)
 
@@ -171,4 +171,3 @@ func trigger_crop_growth_event():
 	## Trigger when crops are growing
 	procedural_music.update_condition("crops_growing", true)
 	procedural_music.update_condition("entropy_level", 0.5)
-

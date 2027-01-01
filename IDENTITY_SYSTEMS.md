@@ -5,12 +5,14 @@
 ### 1. Character & Family Creation ✅
 
 **Files:**
+
 - `scripts/ui/CharacterCreation.gd` - Character creation system
 - `scenes/ui/character_creation.tscn` - UI layout
 - `data/rpg/rpg_traits.json` - RPG traits with world impact
 - `data/family_identity/origins.json` - Family origin stories
 
 **Features:**
+
 - ✅ Full character creation UI
 - ✅ First name + Family name input
 - ✅ Trait selection (2 traits: 1 blessing + 1 flaw/origin)
@@ -22,6 +24,7 @@
 - ✅ Save character creation data
 
 **RPG Traits:**
+
 - **Ironblood** - +Machine affinity, Machinists +10, Rootbound -10
 - **Soilbound** - +Crop yield, Root Keepers +15, Machinists -10
 - **Oathbreaker Heir** - Starts with shame heirloom, -20 NPC opinion
@@ -34,10 +37,12 @@
 ### 2. Prologue Sequence ✅
 
 **Files:**
+
 - `scripts/ui/PrologueSequence.gd` - Prologue system
 - `data/prologue/first_winter_letter.json` - Prologue text
 
 **Features:**
+
 - ✅ "First Winter Letter" narrated sequence
 - ✅ Candlelit farmhouse scene
 - ✅ Typewriter text effect
@@ -48,16 +53,17 @@
 - ✅ No UI menus—pure storytelling
 
 **Prologue Text:**
-```
-The candle flickers in the dark. Your hands—calloused, young—hold a letter. 
+
+```text
+The candle flickers in the dark. Your hands—calloused, young—hold a letter.
 The last words of the First Farmer.
 
 'To whoever reads this:
 
-The earth remembers. Every seed planted, every harvest taken. 
+The earth remembers. Every seed planted, every harvest taken.
 The machine-god sleeps beneath, but the soil holds our history.'
 
-Tend it well. Your bloodline is your legacy. 
+Tend it well. Your bloodline is your legacy.
 Your choices echo through generations.
 
 Spring will come. The soil waits.
@@ -67,10 +73,12 @@ Your bloodline rises... or ends with you.
 ### 3. RPG Skill/Stat Framework ✅
 
 **Files:**
+
 - `scripts/rpg/RPGStatsSystem.gd` - Generational stat system
 - `data/rpg/rpg_stats.json` - Stat definitions and progression
 
 **Features:**
+
 - ✅ 5 core stats: Resolve, Mechanica, Soilcraft, Diplomacy, Vigor
 - ✅ Generational inheritance (stat inheritance factors)
 - ✅ Stat progression through actions (no XP bars)
@@ -79,6 +87,7 @@ Your bloodline rises... or ends with you.
 - ✅ Sync with Player stats
 
 **Stats:**
+
 - **Resolve** - Mental fortitude, hazard choices, negotiation
 - **Mechanica** - Machine efficiency, production, repair
 - **Soilcraft** - Crop yield, soil mood management
@@ -88,6 +97,7 @@ Your bloodline rises... or ends with you.
 ### 4. Skill Progression Through Actions ✅
 
 **Features:**
+
 - ✅ Harvest 50 crops → +Soilcraft
 - ✅ Repair 10 machines → +Mechanica
 - ✅ Complete 20 trades → +Diplomacy
@@ -101,9 +111,11 @@ Your bloodline rises... or ends with you.
 ### 5. Family Crest, Banner & Motto ✅
 
 **Files:**
+
 - `scripts/rpg/FamilyIdentitySystem.gd` - Family identity management
 
 **Features:**
+
 - ✅ Procedurally generated family crest
 - ✅ Crest elements based on origin (gear, root, flame, etc.)
 - ✅ Family motto (from origin, can change)
@@ -112,6 +124,7 @@ Your bloodline rises... or ends with you.
 - ✅ Crest generation ready for visual implementation
 
 **Origins & Mottoes:**
+
 - **Machine-Aligned**: "Steel Endures" (gear, flame, steel)
 - **Nature-Aligned**: "Life Persists" (root, leaf, vine)
 - **Exiled Refugees**: "We Endure" (road, star, ash)
@@ -120,10 +133,12 @@ Your bloodline rises... or ends with you.
 ### 6. Title System ✅
 
 **Files:**
+
 - `scripts/rpg/TitleSystem.gd` - Title management
 - `data/rpg/titles.json` - Title definitions
 
 **Features:**
+
 - ✅ Earned titles based on achievements
 - ✅ Title effects (stat bonuses, faction opinions)
 - ✅ Automatic requirement checking
@@ -132,6 +147,7 @@ Your bloodline rises... or ends with you.
 - ✅ Display string for all titles
 
 **Titles:**
+
 - **Keeper of the Ashlands** - Soilcraft 50, 200 harvests
 - **Breaker of Oaths** - Broken 2 contracts
 - **Soil-Walker** - Soilcraft 40, 50 memory interactions
@@ -171,11 +187,13 @@ Your bloodline rises... or ends with you.
 ### From Simulation to RPG
 
 **Before (Simulation):**
+
 - Player is "Elias Coalroot" (fixed)
 - Traits are generic
 - No personal connection
 
 **After (RPG):**
+
 - Player creates their own family
 - Personal name and history
 - Traits have world impact
@@ -239,6 +257,7 @@ if title_system.has_title("keeper_of_ashlands"):
 ## Files Created
 
 **Scripts (6 new files):**
+
 - `scripts/ui/CharacterCreation.gd`
 - `scripts/ui/PrologueSequence.gd`
 - `scripts/rpg/RPGStatsSystem.gd`
@@ -246,9 +265,11 @@ if title_system.has_title("keeper_of_ashlands"):
 - `scripts/rpg/FamilyIdentitySystem.gd`
 
 **Scenes (1 new file):**
+
 - `scenes/ui/character_creation.tscn`
 
 **Data (5 new files):**
+
 - `data/rpg/rpg_traits.json`
 - `data/rpg/rpg_stats.json`
 - `data/rpg/titles.json`
@@ -256,6 +277,7 @@ if title_system.has_title("keeper_of_ashlands"):
 - `data/prologue/first_winter_letter.json`
 
 **Documentation:**
+
 - `IDENTITY_SYSTEMS.md`
 
 ## Next Steps
@@ -279,4 +301,3 @@ if title_system.has_title("keeper_of_ashlands"):
 **Status**: ✅ Complete - Player now creates their legacy from the start
 
 The game has transformed from a simulation into a personal RPG experience where players inhabit their own legacy.
-

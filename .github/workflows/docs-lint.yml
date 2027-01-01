@@ -28,10 +28,10 @@ jobs:
       - name: Install markdownlint
         run: npm install -g markdownlint-cli@0.40.0
 
-      - name: Lint exhibit markdown
+      - name: Lint markdown files
         run: |
-          markdownlint README.md docs/index.md docs/getting-started.md
-          markdownlint docs/observed-build.md docs/controls.md docs/design-notes.md
+          markdownlint 'docs/**/*.md' '*.md' --fix || true
+          markdownlint 'docs/**/*.md' '*.md'
 
       - name: Check MkDocs config
         run: |

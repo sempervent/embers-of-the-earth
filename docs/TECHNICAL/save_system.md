@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"The save file remembers. Every day, every choice, every generation. The state persists. The world continues. Your legacy is written in JSON." — Engineer's Manual*
+> *"The save file remembers. Every day, every choice, every generation. The state persists. The world continues. Your
+legacy is written in JSON." — Engineer's Manual*
 
 ---
 
 ## At a Glance
 
-This document describes the save system architecture: schema versioning, serialization format, autosave mechanics, and migration procedures. Written for developers and contributors.
+This document describes the save system architecture: schema versioning, serialization format, autosave mechanics, and
+migration procedures. Written for developers and contributors.
 
 ---
 
@@ -54,6 +56,7 @@ This document describes the save system architecture: schema versioning, seriali
 ### GameManager State
 
 **Saves**:
+
 - Current year
 - Current day
 - Current season
@@ -68,6 +71,7 @@ This document describes the save system architecture: schema versioning, seriali
 ### Player State
 
 **Saves**:
+
 - Name
 - Age
 - Generation
@@ -87,6 +91,7 @@ This document describes the save system architecture: schema versioning, seriali
 ### Farm Grid State
 
 **Saves**:
+
 - Tile states (10×10 grid)
 - Crop data per tile
 - Soil memory per tile
@@ -101,6 +106,7 @@ This document describes the save system architecture: schema versioning, seriali
 ### NPC State
 
 **Saves**:
+
 - NPC opinions
 - Memory events
 - Current locations
@@ -115,6 +121,7 @@ This document describes the save system architecture: schema versioning, seriali
 ### Entropy State
 
 **Saves**:
+
 - Order level (0-100)
 - Wild level (0-100)
 - History (events, milestones)
@@ -129,6 +136,7 @@ This document describes the save system architecture: schema versioning, seriali
 ### Lineage State
 
 **Saves**:
+
 - Family tree (generations)
 - Marriage contracts
 - Heir data
@@ -262,10 +270,10 @@ func migrate_v1_to_v1_1(save_data: Dictionary) -> Dictionary:
     # Add new field
     if not save_data.has("new_field"):
         save_data["new_field"] = default_value
-    
+
     # Update schema version
     save_data["schema_version"] = 1.1
-    
+
     return save_data
 ```
 
@@ -342,7 +350,8 @@ func migrate_v1_to_v1_1(save_data: Dictionary) -> Dictionary:
 
 **Target**: <1MB per save file
 
-**Optimization**: 
+**Optimization**:
+
 - Don't save procedural data (regenerate on load)
 - Compress large arrays if possible
 - Remove redundant data
@@ -361,5 +370,5 @@ func migrate_v1_to_v1_1(save_data: Dictionary) -> Dictionary:
 
 **Cross-References:**
 
-- [Architecture Overview](architecture_overview.md) • [File Structure](file_structure.md) • [Content Pipelines](content_pipelines.md) • [Game Design](../GAME_DESIGN.md)
-
+- [Architecture Overview](architecture_overview.md) • [File Structure](file_structure.md) • [Content
+  Pipelines](content_pipelines.md) • [Game Design](../GAME_DESIGN.md)

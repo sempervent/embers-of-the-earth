@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"Data flows from JSON to game state. Pipelines process content. Templates standardize format. The world expands through files." — Engineer's Manual*
+> *"Data flows from JSON to game state. Pipelines process content. Templates standardize format. The world expands
+through files." — Engineer's Manual*
 
 ---
 
 ## At a Glance
 
-This document describes the content pipeline system: data formats, JSON schemas, loading order, and asset pack system. Written for contributors and modders.
+This document describes the content pipeline system: data formats, JSON schemas, loading order, and asset pack system.
+Written for contributors and modders.
 
 ---
 
@@ -23,6 +25,7 @@ This document describes the content pipeline system: data formats, JSON schemas,
 **Structure**: Arrays of objects (for collections) or single objects (for configs)
 
 **Example**:
+
 ```json
 [
   {
@@ -43,24 +46,24 @@ This document describes the content pipeline system: data formats, JSON schemas,
 
 ### Core Data
 
-**Crops**: `data/crops.json`  
-**Soil Types**: `data/soil_types.json`  
-**Factions**: `data/factions.json`  
+**Crops**: `data/crops.json`
+**Soil Types**: `data/soil_types.json`
+**Factions**: `data/factions.json`
 **Traits**: `data/traits.json`
 
 ### Systems Data
 
-**NPCs**: `data/npcs/npcs.json`  
-**Events**: `data/world/events/world_events.json`  
-**Heirlooms**: `data/heirlooms/heirlooms.json`  
-**Settlements**: `data/world/settlements.json`  
-**Buildings**: `data/buildings/buildings.json`  
+**NPCs**: `data/npcs/npcs.json`
+**Events**: `data/world/events/world_events.json`
+**Heirlooms**: `data/heirlooms/heirlooms.json`
+**Settlements**: `data/world/settlements.json`
+**Buildings**: `data/buildings/buildings.json`
 **Recipes**: `data/buildings/recipes.json`
 
 ### RPG Data
 
-**Traits**: `data/rpg/rpg_traits.json`  
-**Stats**: `data/rpg/rpg_stats.json`  
+**Traits**: `data/rpg/rpg_traits.json`
+**Stats**: `data/rpg/rpg_stats.json`
 **Titles**: `data/rpg/titles.json`
 
 ---
@@ -155,17 +158,20 @@ This document describes the content pipeline system: data formats, JSON schemas,
 ### Dependency Order
 
 **Base Data** (loads first):
+
 - Crops
 - Soil Types
 - Factions
 - Traits
 
 **System Data** (loads after base):
+
 - NPCs (depends on factions, settlements)
 - Events (depends on settlements, factions)
 - Buildings (depends on recipes)
 
 **RPG Data** (loads after systems):
+
 - RPG Traits (depends on base traits)
 - Stats (depends on systems)
 - Titles (depends on stats)
@@ -176,7 +182,7 @@ This document describes the content pipeline system: data formats, JSON schemas,
 
 ### Pack Structure
 
-```
+```text
 content_pack/
 ├── manifest.json          # Pack metadata
 ├── crops.json              # New crops
@@ -207,7 +213,8 @@ content_pack/
 
 **Auto-Detection**: ContentLoader scans packs directory
 
-**Load Order**: 
+**Load Order**:
+
 1. Base game content
 2. User packs (alphabetical order)
 3. Conflicts resolved (user packs override base)
@@ -221,11 +228,13 @@ content_pack/
 **Format**: `snake_case` (lowercase, underscores)
 
 **Rules**:
+
 - No spaces
 - No special characters (except underscores)
 - Must be unique within type
 
 **Examples**:
+
 - `ironwheat` ✓
 - `Iron Wheat` ✗
 - `iron-wheat` ✗
@@ -238,11 +247,13 @@ content_pack/
 **Format**: `Title Case` (capitalize each word)
 
 **Rules**:
+
 - Spaces allowed
 - Special characters allowed (limited)
 - Descriptive
 
 **Examples**:
+
 - `Iron Wheat` ✓
 - `Steam-Root` ✓
 - `Old Mara` ✓
@@ -253,23 +264,23 @@ content_pack/
 
 ### Required Fields
 
-**Crops**: name, growth_stages, requires, output  
-**NPCs**: id, name, faction, settlement  
+**Crops**: name, growth_stages, requires, output
+**NPCs**: id, name, faction, settlement
 **Events**: id, name, trigger_conditions, effects
 
 ### Type Checking
 
-**Integers**: Growth stages, ages, quantities  
-**Floats**: Probabilities, multipliers (0.0-1.0)  
-**Strings**: Names, descriptions, IDs  
-**Arrays**: Lists of resources, quotes  
+**Integers**: Growth stages, ages, quantities
+**Floats**: Probabilities, multipliers (0.0-1.0)
+**Strings**: Names, descriptions, IDs
+**Arrays**: Lists of resources, quotes
 **Objects**: Nested data (output, schedule)
 
 ### Range Validation
 
-**Opinions**: -100 to +100  
-**Probabilities**: 0.0 to 1.0  
-**Ages**: 20 to 80  
+**Opinions**: -100 to +100
+**Probabilities**: 0.0 to 1.0
+**Ages**: 20 to 80
 **Years**: 1 to 100+
 
 ---
@@ -309,5 +320,5 @@ content_pack/
 
 **Cross-References:**
 
-- [Modding Guide](modding_guide.md) • [File Structure](file_structure.md) • [Save System](save_system.md) • [Architecture Overview](architecture_overview.md)
-
+- [Modding Guide](modding_guide.md) • [File Structure](file_structure.md) • [Save System](save_system.md) •
+  [Architecture Overview](architecture_overview.md)

@@ -21,10 +21,10 @@ func _ready():
 	if not game_manager:
 		push_error("GameManager not found as autoload!")
 		return
-	
+
 	# Connect farm grid to game manager
 	game_manager.farm_grid = farm_grid
-	
+
 	# Initialize atmosphere systems
 	var atm_class = load("res://scripts/atmosphere/AtmosphereManager.gd")
 	if atm_class:
@@ -32,11 +32,11 @@ func _ready():
 		atmosphere_manager = atm_instance
 		atmosphere_manager.name = "AtmosphereManager"
 		add_child(atmosphere_manager)
-	
+
 	# Connect player signals
 	if player:
 		player.tile_interacted.connect(_on_tile_interacted)
-	
+
 	# Setup input actions
 	_setup_input_map()
 
@@ -52,4 +52,3 @@ func _on_tile_interacted(tile: Node2D, action: String):  # tile will be Tile typ
 	## Called when player interacts with a tile
 	print("Tile interaction: ", action, " on tile ", tile.tile_position)
 	# Update UI if needed
-

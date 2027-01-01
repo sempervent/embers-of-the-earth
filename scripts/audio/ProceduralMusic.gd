@@ -77,45 +77,45 @@ func update_condition(condition_name: String, value):
 func _update_music_for_conditions():
 	## Update active layers and music state based on conditions
 	var old_layers = active_layers.duplicate()
-	
+
 	# Reset all layers
 	for layer in active_layers:
 		active_layers[layer] = false
-	
+
 	# Morning calm: sparse banjo + soft wind + ticking valves
 	if conditions.time_of_day == "morning" and conditions.weather == "clear":
 		active_layers["banjo"] = true
 		active_layers["percussion"] = true
 		state = "calm"
-	
+
 	# Dust storm: droning harmonium + low brass + metallic scraping
 	elif conditions.weather == "dust_storm":
 		active_layers["harmonium"] = true
 		active_layers["brass"] = true
 		active_layers["percussion"] = true
 		state = "tense"
-	
+
 	# Player aging: cracked music box, slowed & detuned
 	elif conditions.player_age > 60 or conditions.player_dying:
 		active_layers["harmonium"] = true  # Music box-like
 		tempo = 60.0 * (1.0 - (conditions.player_age - 60) / 40.0)  # Slow down with age
 		state = "melancholic"
-	
+
 	# Death of farmer: wind howling over empty strings, heartbeat stops
 	elif conditions.player_dying:
 		active_layers["violin"] = true
 		tempo = 30.0  # Very slow
 		state = "mournful"
-	
+
 	# Crops growing: add layers as entropy increases
 	if conditions.crops_growing:
 		active_layers["steel_guitar"] = true
-	
+
 	# Machine awakening: mechanical sounds intensify
 	if conditions.machine_awakening:
 		active_layers["percussion"] = true
 		active_layers["brass"] = true
-	
+
 	# Emit signals for layer changes
 	for layer_name in active_layers:
 		if active_layers[layer_name] != old_layers[layer_name]:
@@ -127,7 +127,7 @@ func _update_layer_audio(layer_name: String, active: bool):
 	var player = audio_players.get(layer_name)
 	if not player:
 		return
-	
+
 	if active:
 		# Start playing (if audio stream loaded)
 		# if audio_streams.has(layer_name):
@@ -142,14 +142,14 @@ func generate_chord_progression(length: int = 4) -> Array[int]:
 	## Generate a chord progression using Markov chain
 	var progression: Array[int] = []
 	var current_state = "i"  # Start on minor tonic
-	
+
 	for i in length:
 		progression.append(_state_to_chord(current_state))
 		# Get next state from Markov chain
 		var transitions = chord_markov.get(current_state, [])
 		if transitions.is_empty():
 			break
-		
+
 		var rand_val = randf()
 		var cumulative = 0.0
 		for transition in transitions:
@@ -157,7 +157,7 @@ func generate_chord_progression(length: int = 4) -> Array[int]:
 			if rand_val <= cumulative:
 				current_state = transition[0]
 				break
-	
+
 	return progression
 
 func _state_to_chord(state: String) -> int:
@@ -182,13 +182,13 @@ func _play_next_chord():
 	## Play the next chord in the progression
 	if current_chord_index >= chord_progression.size():
 		current_chord_index = 0
-	
+
 	var chord_root = chord_progression[current_chord_index]
 	# Synthesize or trigger MIDI for this chord
 	_trigger_chord(chord_root)
-	
+
 	current_chord_index += 1
-	
+
 	# Schedule next chord based on tempo
 	var next_time = 60.0 / tempo * 4.0  # 4/4 time, whole note per chord
 	get_tree().create_timer(next_time).timeout.connect(_play_next_chord)
@@ -211,4 +211,3 @@ func set_tempo(bpm: float):
 
 func get_tempo() -> float:
 	return tempo
-
