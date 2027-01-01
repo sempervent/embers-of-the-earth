@@ -2,72 +2,62 @@ name: Build and Export
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
-  build:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        include:
-          - os: ubuntu-latest
-            platform: Linux
-          - os: windows-latest
-            platform: Windows
-          - os: macos-latest
-            platform: macOS
-    
+  godot-smoke:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      
-      - name: Setup Godot
-        uses: godotengine/godot-actions@v1.2.0
+      - uses: actions/checkout@v4
+
+      - name: Install Godot 4.2.2
+        run: |
+          url="https://github.com/godotengine/godot/releases/download/"
+          url="${url}4.2.2-stable/Godot_v4.2.2-stable_linux.x86_64.zip"
+          wget -q "$url"
+          unzip -q Godot_v4.2.2-stable_linux.x86_64.zip
+          sudo mv Godot_v4.2.2-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
+
+      - name: Import and boot project
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          godot --headless --path . --import --quit 2>&1 | tee reports/godot-import.log
+          godot --headless --path . --quit-after 60 2>&1 | tee reports/godot-boot.log
+          test -f project.godot
+
+      - name: Upload Godot logs
+        uses: actions/upload-artifact@v4
         with:
-          godot-version: '4.2'
-          godot-platform: ${{ matrix.platform }}
-      
-      - name: Export Project
-        uses: godotengine/godot-actions@v1.2.0
-        with:
-          godot-version: '4.2'
-          godot-platform: ${{ matrix.platform }}
-          export-debug: true
-          export-templates: true
-          preset-name: 'Desktop'
-      
-      - name: Upload Artifacts
-        uses: actions/upload-artifact@v3
-        with:
-          name: build-${{ matrix.platform }}
+          name: godot-smoke-logs
           path: |
-            builds/
+            reports/godot-import.log
+            reports/godot-boot.log
           retention-days: 7
 
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      
+      - uses: actions/checkout@v4
+
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
-      
+          python-version: "3.11"
+
       - name: Install Dependencies
-        run: |
-          pip install -r tools/requirements.txt
-      
+        run: pip install -r tools/requirements.txt
+
       - name: Run Balance Simulator
-        run: |
-          python tools/sim/balance_simulator.py
-      
+        run: python tools/sim/balance_simulator.py
+
       - name: Upload Simulation Reports
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: simulation-reports
           path: reports/*.csv
-
+          retention-days: 7

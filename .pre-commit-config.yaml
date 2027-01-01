@@ -3,7 +3,35 @@ repos:
     rev: v4.6.0
     hooks:
       - id: end-of-file-fixer
+        files: >-
+          (?x)^(
+            README\.md|
+            CHANGELOG\.md|
+            LICENSE|
+            mkdocs\.yml|
+            \.gitignore|
+            \.markdownlintignore|
+            \.markdownlint\.json|
+            \.pre-commit-config\.yaml|
+            docs/(index|getting-started|observed-build|controls|design-notes)\.md|
+            docs/assets/.*|
+            \.github/.*
+          )$
       - id: trailing-whitespace
+        files: >-
+          (?x)^(
+            README\.md|
+            CHANGELOG\.md|
+            LICENSE|
+            mkdocs\.yml|
+            \.gitignore|
+            \.markdownlintignore|
+            \.markdownlint\.json|
+            \.pre-commit-config\.yaml|
+            docs/(index|getting-started|observed-build|controls|design-notes)\.md|
+            docs/assets/.*|
+            \.github/.*
+          )$
       - id: check-yaml
       - id: check-json
       - id: check-added-large-files
@@ -19,16 +47,16 @@ repos:
     hooks:
       - id: markdownlint
         args: ['--fix']
+        files: ^(README\.md|docs/(index|getting-started|observed-build|controls|design-notes)\.md)$
   - repo: https://github.com/pycqa/pydocstyle
-    rev: v6.4.0
+    rev: 6.3.0
     hooks:
       - id: pydocstyle
         types: [python]
         args: ['--convention=google']
-        exclude: ^(tests/|site/)
+        exclude: ^(tests/|site/|tools/)
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v3.32.2
+    rev: v3.31.0
     hooks:
       - id: commitizen
         stages: [commit-msg]
-

@@ -8,16 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Initial template repository setup
+- Public exhibit documentation for the current Godot prototype
 
-## [0.1.0] - YYYY-MM-DD
+## [0.1.0] - 2025-11-02
 
 ### Added
-- MkDocs documentation setup with Material theme
-- GitHub Pages automatic deployment
+- Initial Godot prototype sources and design notes
+- MkDocs documentation setup
+- GitHub Pages workflow
 - Pre-commit hooks configuration
 - Issue templates for bugs and features
 
-[Unreleased]: https://github.com/your-org/your-repo/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/your-org/your-repo/releases/tag/v0.1.0
-
+[Unreleased]: https://github.com/sempervent/embers-of-the-earth/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/sempervent/embers-of-the-earth/releases/tag/v0.1.0

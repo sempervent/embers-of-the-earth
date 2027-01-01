@@ -2,7 +2,8 @@ name: Deploy MkDocs to GitHub Pages
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -34,12 +35,30 @@ jobs:
       - name: Build site
         run: mkdocs build --strict --site-dir site
 
+      - name: Check exhibit output
+        run: |
+          test -f site/index.html
+          grep -q "Embers of the Earth" site/index.html
+          pattern='Your Project|your-org-or-user|yourusername|<your-repo>'
+          if grep -R -E "$pattern" site mkdocs.yml README.md; then
+            echo "Placeholder branding or links remain"
+            exit 1
+          fi
+
+      - name: Upload review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mkdocs-site
+          path: site
+          retention-days: 14
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -49,4 +68,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

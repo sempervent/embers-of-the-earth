@@ -33,8 +33,7 @@ body:
     id: terms
     attributes:
       label: Code of Conduct
-      description: By submitting this issue, you agree to follow our [Code of Conduct](https://example.com)
+      description: By submitting this issue, you agree to follow the repository license terms.
       options:
         - label: I have searched existing issues to make sure this is not a duplicate
           required: true
-

@@ -42,5 +42,4 @@ Fans of Stardew Valley, Kentucky Route Zero, The Last of Us, Fallout, Darkwood
 
 ## Press Contact
 
-[Contact information]
-
+Repository: https://github.com/sempervent/embers-of-the-earth

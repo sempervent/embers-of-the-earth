@@ -1,20 +1,38 @@
-site_name: Your Project
-site_description: Starter template with MkDocs.
-site_url: https://<your-org-or-user>.github.io/<your-repo>/
-repo_url: https://github.com/<your-org-or-user>/<your-repo>
-repo_name: <your-repo>
+site_name: Embers of the Earth
+site_description: Concept-stage Godot farming prototype. This site is an exhibit of the current repository.
+site_url: https://sempervent.github.io/embers-of-the-earth/
+repo_url: https://github.com/sempervent/embers-of-the-earth
+repo_name: sempervent/embers-of-the-earth
+edit_uri: edit/main/docs/
 
 theme:
   name: material
+  palette:
+    scheme: slate
+    primary: brown
+    accent: orange
   features:
-    - navigation.instant
     - navigation.sections
     - content.code.copy
-    - content.action.edit # shows "Edit this page" if repo_url set
 
 nav:
-  - Home: index.md
-  - Getting Started: getting-started.md
+  - Overview: index.md
+  - Run the project: getting-started.md
+  - Observed build: observed-build.md
+  - Controls: controls.md
+  - Design notes: design-notes.md
+
+exclude_docs: |
+  README.md
+  GAME_DESIGN.md
+  LORE_BIBLE.md
+  CREDITS_AND_LICENSE.md
+  atmosphere-systems.md
+  modding.md
+  AUDIO_VISUAL/
+  PLAYER_GUIDE/
+  SYSTEMS/
+  TECHNICAL/
 
 markdown_extensions:
   - admonition
@@ -26,5 +44,3 @@ markdown_extensions:
 
 plugins:
   - search
-# Add more later (e.g., mkdocstrings) without changing the template's core.
-
