@@ -24,7 +24,7 @@ jobs:
             export_template: macos
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Setup Godot
         uses: firebelley/godot-export@v3.1.0
