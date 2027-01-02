@@ -20,7 +20,7 @@ func _ready():
 	game_manager = GameManager.instance
 	if game_manager:
 		player = game_manager.player
-	
+
 	if not player:
 		push_error("Player not found!")
 
@@ -28,30 +28,30 @@ func propose_marriage(faction_id: String, terms_id: String = "") -> Dictionary:
 	## Propose marriage to a faction
 	var loader = DataLoader.new()
 	var terms_list = loader.load_json_file("res://data/marriage_terms.json")
-	
+
 	var contract: Dictionary = {}
-	
+
 	# Find matching contract
 	for terms in terms_list:
 		if terms.get("faction") == faction_id:
 			contract = terms.duplicate()
 			break
-	
+
 	if contract.is_empty():
 		push_error("No marriage terms found for faction: " + faction_id)
 		return {}
-	
+
 	# Generate spouse data
 	var spouse_data = _generate_spouse(faction_id, contract)
 	contract["spouse"] = spouse_data
-	
+
 	# Add obligations tracking
 	contract["obligations_fulfilled"] = {}
 	contract["years_active"] = 0
-	
+
 	# Store contract
 	active_contracts.append(contract)
-	
+
 	marriage_proposed.emit(contract)
 	return contract
 
@@ -59,28 +59,28 @@ func accept_marriage(contract: Dictionary) -> bool:
 	## Accept a marriage contract
 	if not player:
 		return false
-	
+
 	# Check if player can fulfill dowry
 	if not _can_fulfill_dowry(contract):
 		push_warning("Cannot fulfill dowry requirements!")
 		return false
-	
+
 	# Fulfill dowry
 	_fulfill_dowry(contract)
-	
+
 	# Apply benefits
 	_apply_benefits(contract)
-	
+
 	# Move to completed contracts
 	active_contracts.erase(contract)
 	completed_contracts.append(contract)
-	
+
 	# Generate child after marriage (1 year later)
 	var spouse = contract.get("spouse", {})
 	_schedule_child_birth(spouse, contract)
-	
+
 	marriage_accepted.emit(contract, spouse)
-	
+
 	# Add journal entry
 	var atmosphere = get_tree().get_first_node_in_group("atmosphere") as AtmosphereManager
 	if atmosphere and atmosphere.journal_system:
@@ -92,7 +92,7 @@ func accept_marriage(contract: Dictionary) -> bool:
 			player.name,
 			""
 		)
-	
+
 	return true
 
 func decline_marriage(contract: Dictionary):
@@ -104,24 +104,24 @@ func _can_fulfill_dowry(contract: Dictionary) -> bool:
 	## Check if player can fulfill dowry requirements
 	if not player:
 		return false
-	
+
 	var dowry = contract.get("dowry", {})
 	var items = dowry.get("items", {})
-	
+
 	var inventory = player.get_inventory()
 	for item in items:
 		var required = items[item]
 		var available = inventory.get(item, 0)
 		if available < required:
 			return false
-	
+
 	return true
 
 func _fulfill_dowry(contract: Dictionary):
 	## Fulfill dowry requirements
 	var dowry = contract.get("dowry", {})
 	var items = dowry.get("items", {})
-	
+
 	for item in items:
 		var quantity = items[item]
 		player.remove_item(item, quantity)
@@ -129,20 +129,20 @@ func _fulfill_dowry(contract: Dictionary):
 func _apply_benefits(contract: Dictionary):
 	## Apply marriage benefits
 	var benefits = contract.get("benefits", {})
-	
+
 	# Tech benefits
 	if benefits.has("tech"):
 		var tech_items = benefits.get("tech", [])
 		for tech in tech_items:
 			# Would unlock technology
 			pass
-	
+
 	# Seeds
 	if benefits.has("seeds"):
 		var seeds = benefits.get("seeds", [])
 		for seed in seeds:
 			player.add_item(seed, 5)
-	
+
 	# Reputation
 	if benefits.has("reputation"):
 		var rep = benefits.get("reputation", {})
@@ -150,11 +150,11 @@ func _apply_benefits(contract: Dictionary):
 			if not player.faction_relations.has(faction):
 				player.faction_relations[faction] = 0
 			player.faction_relations[faction] += rep[faction]
-	
+
 	# Knowledge (would unlock features)
 	if benefits.has("knowledge"):
 		pass
-	
+
 	# Security/services (would activate features)
 	if benefits.has("security"):
 		pass
@@ -165,22 +165,22 @@ func process_year_tick():
 	## Process obligations and events each year
 	for contract in completed_contracts:
 		contract["years_active"] = contract.get("years_active", 0) + 1
-		
+
 		# Check obligations
 		var obligations = contract.get("obligations", {})
-		
+
 		# Tribute
 		if obligations.has("tribute"):
 			var tribute = obligations.get("tribute", {})
 			_check_tribute(tribute, contract)
-		
+
 		# Apprenticeship
 		if obligations.has("apprenticeship_years"):
 			var years = obligations.get("apprenticeship_years", 0)
 			if contract["years_active"] < years:
 				# Still in apprenticeship
 				pass
-		
+
 		# Military service
 		if obligations.has("military_service"):
 			var years = obligations.get("military_service", 0)
@@ -192,13 +192,13 @@ func _check_tribute(tribute: Dictionary, contract: Dictionary):
 	## Check if tribute obligations are met
 	var inventory = player.get_inventory()
 	var missing_items: Array[String] = []
-	
+
 	for item in tribute:
 		var required = tribute[item]
 		var available = inventory.get(item, 0)
 		if available < required:
 			missing_items.append(item)
-	
+
 	if not missing_items.is_empty():
 		# Tribute not met - reputation penalty
 		var faction = contract.get("faction", "")
@@ -209,7 +209,7 @@ func _check_tribute(tribute: Dictionary, contract: Dictionary):
 		for item in tribute:
 			var quantity = tribute[item]
 			player.remove_item(item, quantity)
-		
+
 		# Reputation bonus
 		var faction = contract.get("faction", "")
 		if player.faction_relations.has(faction):
@@ -219,11 +219,11 @@ func _generate_spouse(faction_id: String, contract: Dictionary) -> Dictionary:
 	## Generate spouse data procedurally
 	var traits_loader = DataLoader.new()
 	var all_traits = traits_loader.load_json_file("res://data/traits.json")
-	
+
 	# Faction-based trait selection
 	var faction_traits = _get_faction_traits(faction_id)
 	var spouse_traits: Array[String] = []
-	
+
 	# Select 2-3 traits
 	var trait_count = randi_range(2, 3)
 	for i in trait_count:
@@ -231,16 +231,16 @@ func _generate_spouse(faction_id: String, contract: Dictionary) -> Dictionary:
 		var trait = trait_options[randi() % trait_options.size()]
 		if not spouse_traits.has(trait):
 			spouse_traits.append(trait)
-	
+
 	# Generate name (would use name generator)
 	var spouse_name = _generate_name(faction_id)
-	
+
 	# Generate stats influenced by faction
 	var spouse_stats = _generate_spouse_stats(faction_id)
-	
+
 	# Generate appearance seed (for sprite generation)
 	var appearance_seed = randi()
-	
+
 	return {
 		"name": spouse_name,
 		"faction": faction_id,
@@ -269,10 +269,10 @@ func _generate_name(faction_id: String) -> String:
 	# Simplified name generation
 	var first_names = ["Elena", "Marcus", "Lydia", "Theo", "Iris", "Caleb"]
 	var last_names = ["Coalroot", "Steamforge", "Rootbound", "Brasswood", "Ironleaf"]
-	
+
 	var first = first_names[randi() % first_names.size()]
 	var last = last_names[randi() % last_names.size()]
-	
+
 	return first + " " + last
 
 func _generate_spouse_stats(faction_id: String) -> Dictionary:
@@ -285,7 +285,7 @@ func _generate_spouse_stats(faction_id: String) -> Dictionary:
 		"resilience": 10,
 		"travel": 5
 	}
-	
+
 	# Faction bonuses
 	match faction_id:
 		"machinists":
@@ -300,14 +300,14 @@ func _generate_spouse_stats(faction_id: String) -> Dictionary:
 		"ash_caravans":
 			base_stats["travel"] += 5
 			base_stats["diplomacy"] += 3
-	
+
 	return base_stats
 
 func _schedule_child_birth(spouse: Dictionary, contract: Dictionary):
 	## Schedule child birth after marriage
 	# Children are born 1-2 years after marriage
 	var birth_delay = randi_range(1, 2)
-	
+
 	# Would schedule with game manager
 	# For now, simplified: check in process_year_tick
 	contract["child_due_year"] = GameManager.current_year + birth_delay
@@ -326,42 +326,42 @@ func _generate_child(spouse: Dictionary, contract: Dictionary):
 	## Generate a child from parents
 	var child_traits: Array[String] = []
 	var child_stats: Dictionary = {}
-	
+
 	# Inherit traits from both parents
 	var parent_traits = player.traits.duplicate()
 	var spouse_traits = spouse.get("traits", [])
-	
+
 	# Each parent contributes 1-2 traits
 	var parent_trait_count = min(2, parent_traits.size())
 	var spouse_trait_count = min(2, spouse_traits.size())
-	
+
 	for i in range(parent_trait_count):
 		if not parent_traits.is_empty():
 			var trait = parent_traits[randi() % parent_traits.size()]
 			if not child_traits.has(trait):
 				child_traits.append(trait)
-	
+
 	for i in range(spouse_trait_count):
 		if not spouse_traits.is_empty():
 			var trait = spouse_traits[randi() % spouse_traits.size()]
 			if not child_traits.has(trait):
 				child_traits.append(trait)
-	
+
 	# Generate stats (average of parents + random)
 	var parent_stats = player.stats.duplicate()
 	var spouse_stats = spouse.get("stats", {})
-	
+
 	for stat in parent_stats:
 		var parent_val = parent_stats[stat]
 		var spouse_val = spouse_stats.get(stat, parent_val)
 		var average = (parent_val + spouse_val) / 2.0
 		child_stats[stat] = average + randf_range(-2, 2)
 		child_stats[stat] = max(1, child_stats[stat])  # Minimum 1
-	
+
 	# Generate name and appearance
 	var child_name = _generate_child_name(spouse.get("name", ""))
 	var appearance_seed = randi()
-	
+
 	var child_data = {
 		"name": child_name,
 		"age": 0,
@@ -372,12 +372,12 @@ func _generate_child(spouse: Dictionary, contract: Dictionary):
 		"parent2": spouse.get("name", ""),
 		"appearance_seed": appearance_seed
 	}
-	
+
 	# Add to player's children
 	player.add_child(child_data)
-	
+
 	child_born.emit(child_data)
-	
+
 	# Add journal entry
 	var atmosphere = get_tree().get_first_node_in_group("atmosphere") as AtmosphereManager
 	if atmosphere and atmosphere.journal_system:
@@ -387,20 +387,20 @@ func _generate_child_name(spouse_name: String) -> String:
 	## Generate child name
 	var first_names = ["Elias", "Maya", "Owen", "Sage", "Rex", "Iris"]
 	var last_names = ["Coalroot", "Steamforge", "Rootbound"]
-	
+
 	var first = first_names[randi() % first_names.size()]
 	var last = last_names[randi() % last_names.size()]
-	
+
 	return first + " " + last
 
 func handle_player_death(successor: Dictionary):
 	## Handle succession when player dies
 	# Successor is a child
 	var new_generation = successor.get("generation", 1)
-	
+
 	if new_generation > 1:
 		generation_advanced.emit(new_generation)
-		
+
 		# Update lineage tree
 		if not lineage_tree.has("generations"):
 			lineage_tree["generations"] = []
@@ -421,4 +421,3 @@ func get_active_contracts() -> Array[Dictionary]:
 func get_completed_contracts() -> Array[Dictionary]:
 	## Get completed marriage contracts
 	return completed_contracts.duplicate()
-

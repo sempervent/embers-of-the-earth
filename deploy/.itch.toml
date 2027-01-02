@@ -9,4 +9,3 @@ filename = "embers-v{version}-macos.zip"
 [[actions]]
 channel = "linux"
 filename = "embers-v{version}-linux.zip"
-

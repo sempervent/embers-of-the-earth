@@ -18,7 +18,7 @@ var current_step: int = -1
 func _ready():
 	set_visible(false)
 	add_to_group("tutorial_ui")
-	
+
 	if continue_button:
 		continue_button.pressed.connect(_on_continue_pressed)
 	if skip_button:
@@ -27,16 +27,16 @@ func _ready():
 func show_step(title: String, message: String, step: int):
 	## Show a tutorial step
 	current_step = step
-	
+
 	if title_label:
 		title_label.text = title
 	if message_label:
 		message_label.text = "[color=#D4AF37]" + message + "[/color]"  # Brass color
 	if journal_hint:
 		journal_hint.text = "Check your journal for more context."
-	
+
 	set_visible(true)
-	
+
 	# Fade in
 	var tween = create_tween()
 	modulate.a = 0.0
@@ -64,4 +64,3 @@ func _on_skip_pressed():
 	## Skip tutorial
 	skip_requested.emit()
 	hide()
-

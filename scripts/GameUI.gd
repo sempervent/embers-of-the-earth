@@ -14,14 +14,14 @@ var game_manager: GameManager
 
 func _ready():
 	game_manager = GameManager.instance
-	
+
 	if game_manager:
 		game_manager.day_advanced.connect(_on_day_advanced)
 		game_manager.year_advanced.connect(_on_year_advanced)
-		
+
 		if game_manager.player:
 			game_manager.player.player_aged.connect(_on_player_aged)
-	
+
 	advance_day_button.pressed.connect(_on_advance_day_pressed)
 	_update_ui()
 
@@ -29,18 +29,18 @@ func _update_ui():
 	## Updates all UI elements
 	if game_manager:
 		date_label.text = game_manager.get_date_string()
-		
+
 		if game_manager.player:
 			var player_name = game_manager.player.character_name if game_manager.player.has("character_name") else game_manager.player.name
 			player_age_label.text = player_name + " - Age " + str(game_manager.player.age)
 			_update_inventory()
-	
+
 	_update_action_buttons()
 
 func _update_inventory():
 	## Updates the inventory display
 	inventory_list.clear()
-	
+
 	if game_manager and game_manager.player:
 		var inventory = game_manager.player.get_inventory()
 		for item in inventory:
@@ -65,4 +65,3 @@ func _on_advance_day_pressed():
 	if game_manager:
 		game_manager.advance_day()
 		_update_ui()
-

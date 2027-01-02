@@ -31,17 +31,17 @@ func _ready():
 	else:
 		queue_free()
 		return
-	
+
 	# Initialize player (will be customized in character creation)
 	var player_instance = PlayerClass.new()
 	player = player_instance
 	add_child(player_instance)
-	
+
 	# Start day advancement timer (advance day every 60 seconds for testing)
 	# In real gameplay, this would be controlled by player actions
 	# For now, add a timer that advances days periodically
 	start_day_timer()
-	
+
 	# Initialize with old farmer setup (dies after year 1)
 	_initialize_old_farmer_setup()
 
@@ -49,32 +49,32 @@ func advance_day():
 	## Advances the game by one day
 	if is_paused:
 		return
-	
+
 	current_day += 1
-	
+
 	# Check for season change
 	var season_index = int((current_day - 1) / DAYS_PER_SEASON) % SEASONS.size()
 	current_season = SEASONS[season_index]
-	
+
 	# Check for year change
 	if (current_day - 1) % DAYS_PER_YEAR == 0 and current_day > 1:
 		advance_year()
-	
+
 	# Advance crop growth
 	if farm_grid:
 		farm_grid.advance_all_crops()
-	
+
 	day_advanced.emit(current_day)
 
 func advance_year():
 	## Advances the game by one year
 	current_year += 1
-	
+
 	# Age player
 	var died = player.age_up()
 	if died:
 		_handle_player_death()
-	
+
 	year_advanced.emit(current_year)
 
 func _handle_player_death():
@@ -101,15 +101,15 @@ func save_game(path: String = "user://savegame.json") -> bool:
 		"player": player.get_player_data() if player else {},
 		"farm": farm_grid.get_farm_data() if farm_grid else {}
 	}
-	
+
 	var file = FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		push_error("Failed to open save file: " + path)
 		return false
-	
+
 	file.store_string(JSON.stringify(save_data))
 	file.close()
-	
+
 	return true
 
 func load_game(path: String = "user://savegame.json") -> bool:
@@ -117,34 +117,34 @@ func load_game(path: String = "user://savegame.json") -> bool:
 	if not FileAccess.file_exists(path):
 		push_error("Save file not found: " + path)
 		return false
-	
+
 	var file = FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		push_error("Failed to open save file: " + path)
 		return false
-	
+
 	var json_string = file.get_as_text()
 	file.close()
-	
+
 	var json = JSON.new()
 	var parse_result = json.parse(json_string)
-	
+
 	if parse_result != OK:
 		push_error("JSON parse error: " + json.get_error_message())
 		return false
-	
+
 	var save_data = json.get_data()
-	
+
 	current_day = save_data.get("current_day", 1)
 	current_year = save_data.get("current_year", 1)
 	current_season = save_data.get("current_season", "spring")
-	
+
 	if player:
 		player.load_player_data(save_data.get("player", {}))
-	
+
 	if farm_grid:
 		farm_grid.load_farm_data(save_data.get("farm", {}))
-	
+
 	return true
 
 func start_day_timer():
@@ -165,7 +165,6 @@ func _initialize_old_farmer_setup():
 		player.name = "Elias Coalroot"
 		player.age = 68  # Old age - high death chance
 		player.traits = ["stubborn", "mechanically_gifted"]  # Default traits
-		
+
 		# Set up farm grid with some existing crops (inherited farm)
 		# This will be initialized when farm scene loads
-

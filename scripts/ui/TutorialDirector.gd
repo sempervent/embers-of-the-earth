@@ -72,22 +72,22 @@ func _ready():
 	farm_grid = GameManager.instance.farm_grid if GameManager.instance else null
 	world_controller = get_tree().get_first_node_in_group("world") as WorldController
 	atmosphere_manager = get_tree().get_first_node_in_group("atmosphere") as AtmosphereManager
-	
+
 	# Check if tutorial should start
 	var settings = get_tree().get_first_node_in_group("settings") as Settings
 	if settings:
 		var tutorial_completed = settings.get_setting("tutorial", "completed", false)
 		var skip_tutorial = settings.get_setting("tutorial", "skip", false)
-		
+
 		if skip_tutorial:
 			skipped = true
 			is_active = false
 			return
-		
+
 		if tutorial_completed:
 			is_active = false
 			return
-	
+
 	# Start tutorial
 	start_tutorial()
 
@@ -96,7 +96,7 @@ func start_tutorial():
 	is_active = true
 	skipped = false
 	current_step = TutorialStep.WELCOME
-	
+
 	# Write welcome journal entry
 	if atmosphere_manager and atmosphere_manager.journal_system:
 		var player_name = player.name if player else "Farmer"
@@ -106,7 +106,7 @@ func start_tutorial():
 			"generation": 1,
 			"text": step_messages[TutorialStep.WELCOME].get("journal_hint", "")
 		})
-	
+
 	_present_step(current_step)
 
 func skip_tutorial():
@@ -114,11 +114,11 @@ func skip_tutorial():
 	skipped = true
 	is_active = false
 	current_step = TutorialStep.COMPLETE
-	
+
 	var settings = get_tree().get_first_node_in_group("settings") as Settings
 	if settings:
 		settings.set_setting("tutorial", "skip", true)
-	
+
 	# Close any tutorial UI
 	_close_tutorial_ui()
 
@@ -127,21 +127,21 @@ func _present_step(step: TutorialStep):
 	if step == TutorialStep.COMPLETE:
 		_complete_tutorial()
 		return
-	
+
 	var message_data = step_messages.get(step, {})
 	if message_data.is_empty():
 		return
-	
+
 	var message = message_data.get("message", "")
 	var title = message_data.get("title", "")
-	
+
 	# Replace placeholders
 	if player:
 		message = message.replace("{name}", player.name)
-	
+
 	# Show tutorial UI
 	_show_tutorial_ui(title, message, step)
-	
+
 	# Highlight relevant UI elements
 	_highlight_for_step(step)
 
@@ -178,7 +178,7 @@ func on_tile_tilled():
 	## Called when player tills soil
 	if not is_active or skipped:
 		return
-	
+
 	if current_step == TutorialStep.TILL_SOIL:
 		_complete_step(TutorialStep.TILL_SOIL)
 		current_step = TutorialStep.PLANT_CROP
@@ -188,7 +188,7 @@ func on_crop_planted():
 	## Called when player plants crop
 	if not is_active or skipped:
 		return
-	
+
 	if current_step == TutorialStep.PLANT_CROP:
 		_complete_step(TutorialStep.PLANT_CROP)
 		current_step = TutorialStep.HARVEST_CROP
@@ -198,7 +198,7 @@ func on_crop_harvested():
 	## Called when player harvests crop
 	if not is_active or skipped:
 		return
-	
+
 	if current_step == TutorialStep.HARVEST_CROP:
 		_complete_step(TutorialStep.HARVEST_CROP)
 		current_step = TutorialStep.TRAVEL_TOWN
@@ -208,7 +208,7 @@ func on_travel_started(destination: String):
 	## Called when player starts travel
 	if not is_active or skipped:
 		return
-	
+
 	if current_step == TutorialStep.TRAVEL_TOWN and destination == "brassford":
 		_complete_step(TutorialStep.TRAVEL_TOWN)
 		current_step = TutorialStep.TRADE_ITEM
@@ -218,7 +218,7 @@ func on_trade_completed():
 	## Called when player completes a trade
 	if not is_active or skipped:
 		return
-	
+
 	if current_step == TutorialStep.TRADE_ITEM:
 		_complete_step(TutorialStep.TRADE_ITEM)
 		current_step = TutorialStep.RETURN_FARM
@@ -228,7 +228,7 @@ func on_returned_home():
 	## Called when player returns to farm
 	if not is_active or skipped:
 		return
-	
+
 	if current_step == TutorialStep.RETURN_FARM:
 		_complete_step(TutorialStep.RETURN_FARM)
 		current_step = TutorialStep.COMPLETE
@@ -238,12 +238,12 @@ func _complete_step(step: TutorialStep):
 	## Mark a step as complete
 	if not completed_steps.has(step):
 		completed_steps.append(step)
-	
+
 	# Add journal entry
 	if atmosphere_manager and atmosphere_manager.journal_system:
 		var message_data = step_messages.get(step, {})
 		var journal_hint = message_data.get("journal_hint", "")
-		
+
 		if not journal_hint.is_empty():
 			atmosphere_manager.journal_system.add_entry("tutorial_step", {
 				"name": player.name if player else "Farmer",
@@ -252,19 +252,19 @@ func _complete_step(step: TutorialStep):
 				"year": GameManager.current_year,
 				"generation": 1
 			})
-	
+
 	tutorial_step_completed.emit(TutorialStep.keys()[step])
 
 func _complete_tutorial():
 	## Complete the tutorial
 	is_active = false
 	current_step = TutorialStep.COMPLETE
-	
+
 	# Save completion
 	var settings = get_tree().get_first_node_in_group("settings") as Settings
 	if settings:
 		settings.set_setting("tutorial", "completed", true)
-	
+
 	# Final journal entry
 	if atmosphere_manager and atmosphere_manager.journal_system:
 		atmosphere_manager.journal_system.add_entry("tutorial_complete", {
@@ -273,7 +273,7 @@ func _complete_tutorial():
 			"year": GameManager.current_year,
 			"generation": 1
 		})
-	
+
 	tutorial_completed.emit()
 	_close_tutorial_ui()
 
@@ -281,10 +281,9 @@ func get_tutorial_progress() -> float:
 	## Get tutorial completion percentage
 	if skipped:
 		return 1.0
-	
+
 	var total_steps = TutorialStep.COMPLETE
 	return float(completed_steps.size()) / float(total_steps)
 
 func is_tutorial_active() -> bool:
 	return is_active and not skipped
-

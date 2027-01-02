@@ -98,4 +98,3 @@ text = "Begin Your Legacy"
 [node name="CancelButton" type="Button" parent="VBoxContainer/Buttons"]
 layout_mode = 2
 text = "Cancel"
-

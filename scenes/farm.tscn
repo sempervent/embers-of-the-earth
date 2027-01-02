@@ -79,4 +79,3 @@ text = "Advance Day"
 
 [node name="ActionButtons" type="HBoxContainer" parent="CanvasLayer/GameUI/VBoxContainer/Actions"]
 layout_mode = 2
-

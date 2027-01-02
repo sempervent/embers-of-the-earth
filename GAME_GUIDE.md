@@ -9,11 +9,13 @@ This document provides an overview of the implemented systems and how to use the
 ### 1. Tile & Soil System (`Tile.gd`)
 
 Each tile represents a piece of farmland with:
+
 - **Soil Type**: ferro_soil, fungal_soil, ash_soil, pure_bio_soil, scrap_heap
 - **Memory**: Tracks last crop, years of use, and mood (neutral, content, resentful, tired, exhausted)
 - **Affinities**: Machine vs Nature affinity values (0.0 to 1.0)
 
 **Key Methods:**
+
 - `till_soil()` - Prepares tile for planting
 - `plant_crop(crop_name)` - Plants a crop, updates soil memory
 - `advance_growth()` - Advances crop growth by one day
@@ -22,12 +24,14 @@ Each tile represents a piece of farmland with:
 ### 2. Crop System (`Crop.gd`)
 
 Crops are defined in `data/crops.json`:
+
 - Growth stages and days per stage
 - Requirements (iron, water, sunlight, etc.)
 - Output items when harvested
 - Soil preferences (likes/hates)
 
 **Available Crops:**
+
 - **Ironwheat**: 5 stages, 3 days each → grain, metal_scrap
 - **Steamroot**: 4 stages, 4 days each → root_vegetable, steam_crystal
 - **Cogbean**: 3 stages, 2 days each → bean, gear_scrap
@@ -36,12 +40,14 @@ Crops are defined in `data/crops.json`:
 ### 3. Player System (`Player.gd`)
 
 Player character with:
+
 - **Aging**: Ages one year per 120 game days
 - **Traits**: Modify stats (strength, farming, crafting, etc.)
 - **Inventory**: Item storage system
 - **Bloodline**: Children list for succession
 
 **Death System:**
+
 - Death probability increases with age
 - When player dies, control transfers to a child
 - If no children exist, game ends
@@ -49,11 +55,13 @@ Player character with:
 ### 4. Game Manager (`GameManager.gd`)
 
 Central game state manager:
+
 - **Time System**: Tracks days, years, seasons
 - **Auto-loaded**: Available globally via `GameManager.instance`
 - **Save/Load**: JSON-based save system
 
 **Time Progression:**
+
 - 120 days = 1 year
 - 4 seasons per year (spring, summer, autumn, winter)
 - 30 days per season
@@ -61,6 +69,7 @@ Central game state manager:
 ### 5. Farm Grid (`FarmGrid.gd`)
 
 Manages the 10x10 tile farm:
+
 - Creates and maintains tile grid
 - Handles tile interactions
 - Advances all crops daily
@@ -68,6 +77,7 @@ Manages the 10x10 tile farm:
 ### 6. Player Controller (`PlayerController.gd`)
 
 Handles player movement and interaction:
+
 - **Movement**: WASD/Arrow keys
 - **Interaction**: E key
 - **Auto-detection**: Automatically detects action (till/plant/harvest)
@@ -75,6 +85,7 @@ Handles player movement and interaction:
 ### 7. UI System (`GameUI.gd`)
 
 Displays:
+
 - Current date (Year, Day, Season)
 - Player name and age
 - Inventory items
@@ -181,15 +192,18 @@ The following systems are planned but not yet implemented:
 ## Troubleshooting
 
 **GameManager not found:**
+
 - Ensure `GameManager` is set as autoload in `project.godot`
 - Check the `[autoload]` section
 
 **Tiles not visible:**
+
 - Tiles are created programmatically
 - Check the console for errors
 - Ensure FarmGrid script is attached
 
 **Crops not growing:**
+
 - Ensure you're calling `advance_day()` in GameManager
 - Check that `farm_grid` is assigned in GameManager
 - Verify crop data in `crops.json`
@@ -197,4 +211,3 @@ The following systems are planned but not yet implemented:
 ---
 
 *For detailed code documentation, see the script files in `/scripts` directory.*
-

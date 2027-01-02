@@ -2,13 +2,15 @@
 
 ## 🎯 Project Status: **COMPLETE**
 
-You now have a **complete, playable, emotionally resonant** post-apocalyptic steampunk farming RPG with generational bloodlines.
+You now have a **complete, playable, emotionally resonant** post-apocalyptic steampunk farming RPG with generational
+bloodlines.
 
 ---
 
 ## 📦 Complete System Architecture
 
 ### Phase 1: Core Systems ✅
+
 - **Tile & Soil System** - Memory, affinity, biomechanical types
 - **Crop System** - Biomechanical plants with growth stages
 - **Player System** - Aging, death, bloodline, traits
@@ -18,6 +20,7 @@ You now have a **complete, playable, emotionally resonant** post-apocalyptic ste
 - **UI System** - Inventory, date, player info
 
 ### Phase 2: Atmosphere ✅
+
 - **Procedural Music** - Adaptive Western/Steampunk soundtrack
 - **Ambient Sound Manager** - Environmental audio layers
 - **Weather System** - 6 weather types with visual/audio effects
@@ -26,6 +29,7 @@ You now have a **complete, playable, emotionally resonant** post-apocalyptic ste
 - **Atmosphere Manager** - Central coordinator
 
 ### Phase 3: Stakes Systems ✅
+
 - **Overworld & Travel** - Regions, encounters, travel costs
 - **Settlements & Trading** - Dynamic pricing, reputation
 - **Marriage & Lineage** - Contracts, spouse/child generation
@@ -36,6 +40,7 @@ You now have a **complete, playable, emotionally resonant** post-apocalyptic ste
 - **Save/Settings/Mods** - Versioned saves, real-time settings
 
 ### Phase 4: UX Polish ✅
+
 - **Tutorial System** - Diegetic guidance, skippable
 - **Vertical Slice Mode** - 30-40 minute contained experience
 - **Input Mapping** - Rebindable keys, radial menu
@@ -45,6 +50,7 @@ You now have a **complete, playable, emotionally resonant** post-apocalyptic ste
 - **CI Pipeline** - Automated builds, exports
 
 ### Phase 5: Soul Systems ✅
+
 - **NPC System** - Personalities, schedules, memory, opinions
 - **Rumor System** - Procedural generation, propagation, delivery
 - **World Events** - 6 dynamic events changing the world
@@ -52,6 +58,7 @@ You now have a **complete, playable, emotionally resonant** post-apocalyptic ste
 - **Family Tree UI** - Visual lineage representation
 
 ### Phase 6: Identity & Roleplay ✅
+
 - **Character Creation** - Full RPG creation system
 - **Prologue Sequence** - "First Winter Letter" intro
 - **RPG Stats** - Generational stat system
@@ -63,7 +70,7 @@ You now have a **complete, playable, emotionally resonant** post-apocalyptic ste
 
 ## 📁 Complete File Structure
 
-```
+```text
 embers-of-the-earth/
 ├── assets/
 │   ├── generated/      # Procedurally generated sprites
@@ -199,21 +206,25 @@ embers-of-the-earth/
 ## 🎮 Complete Player Journey
 
 ### 1. Character Creation
+
 - Player creates their family (name, traits, origin, heirloom)
 - System initializes Player, HeirloomSystem, FamilyIdentitySystem
 - World impact previewed (faction opinions, soil affinity)
 
 ### 2. Prologue
+
 - "First Winter Letter" cinematic sequence
 - Sets tone: melancholic, hopeful, haunting
 - Transitions to game
 
 ### 3. Tutorial (Optional)
+
 - Diegetic guidance via journals
 - Step-by-step: till → plant → harvest → travel → trade
 - Skippable for returning players
 
 ### 4. Gameplay Loop
+
 - **Farm**: Till, plant, harvest crops
 - **Manage**: Soil memory, crop growth, building production
 - **Travel**: Visit settlements, encounter hazards, spread rumors
@@ -223,6 +234,7 @@ embers-of-the-earth/
 - **Choose**: Order vs Wild entropy paths leading to endings
 
 ### 5. Generational Play
+
 - Player dies → Control passes to child
 - Heirlooms inherited
 - NPCs remember past generations
@@ -260,22 +272,22 @@ embers-of-the-earth/
 
 ## 🎯 Total Implementation
 
-**Scripts**: 45+ GDScript files  
-**Data Files**: 20+ JSON files  
-**Scenes**: 2+ scene files  
-**Tools**: 2 Python scripts  
-**Documentation**: 8 markdown files  
+**Scripts**: 45+ GDScript files
+**Data Files**: 20+ JSON files
+**Scenes**: 2+ scene files
+**Tools**: 2 Python scripts
+**Documentation**: 8 markdown files
 
 ---
 
 ## 🚀 Ready For
 
-✅ **Testing** - All systems functional  
-✅ **Playtesting** - Vertical slice ready  
-✅ **Balance Tuning** - Simulator produces reports  
-✅ **Asset Integration** - Content pack system ready  
-✅ **Community Mods** - JSON-driven, documented  
-✅ **Export** - CI pipeline ready for all platforms  
+✅ **Testing** - All systems functional
+✅ **Playtesting** - Vertical slice ready
+✅ **Balance Tuning** - Simulator produces reports
+✅ **Asset Integration** - Content pack system ready
+✅ **Community Mods** - JSON-driven, documented
+✅ **Export** - CI pipeline ready for all platforms
 
 ---
 
@@ -298,5 +310,5 @@ embers-of-the-earth/
 
 **Status**: ✅ **COMPLETE GAME IMPLEMENTATION**
 
-Embers of the Earth is no longer a collection of systems—it's a **complete, playable, emotionally resonant RPG** where players inhabit their own legacy across generations.
-
+Embers of the Earth is no longer a collection of systems—it's a **complete, playable, emotionally resonant RPG** where
+players inhabit their own legacy across generations.

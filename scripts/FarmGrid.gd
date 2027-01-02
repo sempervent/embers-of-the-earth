@@ -21,12 +21,12 @@ func _ready():
 func _initialize_grid():
 	## Creates the initial farm grid with random soil types
 	var soil_types = ["ferro_soil", "fungal_soil", "ash_soil", "ash_soil", "ash_soil"]  # Weighted distribution
-	
+
 	for x in range(GRID_WIDTH):
 		for y in range(GRID_HEIGHT):
 			var pos = Vector2i(x, y)
 			var soil_type = soil_types[randi() % soil_types.size()]
-			
+
 			# Create tile instance
 			var tile: Node2D  # Will be Tile type
 			if tile_scene:
@@ -34,13 +34,13 @@ func _initialize_grid():
 			else:
 				var tile_class = TileClass
 				tile = tile_class.new()
-			
+
 			tile.tile_position = pos
 			tile.soil_type = soil_type
 			tile.position = Vector2(pos.x * TILE_SIZE, pos.y * TILE_SIZE)
 			add_child(tile)
 			tiles[pos] = tile
-			
+
 			# Connect tile signals
 			tile.tile_changed.connect(_on_tile_changed)
 
@@ -94,11 +94,11 @@ func get_farm_data() -> Dictionary:
 	var farm_data = {
 		"tiles": []
 	}
-	
+
 	for pos in tiles:
 		var tile = tiles[pos]
 		farm_data["tiles"].append(tile.get_tile_data())
-	
+
 	return farm_data
 
 func load_farm_data(data: Dictionary):
@@ -107,7 +107,7 @@ func load_farm_data(data: Dictionary):
 	for tile in tiles.values():
 		tile.queue_free()
 	tiles.clear()
-	
+
 	# Load tiles
 	if data.has("tiles"):
 		for tile_data in data.get("tiles", []):
@@ -119,4 +119,3 @@ func load_farm_data(data: Dictionary):
 			tile.tile_changed.connect(_on_tile_changed)
 			add_child(tile)
 			tiles[pos] = tile
-

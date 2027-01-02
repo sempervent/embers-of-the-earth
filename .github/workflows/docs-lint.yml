@@ -5,11 +5,13 @@ on:
     paths:
       - 'docs/**'
       - 'mkdocs.yml'
+      - 'README.md'
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
       - 'docs/**'
       - 'mkdocs.yml'
+      - 'README.md'
 
 jobs:
   lint:
@@ -24,8 +26,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install markdownlint
-        run: |
-          npm install -g markdownlint-cli@0.40.0
+        run: npm install -g markdownlint-cli@0.40.0
 
       - name: Lint markdown files
         run: |
@@ -37,8 +38,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install mkdocs mkdocs-material
           mkdocs build --strict --verbose
-
-      - name: Check for broken links (if linkchecker is available)
-        run: |
-          python -m pip install linkchecker || echo "linkchecker not available, skipping"
-
+          test -f site/index.html
+          grep -q "Embers of the Earth" site/index.html
+          pattern='Your Project|your-org-or-user|yourusername|<your-repo>'
+          if grep -R -E "$pattern" site mkdocs.yml README.md; then
+            echo "Placeholder branding or links remain"
+            exit 1
+          fi

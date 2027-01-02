@@ -5,6 +5,7 @@
 ### 1. Procedural Music System (`ProceduralMusic.gd`)
 
 **Features:**
+
 - ✅ Markov chain chord progression generator
 - ✅ Western minor pentatonic and Dorian scale support
 - ✅ Dynamic instrument layering (7 instruments)
@@ -12,6 +13,7 @@
 - ✅ Tempo adjustment based on player age
 
 **Instruments:**
+
 - Banjo (calm, sparse)
 - Harmonica (dusty)
 - Percussion (mechanical ticking)
@@ -21,6 +23,7 @@
 - Brass (low, droning)
 
 **Music Conditions:**
+
 - Morning calm → Banjo + ticking
 - Dust storm → Harmonium + brass
 - Player aging → Cracked music box, slowed
@@ -29,6 +32,7 @@
 ### 2. Ambient Sound Manager (`AmbientSoundManager.gd`)
 
 **Features:**
+
 - ✅ Continuous ambient loops (wind, steam, machinery, crickets, pipes)
 - ✅ Event sounds (clicks, heartbeat, soil pulse)
 - ✅ Dynamic volume based on conditions
@@ -36,6 +40,7 @@
 - ✅ Weather-responsive sound layering
 
 **Sound Categories:**
+
 - Wind (strength-based volume)
 - Steam (hissing when active)
 - Crickets (night only)
@@ -45,6 +50,7 @@
 ### 3. Weather System (`WeatherSystem.gd`)
 
 **Features:**
+
 - ✅ 6 weather types (Clear, Ash Fall, Dust Storm, Static Storm, Steam Fog, Dry Wind)
 - ✅ Procedural generation with weighted probabilities
 - ✅ Particle systems for visual effects
@@ -64,6 +70,7 @@
 ### 4. Visual Effects System (`VisualEffects.gd`)
 
 **Features:**
+
 - ✅ Post-processing (canvas modulate, vignette, dust overlay)
 - ✅ Particle systems (steam vents, ash clouds, pollen)
 - ✅ Parallax layers for atmosphere
@@ -72,6 +79,7 @@
 - ✅ Time-of-day color modulation
 
 **Effects:**
+
 - **Morning**: Warm (1.0, 0.95, 0.9)
 - **Noon**: Bright (1.0, 1.0, 0.95)
 - **Evening**: Golden (0.95, 0.85, 0.8)
@@ -80,6 +88,7 @@
 ### 5. Journal System (`JournalSystem.gd`)
 
 **Features:**
+
 - ✅ Procedural entry generation
 - ✅ 8 entry types with multiple templates
 - ✅ Generation and year tracking
@@ -87,6 +96,7 @@
 - ✅ Filtering by generation/year
 
 **Entry Types:**
+
 - First harvest
 - Marriage
 - Death
@@ -99,6 +109,7 @@
 ### 6. Python Sprite Generator (`tools/sprite_generator.py`)
 
 **Features:**
+
 - ✅ Procedural crop sprite generation (all stages)
 - ✅ Soil tile generation with memory variations
 - ✅ Character sprite generation (trait-based)
@@ -106,6 +117,7 @@
 - ✅ Batch generation from JSON data
 
 **Generated Assets:**
+
 - Crop sprites with growth stages
 - Soil tiles with wear/cracks
 - Character sprites with traits
@@ -114,6 +126,7 @@
 ### 7. Atmosphere Manager (`AtmosphereManager.gd`)
 
 **Features:**
+
 - ✅ Central coordination of all systems
 - ✅ Automatic signal connections
 - ✅ Game state integration
@@ -131,7 +144,7 @@
 
 ### Signal Flow
 
-```
+```text
 GameManager.day_advanced
   → AtmosphereManager._on_day_advanced
     → ProceduralMusic.update_condition
@@ -155,7 +168,7 @@ Player.player_died
 
 ## 📁 File Structure
 
-```
+```text
 scripts/
 ├── audio/
 │   ├── ProceduralMusic.gd      # Adaptive music system
@@ -191,7 +204,8 @@ python tools/sprite_generator.py
 
 ### In Godot
 
-The atmosphere systems automatically initialize when `FarmScene` loads. All systems are self-contained and coordinate through `AtmosphereManager`.
+The atmosphere systems automatically initialize when `FarmScene` loads. All systems are self-contained and coordinate
+through `AtmosphereManager` .
 
 ### Manual Triggers
 
@@ -332,4 +346,3 @@ DORIAN_SCALE = [0, 2, 3, 5, 7, 9, 10]  # Dorian mode
 ---
 
 **Status**: ✅ Core systems implemented, ready for audio/visual asset integration
-

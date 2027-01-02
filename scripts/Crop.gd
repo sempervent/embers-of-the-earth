@@ -28,11 +28,11 @@ static func load_crop(crop_name: String) -> Crop:
 	## Loads a crop by name from the database
 	var loader = DataLoader.new()
 	var crops = loader.load_json_file("res://data/crops.json")
-	
+
 	for crop_data in crops:
 		if crop_data.get("name") == crop_name:
 			return Crop.new(crop_data)
-	
+
 	push_error("Crop not found: " + crop_name)
 	return null
 
@@ -41,10 +41,10 @@ static func get_all_crops() -> Array[Crop]:
 	var loader = DataLoader.new()
 	var crops_data = loader.load_json_file("res://data/crops.json")
 	var crops: Array[Crop] = []
-	
+
 	for crop_data in crops_data:
 		crops.append(Crop.new(crop_data))
-	
+
 	return crops
 
 func check_soil_compatibility(soil_type: String) -> float:
@@ -54,4 +54,3 @@ func check_soil_compatibility(soil_type: String) -> float:
 	if likes.has(soil_type):
 		return 1.0
 	return 0.5
-

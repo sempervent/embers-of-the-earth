@@ -70,13 +70,13 @@ func add_entry(entry_type: String, data: Dictionary):
 	if template_list.is_empty():
 		push_warning("No template found for entry type: " + entry_type)
 		return
-	
+
 	# Select random template
 	var template = template_list[randi() % template_list.size()]
-	
+
 	# Fill in template variables
 	var entry_text = template.format(data)
-	
+
 	# Create entry
 	var entry: Dictionary = {
 		"text": entry_text,
@@ -86,7 +86,7 @@ func add_entry(entry_type: String, data: Dictionary):
 		"player_name": data.get("name", "Unknown"),
 		"timestamp": Time.get_unix_time_from_system()
 	}
-	
+
 	journal_entries.append(entry)
 	journal_entry_added.emit(entry)
 
@@ -178,7 +178,7 @@ func advance_generation(new_generation: int):
 	## Advance to next generation
 	current_generation = new_generation
 	generation_changed.emit(new_generation)
-	
+
 	add_entry("generation_change", {
 		"generation": str(new_generation),
 		"year": current_year,
@@ -214,4 +214,3 @@ func get_recent_entries(count: int = 10) -> Array[Dictionary]:
 	var entries = journal_entries.duplicate()
 	entries.reverse()
 	return entries.slice(0, min(count, entries.size()))
-

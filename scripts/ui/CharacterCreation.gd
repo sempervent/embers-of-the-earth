@@ -35,7 +35,7 @@ func _ready():
 	_load_data()
 	_populate_ui()
 	_connect_signals()
-	
+
 	# Generate random portrait seed
 	character_data["portrait_seed"] = randi()
 
@@ -45,7 +45,7 @@ func _load_data():
 	## Load trait, heirloom, and origin data
 	available_traits = DataLoader.load_json_file("res://data/rpg/rpg_traits.json")
 	available_origins = DataLoader.load_json_file("res://data/family_identity/origins.json")
-	
+
 	# Load starting heirlooms
 	var all_heirlooms = DataLoader.load_json_file("res://data/heirlooms/heirlooms.json")
 	for heirloom in all_heirlooms:
@@ -59,19 +59,19 @@ func _populate_ui():
 	if trait1_dropdown and trait2_dropdown:
 		trait1_dropdown.clear()
 		trait2_dropdown.clear()
-		
+
 		for trait in available_traits:
 			var display_name = trait.get("display_name", trait.get("name", ""))
 			trait1_dropdown.add_item(display_name)
 			trait2_dropdown.add_item(display_name)
-	
+
 	# Populate origin dropdown
 	if origin_dropdown:
 		origin_dropdown.clear()
 		for origin in available_origins:
 			var name = origin.get("name", origin.get("id", ""))
 			origin_dropdown.add_item(name)
-	
+
 	# Populate heirloom list
 	if heirloom_list:
 		heirloom_list.clear()
@@ -86,23 +86,23 @@ func _connect_signals():
 		confirm_button.pressed.connect(_on_confirm_pressed)
 	if cancel_button:
 		cancel_button.pressed.connect(_on_cancel_pressed)
-	
+
 	if first_name_input:
 		first_name_input.text_changed.connect(_on_name_changed)
 	if family_name_input:
 		family_name_input.text_changed.connect(_on_name_changed)
-	
+
 	if trait1_dropdown:
 		trait1_dropdown.item_selected.connect(_on_trait_selected.bind(1))
 	if trait2_dropdown:
 		trait2_dropdown.item_selected.connect(_on_trait_selected.bind(2))
-	
+
 	if origin_dropdown:
 		origin_dropdown.item_selected.connect(_on_origin_selected)
-	
+
 	if heirloom_list:
 		heirloom_list.item_selected.connect(_on_heirloom_selected)
-	
+
 	# Update preview on any change
 	call_deferred("_update_preview")
 
@@ -135,10 +135,10 @@ func _update_preview():
 	## Update character preview and info
 	character_data["first_name"] = first_name_input.text if first_name_input else ""
 	character_data["family_name"] = family_name_input.text if family_name_input else ""
-	
+
 	# Update portrait preview
 	_update_portrait()
-	
+
 	# Update character info
 	_update_character_info()
 
@@ -151,7 +151,7 @@ func _update_portrait():
 			traits.append(character_data["trait1"])
 		if not character_data.get("trait2", "").is_empty():
 			traits.append(character_data["trait2"])
-		
+
 		# Would generate portrait from seed and traits
 		# For now, placeholder
 		pass
@@ -160,14 +160,14 @@ func _update_character_info():
 	## Update character info display
 	if not character_info:
 		return
-	
+
 	var info_text = ""
-	
+
 	var first_name = character_data.get("first_name", "")
 	var family_name = character_data.get("family_name", "")
 	if not first_name.is_empty() and not family_name.is_empty():
 		info_text += "[b]" + first_name + " " + family_name + "[/b]\n\n"
-	
+
 	# Traits
 	var trait1 = character_data.get("trait1", "")
 	var trait2 = character_data.get("trait2", "")
@@ -180,7 +180,7 @@ func _update_character_info():
 				var description = trait_data.get("description", "")
 				info_text += "• " + display_name + ": " + description + "\n"
 		info_text += "\n"
-	
+
 	# Origin
 	var origin_id = character_data.get("origin", "")
 	if not origin_id.is_empty():
@@ -188,25 +188,25 @@ func _update_character_info():
 			if origin.get("id") == origin_id:
 				info_text += "[b]Origin:[/b] " + origin.get("name", "") + "\n"
 				info_text += origin.get("description", "") + "\n\n"
-	
+
 	# Heirloom
 	var heirloom_id = character_data.get("starting_heirloom", "")
 	if not heirloom_id.is_empty():
 		for heirloom in available_heirlooms:
 			if heirloom.get("id") == heirloom_id:
 				info_text += "[b]Starting Heirloom:[/b] " + heirloom.get("name", "") + "\n"
-	
+
 	# World Impact Preview
 	info_text += "\n[b]World Impact:[/b]\n"
 	info_text += _get_world_impact_preview()
-	
+
 	character_info.text = info_text
 
 func _get_world_impact_preview() -> String:
 	## Get world impact preview from selected traits/origin
 	var impact_text = ""
 	var faction_opinions: Dictionary = {}
-	
+
 	# Calculate faction opinions from traits
 	for trait_data in available_traits:
 		var trait_name = trait_data.get("name", "")
@@ -217,7 +217,7 @@ func _get_world_impact_preview() -> String:
 				if not faction_opinions.has(faction):
 					faction_opinions[faction] = 0
 				faction_opinions[faction] += opinions[faction]
-	
+
 	# Add origin opinions
 	var origin_id = character_data.get("origin", "")
 	if not origin_id.is_empty():
@@ -231,7 +231,7 @@ func _get_world_impact_preview() -> String:
 						if not faction_opinions.has(faction):
 							faction_opinions[faction] = 0
 						faction_opinions[faction] += opinions[faction]
-	
+
 	# Format faction opinions
 	if not faction_opinions.is_empty():
 		for faction in faction_opinions:
@@ -239,7 +239,7 @@ func _get_world_impact_preview() -> String:
 			if value != 0:
 				var sign = "+" if value > 0 else ""
 				impact_text += "• " + faction + ": " + sign + str(value) + "\n"
-	
+
 	return impact_text
 
 func _find_trait_by_name(trait_name: String) -> Dictionary:
@@ -254,11 +254,11 @@ func _on_confirm_pressed():
 	# Validate
 	if not _validate_character():
 		return
-	
+
 	# Create character
 	character_created.emit(character_data)
 	_initialize_character()
-	
+
 	# Transition to prologue after initialization
 	await get_tree().create_timer(0.5).timeout
 	get_tree().change_scene_to_file("res://scenes/ui/prologue.tscn")
@@ -272,27 +272,27 @@ func _validate_character() -> bool:
 	if character_data.get("first_name", "").is_empty():
 		push_warning("Please enter a first name")
 		return false
-	
+
 	if character_data.get("family_name", "").is_empty():
 		push_warning("Please enter a family name")
 		return false
-	
+
 	if character_data.get("trait1", "").is_empty():
 		push_warning("Please select a first trait")
 		return false
-	
+
 	if character_data.get("trait2", "").is_empty():
 		push_warning("Please select a second trait")
 		return false
-	
+
 	if character_data.get("origin", "").is_empty():
 		push_warning("Please select an origin")
 		return false
-	
+
 	if character_data.get("starting_heirloom", "").is_empty():
 		push_warning("Please select a starting heirloom")
 		return false
-	
+
 	return true
 
 func _initialize_character():
@@ -301,17 +301,17 @@ func _initialize_character():
 	if not game_manager:
 		push_error("GameManager not found!")
 		return
-	
+
 	var player = game_manager.player
 	if not player:
 		push_error("Player not found!")
 		return
-	
+
 	# Set names (use character_name to avoid Node.name conflict)
 	var full_name = character_data.get("first_name", "") + " " + character_data.get("family_name", "")
 	player.character_name = full_name
 	player.name = full_name  # Set Node.name for consistency
-	
+
 	# Set traits
 	var traits: Array[String] = []
 	var trait1 = character_data.get("trait1", "")
@@ -321,25 +321,25 @@ func _initialize_character():
 	if not trait2.is_empty():
 		traits.append(trait2)
 	player.traits = traits
-	
+
 	# Apply trait stat modifiers
 	_apply_trait_modifiers(player, trait1, trait2)
-	
+
 	# Apply world impact
 	_apply_world_impact(character_data)
-	
+
 	# Initialize heirloom
 	var heirloom_system = get_tree().get_first_node_in_group("heirlooms") as HeirloomSystem
 	if heirloom_system:
 		var heirloom_id = character_data.get("starting_heirloom", "")
 		if not heirloom_id.is_empty():
 			heirloom_system.acquire_heirloom(heirloom_id, 1)
-	
+
 	# Initialize family identity
 	var family_identity = get_tree().get_first_node_in_group("family_identity") as FamilyIdentitySystem
 	if family_identity:
 		family_identity.initialize_family(character_data)
-	
+
 	# Save creation data
 	_save_character_creation()
 
@@ -357,7 +357,7 @@ func _apply_world_impact(character_data: Dictionary):
 	## Apply world impact from traits and origin
 	# Faction opinions
 	var faction_opinions: Dictionary = {}
-	
+
 	# From traits
 	for trait_data in available_traits:
 		var trait_name = trait_data.get("name", "")
@@ -368,7 +368,7 @@ func _apply_world_impact(character_data: Dictionary):
 				if not faction_opinions.has(faction):
 					faction_opinions[faction] = 0
 				faction_opinions[faction] += opinions[faction]
-	
+
 	# From origin
 	var origin_id = character_data.get("origin", "")
 	var trait_match = _find_trait_by_name(origin_id)
@@ -379,7 +379,7 @@ func _apply_world_impact(character_data: Dictionary):
 			if not faction_opinions.has(faction):
 				faction_opinions[faction] = 0
 			faction_opinions[faction] += opinions[faction]
-	
+
 	# Apply to player
 	var player = GameManager.instance.player if GameManager.instance else null
 	if player:
@@ -387,7 +387,7 @@ func _apply_world_impact(character_data: Dictionary):
 			if not player.faction_relations.has(faction):
 				player.faction_relations[faction] = 0
 			player.faction_relations[faction] += faction_opinions[faction]
-	
+
 	# NPC opinion penalties from flaws
 	var npc_system = get_tree().get_first_node_in_group("npc_system") as NPCSystem
 	if npc_system:
@@ -410,9 +410,8 @@ func _save_character_creation():
 		"character_creation": character_data.duplicate(),
 		"timestamp": Time.get_unix_time_from_system()
 	}
-	
+
 	var file = FileAccess.open("user://character_creation.json", FileAccess.WRITE)
 	if file:
 		file.store_string(JSON.stringify(save_data))
 		file.close()
-

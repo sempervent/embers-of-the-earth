@@ -33,7 +33,7 @@ func _ready():
 func _load_traits():
 	## Load trait effects on stats
 	var all_traits = DataLoader.load_json_file("res://data/traits.json")
-	
+
 	for trait_name in traits:
 		for trait_data in all_traits:
 			if trait_data.get("name") == trait_name:
@@ -44,19 +44,19 @@ func _load_traits():
 func age_up() -> bool:
 	## Ages the player by one year. Returns true if player died.
 	age += 1
-	
+
 	# Apply aging effects
 	stats["strength"] = max(5, stats.get("strength", 10) - 0.5)
 	stats["resilience"] = max(5, stats.get("resilience", 10) - 0.3)
-	
+
 	player_aged.emit(age)
-	
+
 	# Check for death (increasing probability with age)
 	var death_chance = _calculate_death_chance()
 	if randf() < death_chance:
 		_die()
 		return true
-	
+
 	return false
 
 func _calculate_death_chance() -> float:
@@ -64,7 +64,7 @@ func _calculate_death_chance() -> float:
 	var base_chance = 0.01  # 1% at age 43
 	var age_factor = (age - 43) * 0.02  # +2% per year over 43
 	var injury_penalty = injuries.size() * 0.05  # +5% per injury
-	
+
 	return min(0.95, base_chance + age_factor + injury_penalty)
 
 func _die():
@@ -73,12 +73,12 @@ func _die():
 		# Game over - no successor
 		push_error("Player died with no children!")
 		return
-	
+
 	# Select a random child as successor (could be improved with choice/UI)
 	var successor = children[randi() % children.size()]
-	
+
 	player_died.emit(successor)
-	
+
 	# Transfer control to successor
 	_transfer_to_successor(successor)
 
@@ -109,11 +109,11 @@ func remove_item(item_name: String, quantity: int = 1) -> bool:
 	## Removes an item from inventory. Returns true if successful.
 	if inventory.get(item_name, 0) < quantity:
 		return false
-	
+
 	inventory[item_name] = inventory.get(item_name, 0) - quantity
 	if inventory[item_name] <= 0:
 		inventory.erase(item_name)
-	
+
 	return true
 
 func has_item(item_name: String, quantity: int = 1) -> bool:
@@ -160,6 +160,5 @@ func load_player_data(data: Dictionary):
 	}).duplicate()
 	inventory = data.get("inventory", {}).duplicate()
 	faction_relations = data.get("faction_relations", {}).duplicate()
-	
-	_load_traits()
 
+	_load_traits()

@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"Marriage seals alliances. Contracts bind families. Break an oath, and shame echoes through generations. Honor your word, and glory follows." — Diplomacy Codex*
+> *"Marriage seals alliances. Contracts bind families. Break an oath, and shame echoes through generations. Honor your
+word, and glory follows." — Diplomacy Codex*
 
 ---
 
 ## At a Glance
 
-This guide covers faction relationships, marriage contracts, dowries, obligations, reputation management, and the consequences of broken oaths. Marriages seal faction alliances. Contracts are permanent. Shame persists.
+This guide covers faction relationships, marriage contracts, dowries, obligations, reputation management, and the
+consequences of broken oaths. Marriages seal faction alliances. Contracts are permanent. Shame persists.
 
 ---
 
@@ -32,7 +34,8 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 
 **[FIELD NOTE]**
 
-*The Brass Guild remembers every contract. Their memory is long, their honor sharp. Break an oath, and you'll never fully recover their trust.*
+*The Brass Guild remembers every contract. Their memory is long, their honor sharp. Break an oath, and you'll never
+fully recover their trust.*
 
 ---
 
@@ -91,12 +94,14 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 **Action**: Visit settlement, talk to faction representative
 
 **Requirements**:
+
 - Faction allows your faction (check marriage rules)
 - Faction reputation ≥ 0 (minimum requirement)
 - Enough resources for dowry (if required)
 - No active marriage (one spouse at a time)
 
 **Process**:
+
 1. Choose faction representative
 2. Propose marriage
 3. Review contract terms
@@ -116,7 +121,8 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 
 **[FIELD NOTE]**
 
-*Marriage contracts are permanent. Breaking an oath causes shame that echoes through generations. NPCs remember. Choose factions carefully.*
+*Marriage contracts are permanent. Breaking an oath causes shame that echoes through generations. NPCs remember. Choose
+factions carefully.*
 
 ---
 
@@ -125,8 +131,9 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 **Faction**: Brass Guild of Machinists
 
 **Contract Terms**:
+
 - **Dowry**: 50 ironwheat, 20 metal scrap
-- **Obligations**: 
+- **Obligations**:
   - Annual tribute: 10 ironwheat per year
   - Apprenticeship: One child serves faction for 2 years
 - **Benefits**:
@@ -148,6 +155,7 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 **Display**: Shown in faction menu
 
 **Effects**:
+
 - **Positive (>20)**: Friendly dialogue, better trade prices, marriage offers
 - **Neutral (-20 to +20)**: Standard dialogue, normal prices
 - **Negative (<-20)**: Hostile dialogue, higher prices, refuses trade
@@ -157,12 +165,14 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 ### Reputation Changes
 
 **Improvements**:
+
 - Complete contracts (+10 per contract)
 - Honor obligations (+5 per obligation)
 - Generous deeds (+5 per deed)
 - Marriage (+20 for allied faction)
 
 **Degradations**:
+
 - Break contracts (-30 per contract, permanent shame)
 - Betray allies (-20, permanent)
 - Fail obligations (-10 per failure)
@@ -176,6 +186,7 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 **Formula**: Faction opinions inherited at 50% value
 
 **Example**:
+
 - Parent reputation: +40
 - Child inherited reputation: +20
 
@@ -240,11 +251,13 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 ### When to Break
 
 **Only If Necessary**:
+
 - Extinction risk (no heirs, must marry another faction)
 - Faction collapse (contract voided automatically)
 - Unwinnable state (contract impossible to honor)
 
 **Never Lightly**:
+
 - Shame persists forever
 - NPCs remember
 - Reputation never fully recovers
@@ -256,11 +269,13 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 ### If Faction Refuses Marriage
 
 **Reputation Too Low**:
+
 - Complete contracts (improve reputation)
 - Generous deeds (+5 per deed)
 - Wait for reputation to improve
 
 **Faction Incompatible**:
+
 - Choose different faction (if possible)
 - Accept limitation (can't marry that faction)
 - Build reputation with compatible faction
@@ -270,11 +285,13 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 ### If Can't Honor Obligations
 
 **Resource Scarcity**:
+
 - Trade for required resources (if possible)
 - Accept reputation penalty (-10 per failure)
 - Consider breaking contract (if desperate)
 
 **Service Requirements**:
+
 - Plan service before critical events
 - Accept time commitment (2-5 years)
 - Break contract (last resort, permanent shame)
@@ -284,11 +301,13 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 ### If Grandfather's Shame Haunts You
 
 **Inherited Shame**:
+
 - Accept shame (can't change past)
 - Generous deeds reduce shame over generations
 - Focus on other factions (if possible)
 
 **Recovery**:
+
 - Never fully recover (shame persists)
 - Can reduce impact (generous deeds)
 - Build reputation with other factions
@@ -298,11 +317,13 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 ### If Faction Collapses
 
 **World Event**:
+
 - Contract voided automatically
 - Reputation resets to neutral
 - Marry other faction (if accessible)
 
 **Recovery**:
+
 - Accept loss (faction gone)
 - Build relationships with remaining factions
 
@@ -323,10 +344,12 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 ### Marriage Timing
 
 **Early Marriage**:
+
 - Advantage: Early children, backup heirs
 - Disadvantage: May limit future faction choices
 
 **Late Marriage**:
+
 - Advantage: More faction options, better reputation
 - Disadvantage: Late heirs (extinction risk)
 
@@ -346,5 +369,5 @@ This guide covers faction relationships, marriage contracts, dowries, obligation
 
 **Cross-References:**
 
-- [Getting Started](getting_started.md) • [Lineage & Heirs](lineage_and_heirs.md) • [NPC System](../SYSTEMS/npc_and_rumor_system.md) • [Technical](../TECHNICAL/architecture_overview.md)
-
+- [Getting Started](getting_started.md) • [Lineage & Heirs](lineage_and_heirs.md) • [NPC
+  System](../SYSTEMS/npc_and_rumor_system.md) • [Technical](../TECHNICAL/architecture_overview.md)

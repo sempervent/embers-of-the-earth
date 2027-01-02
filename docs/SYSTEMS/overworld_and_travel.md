@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"The road is dangerous. Bandits wear gear-masks. Machine-beasts stalk the wasteland. But the settlements await. Trade. Rumors. Marriages. Your legacy spreads with every journey."* — Traveler's Codex
+> *"The road is dangerous. Bandits wear gear-masks. Machine-beasts stalk the wasteland. But the settlements await.
+Trade. Rumors. Marriages. Your legacy spreads with every journey."* — Traveler's Codex
 
 ---
 
 ## At a Glance
 
-The overworld and travel system manages regions, settlements, encounters, hazards, and choice-based resolution. Players plan routes, encounter events, make choices, and pay resource costs. Time and supplies matter.
+The overworld and travel system manages regions, settlements, encounters, hazards, and choice-based resolution. Players
+plan routes, encounter events, make choices, and pay resource costs. Time and supplies matter.
 
 ---
 
@@ -109,6 +111,7 @@ The overworld and travel system manages regions, settlements, encounters, hazard
 **Action**: Open map, select destination settlement
 
 **Display**:
+
 - Distance (days)
 - Food cost
 - Fuel cost
@@ -132,6 +135,7 @@ The overworld and travel system manages regions, settlements, encounters, hazard
 **Trigger**: Random roll during travel (30% chance per day)
 
 **Types**:
+
 - **Bandits** — Gear-masked scavengers demanding tribute
 - **Merchants** — Wandering traders offering goods
 - **Machine-Beasts** — Twisted mechanical creatures
@@ -143,6 +147,7 @@ The overworld and travel system manages regions, settlements, encounters, hazard
 ### Hazards
 
 **Types**:
+
 - **Weather** — Ashfall, storms, heat waves
 - **Breakdowns** — Vehicle/equipment failures
 - **Ambushes** — Surprise attacks
@@ -161,6 +166,7 @@ The overworld and travel system manages regions, settlements, encounters, hazard
 **Example**: `{"resolve": 5}` tests if player's Resolve stat >= 5
 
 **Result**:
+
 - **Success**: Positive outcome (avoid injury, save resources)
 - **Failure**: Negative outcome (injury, resource loss, time lost)
 
@@ -268,11 +274,13 @@ The overworld and travel system manages regions, settlements, encounters, hazard
 - **Stat Test Thresholds**: Difficulty of choice outcomes
 
 **Safe Tweaks**:
+
 - Adjust encounter rate (±10%)
 - Modify travel costs (±1 day, ±1 resource)
 - Tune stat test thresholds (±2 points)
 
 **Risky Tweaks**:
+
 - Removing encounter system (removes core mechanic)
 - Auto-resolving all choices (reduces player agency)
 
@@ -308,5 +316,5 @@ The overworld and travel system manages regions, settlements, encounters, hazard
 
 **Cross-References:**
 
-- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Entropy System](entropy_and_endings.md) • [Player Guide](../PLAYER_GUIDE/travel_and_trade.md) • [Technical](../TECHNICAL/architecture_overview.md)
-
+- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Entropy System](entropy_and_endings.md) • [Player
+  Guide](../PLAYER_GUIDE/travel_and_trade.md) • [Technical](../TECHNICAL/architecture_overview.md)

@@ -38,13 +38,13 @@
 
 ## Controller Support (if implemented)
 
-### Movement
+### Movement (Controller Support (if implemented))
 
 - **Left Stick** - Move player
 - **A** / **X** - Interact / Confirm
 - **B** / **Circle** - Cancel / Menu
 
-### UI Navigation
+### UI Navigation (Controller Support (if implemented))
 
 - **D-Pad** - Navigate menus
 - **Start** - Open menu
@@ -55,4 +55,3 @@
 All controls can be remapped in the Settings menu.
 
 Accessibility options can be configured in Settings → Accessibility.
-

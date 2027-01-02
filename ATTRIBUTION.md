@@ -4,9 +4,9 @@
 
 ### Godot Engine
 
-**License**: MIT License  
-**Copyright**: © 2007-2024 Juan Linietsky, Ariel Manzur and Godot Engine Contributors  
-**URL**: https://godotengine.org/
+**License**: MIT License
+**Copyright**: © 2007-2024 Juan Linietsky, Ariel Manzur and Godot Engine Contributors
+**URL**: <https://godotengine.org/>
 
 ### Fonts
 
@@ -32,7 +32,7 @@
 
 ### Procedural Generation
 
-**Sprite Generator**: Custom Python script  
+**Sprite Generator**: Custom Python script
 **Balance Simulator**: Custom Python script
 
 ### Game Content
@@ -58,4 +58,3 @@ All game content (sprites, sounds, music, data files) are original creations unl
 ---
 
 **Last Updated**: 2024
-

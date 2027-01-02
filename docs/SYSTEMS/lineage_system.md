@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"When you die, control passes to your child. Your shame becomes theirs. Your heirlooms become theirs. Your legacy becomes theirs." — Bloodline Codex*
+> *"When you die, control passes to your child. Your shame becomes theirs. Your heirlooms become theirs. Your legacy
+becomes theirs." — Bloodline Codex*
 
 ---
 
 ## At a Glance
 
-The lineage system manages generational succession, trait inheritance, heirloom passing, and death mechanics. When the player dies, control transfers to an heir. Shame and glory echo across generations.
+The lineage system manages generational succession, trait inheritance, heirloom passing, and death mechanics. When the
+player dies, control transfers to an heir. Shame and glory echo across generations.
 
 ---
 
@@ -111,7 +113,7 @@ The lineage system manages generational succession, trait inheritance, heirloom 
 
 ### Death Probability
 
-```
+```text
 Base: 1%
 Age penalty: (age - 43) × 2%
 Injury penalty: injuries × 5%
@@ -148,6 +150,7 @@ Total: base + age + injuries
 **Cause**: Age + injuries + bad luck
 
 **Process**:
+
 1. Death probability calculated
 2. RNG roll
 3. If death triggers:
@@ -162,6 +165,7 @@ Total: base + age + injuries
 **Cause**: No eligible heirs
 
 **Process**:
+
 1. Player dies
 2. Check for children aged 18+
 3. If none exist:
@@ -194,7 +198,7 @@ Total: base + age + injuries
 
 ### Formula
 
-```
+```text
 For each stat:
   parent1_value = parent1.stat[stat_name]
   parent2_value = parent2.stat[stat_name]
@@ -206,6 +210,7 @@ For each stat:
 ```
 
 **Example**:
+
 - Parent 1: Resolve 50
 - Parent 2: Resolve 40
 - Average: 45
@@ -239,11 +244,13 @@ For each stat:
 - **Heir Age Requirement**: Minimum age (default: 18)
 
 **Safe Tweaks**:
+
 - Adjust base death probability (±1%)
 - Modify trait inheritance probability (±10%)
 - Tune stat inheritance factor (±0.1)
 
 **Risky Tweaks**:
+
 - Removing age requirement (breaks immersion)
 - Auto-succession without choice (reduces agency)
 
@@ -311,5 +318,5 @@ For each stat:
 
 **Cross-References:**
 
-- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Farming System](farming_system.md) • [Player Guide](../PLAYER_GUIDE/lineage_and_heirs.md) • [Technical](../TECHNICAL/architecture_overview.md)
-
+- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Farming System](farming_system.md) • [Player
+  Guide](../PLAYER_GUIDE/lineage_and_heirs.md) • [Technical](../TECHNICAL/architecture_overview.md)

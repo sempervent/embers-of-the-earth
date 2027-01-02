@@ -4,13 +4,16 @@
 
 Build: Early Access • Docs v1.0
 
-> *"Steam powers the mill. The boiler feeds the press. Input becomes output. Metal becomes tools. The farm becomes an industry. Or it doesn't. Choice matters." — Industrialist's Manual*
+> *"Steam powers the mill. The boiler feeds the press. Input becomes output. Metal becomes tools. The farm becomes an
+industry. Or it doesn't. Choice matters." — Industrialist's Manual*
 
 ---
 
 ## At a Glance
 
-The production and economy system manages buildings, recipe queues, input/output conversion, pricing modifiers, and faction reputation effects. Players build structures, queue recipes, and convert raw materials into finished goods. Trade prices fluctuate with reputation.
+The production and economy system manages buildings, recipe queues, input/output conversion, pricing modifiers, and
+faction reputation effects. Players build structures, queue recipes, and convert raw materials into finished goods.
+Trade prices fluctuate with reputation.
 
 ---
 
@@ -95,6 +98,7 @@ The production and economy system manages buildings, recipe queues, input/output
 **Action**: Select building from menu, place on grid
 
 **Requirements**:
+
 - Enough resources to build
 - Valid position (not occupied)
 - Adjacent to required structures (if any)
@@ -106,6 +110,7 @@ The production and economy system manages buildings, recipe queues, input/output
 **Action**: Select building, choose recipe, confirm
 
 **Requirements**:
+
 - Building has queue space
 - Input resources available
 - Recipe unlocked (if applicable)
@@ -117,6 +122,7 @@ The production and economy system manages buildings, recipe queues, input/output
 **Automatic**: Each day advance, active recipes progress
 
 **Completion**: When recipe completes:
+
 - Output resources added to inventory
 - Reserved input resources consumed
 - Recipe removed from queue
@@ -126,6 +132,7 @@ The production and economy system manages buildings, recipe queues, input/output
 **Action**: Visit settlement, open trade menu
 
 **Display**:
+
 - Items available (sells/buys)
 - Prices (base × reputation modifier)
 - Player inventory
@@ -160,6 +167,7 @@ The production and economy system manages buildings, recipe queues, input/output
 **Formula**: Recipe time_days × building efficiency (default: 1.0)
 
 **Modifiers**:
+
 - Building upgrades (+efficiency)
 - Soil mood (if relevant)
 - Entropy path (Order → machine efficiency, Wild → nature efficiency)
@@ -173,6 +181,7 @@ The production and economy system manages buildings, recipe queues, input/output
 **Settlement-Specific**: Each settlement has base prices for items
 
 **Example**:
+
 ```json
 {
   "brassford": {
@@ -189,11 +198,13 @@ The production and economy system manages buildings, recipe queues, input/output
 **Formula**: `final_price = base_price × (1 + reputation_modifier)`
 
 **Modifier Calculation**:
+
 - Reputation >20: -10% (friendly discount)
 - Reputation -20 to +20: 0% (standard price)
 - Reputation <-20: +20% (hostile markup)
 
 **Example**:
+
 - Base price: 10
 - Reputation: 30 (friendly)
 - Modifier: -10%
@@ -303,11 +314,13 @@ The production and economy system manages buildings, recipe queues, input/output
 - **Building Costs**: Resource requirements
 
 **Safe Tweaks**:
+
 - Adjust recipe time (±1 day)
 - Modify queue limits (±1 slot)
 - Tune price modifiers (±5%)
 
 **Risky Tweaks**:
+
 - Removing queue system (breaks production flow)
 - Auto-completing recipes (removes player agency)
 
@@ -343,5 +356,5 @@ The production and economy system manages buildings, recipe queues, input/output
 
 **Cross-References:**
 
-- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Farming System](farming_system.md) • [Player Guide](../PLAYER_GUIDE/travel_and_trade.md) • [Technical](../TECHNICAL/architecture_overview.md)
-
+- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Farming System](farming_system.md) • [Player
+  Guide](../PLAYER_GUIDE/travel_and_trade.md) • [Technical](../TECHNICAL/architecture_overview.md)

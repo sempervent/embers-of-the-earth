@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"Add crops, NPCs, events, buildings. The world expands through JSON. The code stays still. This is how we build." — Modder's Manual*
+> *"Add crops, NPCs, events, buildings. The world expands through JSON. The code stays still. This is how we build." —
+Modder's Manual*
 
 ---
 
 ## At a Glance
 
-This guide explains how to add new content to Embers of the Earth using JSON templates. No code changes required. Use the content templates to add crops, NPCs, events, and buildings without touching GDScript.
+This guide explains how to add new content to Embers of the Earth using JSON templates. No code changes required. Use
+the content templates to add crops, NPCs, events, and buildings without touching GDScript.
 
 ---
 
@@ -21,11 +23,13 @@ This guide explains how to add new content to Embers of the Earth using JSON tem
 **Location**: `data/content_templates/`
 
 **Templates Available**:
+
 - `crop_template.json` — New crops
 - `npc_template.json` — New NPCs
 - `event_template.json` — New world events
 
 **Process**:
+
 1. Copy template file
 2. Fill in fields
 3. Add to appropriate JSON file
@@ -64,6 +68,7 @@ cp data/content_templates/crop_template.json data/crops/steelwheat.json
 **Action**: Append new crop to array
 
 **Example**:
+
 ```json
 [
   {...existing crops...},
@@ -84,13 +89,13 @@ cp data/content_templates/crop_template.json data/crops/steelwheat.json
 
 ## Adding NPCs
 
-### Step 1: Copy Template
+### Step 1: Copy Template (Adding NPCs)
 
 ```bash
 cp data/content_templates/npc_template.json data/npcs/new_npc.json
 ```
 
-### Step 2: Fill in Fields
+### Step 2: Fill in Fields (Adding NPCs)
 
 ```json
 {
@@ -127,13 +132,13 @@ cp data/content_templates/npc_template.json data/npcs/new_npc.json
 
 ## Adding World Events
 
-### Step 1: Copy Template
+### Step 1: Copy Template (Adding World Events)
 
 ```bash
 cp data/content_templates/event_template.json data/world/events/new_event.json
 ```
 
-### Step 2: Fill in Fields
+### Step 2: Fill in Fields (Adding World Events)
 
 ```json
 {
@@ -173,6 +178,7 @@ cp data/content_templates/event_template.json data/world/events/new_event.json
 **File**: `data/buildings/buildings.json`
 
 **Format**:
+
 ```json
 {
   "id": "windmill_press",
@@ -189,6 +195,7 @@ cp data/content_templates/event_template.json data/world/events/new_event.json
 **File**: `data/buildings/recipes.json`
 
 **Format**:
+
 ```json
 {
   "id": "press_oil",
@@ -219,21 +226,25 @@ cp data/content_templates/event_template.json data/world/events/new_event.json
 ### Balancing Guidelines
 
 **Crops**:
+
 - 3-7 growth stages
 - 2-5 days per stage
 - Output balances with growth time
 
 **NPCs**:
+
 - 3-5 quotes per opinion level
 - Ages between 20-80
 - Traits match faction/role
 
 **Events**:
+
 - 5-15% chance per year for major events
 - Effects balance with rarity
 - Rumors match event significance
 
 **Buildings**:
+
 - Cost balances with benefits
 - Recipe time balances with output
 - Queue limits prevent overflow
@@ -278,7 +289,8 @@ cp data/content_templates/event_template.json data/world/events/new_event.json
 ### Creating Content Packs
 
 **Structure**:
-```
+
+```text
 my_content_pack/
 ├── manifest.json
 ├── crops.json
@@ -311,5 +323,5 @@ my_content_pack/
 
 **Cross-References:**
 
-- [Content Pipelines](content_pipelines.md) • [File Structure](file_structure.md) • [Architecture Overview](architecture_overview.md) • [Game Design](../GAME_DESIGN.md)
-
+- [Content Pipelines](content_pipelines.md) • [File Structure](file_structure.md) • [Architecture
+  Overview](architecture_overview.md) • [Game Design](../GAME_DESIGN.md)

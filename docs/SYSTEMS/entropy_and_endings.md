@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"When Order reaches 75, the machine-god stirs. When Wild reaches 75, nature spreads. Choose wisely. Or don't. The ending chooses itself." — Entropy Codex*
+> *"When Order reaches 75, the machine-god stirs. When Wild reaches 75, nature spreads. Choose wisely. Or don't. The
+ending chooses itself." — Entropy Codex*
 
 ---
 
 ## At a Glance
 
-The entropy system tracks two opposing paths (Order vs Wild) based on player actions. Reaching 75% on either path triggers an ending. The system generates epilogues, family tree summaries, and legacy reflections.
+The entropy system tracks two opposing paths (Order vs Wild) based on player actions. Reaching 75% on either path
+triggers an ending. The system generates epilogues, family tree summaries, and legacy reflections.
 
 ---
 
@@ -80,12 +82,14 @@ The entropy system tracks two opposing paths (Order vs Wild) based on player act
 ### Order Path
 
 **Actions That Push Order**:
+
 - Plant biomechanical crops (+2 per crop)
 - Build machine buildings (+5 per building)
 - Arrange faction marriages with machinists (+3 per marriage)
 - Use steam-powered tools (+1 per use)
 
 **Effects**:
+
 - Machine buildings more efficient
 - Biomechanical crops yield more
 - Faction reputation with machinists increases
@@ -94,12 +98,14 @@ The entropy system tracks two opposing paths (Order vs Wild) based on player act
 ### Wild Path
 
 **Actions That Push Wild**:
+
 - Plant biological crops (+2 per crop)
 - Preserve pure soil (+5 per preservation)
 - Arrange nature-aligned marriages (+3 per marriage)
 - Reject machine technology (+1 per rejection)
 
 **Effects**:
+
 - Biological crops yield more
 - Pure soil stays fertile
 - Faction reputation with Root Keepers increases
@@ -121,9 +127,11 @@ The entropy system tracks two opposing paths (Order vs Wild) based on player act
 
 **Trigger**: Order entropy reaches 75
 
-**Monologue**: *"After {generations} generations, the machine-god has awakened. Your bloodline chose iron over life. The great machine beneath the earth stirs. All soil turns to metal. All life becomes machine."*
+**Monologue** : *"After {generations} generations, the machine-god has awakened. Your bloodline chose iron over life.
+The great machine beneath the earth stirs. All soil turns to metal. All life becomes machine."*
 
 **Epilogue**:
+
 - Family tree shows generations of machine-builders
 - Final rumors: "The Coalroots brought the machine-god's awakening."
 - Missing heirlooms: Biological heirlooms lost or destroyed
@@ -136,9 +144,11 @@ The entropy system tracks two opposing paths (Order vs Wild) based on player act
 
 **Trigger**: Wild entropy reaches 75
 
-**Monologue**: *"After {generations} generations, nature has reclaimed the land. Your bloodline chose life over machine. The wild spreads. Machines rust. Pure soil grows where steel once stood."*
+**Monologue** : *"After {generations} generations, nature has reclaimed the land. Your bloodline chose life over
+machine. The wild spreads. Machines rust. Pure soil grows where steel once stood."*
 
 **Epilogue**:
+
 - Family tree shows generations of nature-preservers
 - Final rumors: "The Coalroots saved the soil from machines."
 - Missing heirlooms: Machine heirlooms lost or rusted
@@ -151,9 +161,11 @@ The entropy system tracks two opposing paths (Order vs Wild) based on player act
 
 **Trigger**: Player dies with no eligible heirs
 
-**Monologue**: *"The last of the {family_name} is gone. The bloodline ends. The earth forgets. No heirs. No future. The legacy dies with you."*
+**Monologue** : *"The last of the {family_name} is gone. The bloodline ends. The earth forgets. No heirs. No future. The
+legacy dies with you."*
 
 **Epilogue**:
+
 - Family tree shows incomplete lineage
 - Final rumors: "The Coalroots are gone. The farm lies abandoned."
 - Missing heirlooms: All heirlooms lost forever
@@ -166,9 +178,11 @@ The entropy system tracks two opposing paths (Order vs Wild) based on player act
 
 **Trigger**: Player abandons farm (special action)
 
-**Monologue**: *"You left the farm. The road calls. Your bloodline continues elsewhere. The farm is sold. You wander. Stories spread of the {family_name} who left the land."*
+**Monologue** : *"You left the farm. The road calls. Your bloodline continues elsewhere. The farm is sold. You wander.
+Stories spread of the {family_name} who left the land."*
 
 **Epilogue**:
+
 - Family tree shows wandering branch
 - Final rumors: "The Coalroots became wanderers. Their legacy is in stories."
 - Missing heirlooms: Farm heirlooms stay at farm
@@ -182,26 +196,32 @@ The entropy system tracks two opposing paths (Order vs Wild) based on player act
 ### Event Contributions
 
 **Planting Biomechanical Crop**:
+
 - Order: +2
 - Wild: -1
 
 **Planting Biological Crop**:
+
 - Order: -1
 - Wild: +2
 
 **Building Machine Building**:
+
 - Order: +5
 - Wild: -3
 
 **Preserving Pure Soil**:
+
 - Order: -3
 - Wild: +5
 
 **Arranging Machinist Marriage**:
+
 - Order: +3
 - Wild: -2
 
 **Arranging Root Keeper Marriage**:
+
 - Order: -2
 - Wild: +3
 
@@ -210,6 +230,7 @@ The entropy system tracks two opposing paths (Order vs Wild) based on player act
 **Thresholds**: 25, 50, 75
 
 **Effects**:
+
 - 25: Minor faction opinion boost
 - 50: Major faction opinion boost, path-specific benefits unlock
 - 75: Ending triggers
@@ -235,6 +256,7 @@ The entropy system tracks two opposing paths (Order vs Wild) based on player act
 ### Final Rumors
 
 Array of rumor strings about the bloodline's legacy:
+
 - *"The Coalroots brought the machine-god's awakening."*
 - *"Some say the Coalroot family still tends the old farm."*
 - *"The stories of the Coalroots will fade, but never disappear."*
@@ -242,12 +264,14 @@ Array of rumor strings about the bloodline's legacy:
 ### Missing Heirlooms
 
 Array of heirloom names that were lost:
+
 - *"The First Farmer's Letter was stolen by bandits."*
 - *"The Cracked Music Locket rusted away."*
 
 ### NPC Memories
 
 Dictionary of NPC final quotes:
+
 ```json
 {
   "mara_old": {
@@ -288,10 +312,12 @@ Dictionary of NPC final quotes:
 - **Epilogue Content**: Generated from game state
 
 **Safe Tweaks**:
+
 - Adjust per-action entropy gains (±1)
 - Modify milestone effects (opinion bonuses)
 
 **Risky Tweaks**:
+
 - Changing ending threshold (breaks design)
 - Removing dual-path system (removes core mechanic)
 
@@ -319,5 +345,5 @@ Dictionary of NPC final quotes:
 
 **Cross-References:**
 
-- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Lineage System](lineage_system.md) • [Player Guide](../PLAYER_GUIDE/lineage_and_heirs.md) • [Technical](../TECHNICAL/architecture_overview.md)
-
+- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Lineage System](lineage_system.md) • [Player
+  Guide](../PLAYER_GUIDE/lineage_and_heirs.md) • [Technical](../TECHNICAL/architecture_overview.md)

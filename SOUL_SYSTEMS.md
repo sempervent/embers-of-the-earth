@@ -5,10 +5,12 @@
 ### 1. NPC System ✅
 
 **Files:**
+
 - `scripts/npcs/NPCSystem.gd` - NPC management
 - `data/npcs/npcs.json` - NPC database
 
 **Features:**
+
 - ✅ Named NPCs at settlements (5-10 per settlement)
 - ✅ Personality traits (skeptical, wise, grumpy, proud, etc.)
 - ✅ Daily schedules (morning/noon/evening locations)
@@ -19,6 +21,7 @@
 - ✅ Opinion changes based on player actions
 
 **NPCs Included:**
+
 - Old Mara (Brassford elder) - Remembers past marriages, skeptical of iron wombs
 - Thaddeus Forgehand (Brassford smith) - Proud, values steel and contracts
 - Elysium Wander (Ash Caravan merchant) - Diplomatic, knows all the roads
@@ -29,10 +32,12 @@
 ### 2. Rumor System ✅
 
 **Files:**
+
 - `scripts/world/events/RumorSystem.gd` - Rumor generation and delivery
 - Integrated with NPC system and world events
 
 **Features:**
+
 - ✅ Procedural rumor generation from templates
 - ✅ Multiple delivery methods: journal, tavern, market, letter, overheard
 - ✅ Rumor propagation (spreads between settlements)
@@ -41,6 +46,7 @@
 - ✅ Integration with journal system
 
 **Rumor Types:**
+
 - Bandit attacks
 - Contract breaks
 - Heirloom loss
@@ -52,10 +58,12 @@
 ### 3. Dynamic World Events ✅
 
 **Files:**
+
 - `scripts/world/events/WorldEventSystem.gd` - Event management
 - `data/world/events/world_events.json` - Event definitions
 
 **Features:**
+
 - ✅ 6 major world events that change the game
 - ✅ Conditional triggers (year, entropy, generation, travel)
 - ✅ Settlement burns → price spikes, refugees
@@ -68,6 +76,7 @@
 - ✅ Journal entries for player
 
 **Events:**
+
 1. Settlement Burns
 2. Faction Collapse
 3. Heirloom Theft
@@ -78,10 +87,12 @@
 ### 4. Heirloom System ✅
 
 **Files:**
+
 - `scripts/npcs/HeirloomSystem.gd` - Heirloom management
 - `data/heirlooms/heirlooms.json` - Heirloom definitions
 
 **Features:**
+
 - ✅ Heirlooms passed through generations
 - ✅ 6 unique heirlooms with emotional weight
 - ✅ Effects: stat bonuses, faction access, ancestral music
@@ -91,6 +102,7 @@
 - ✅ Shame artifacts (broken contracts, mistakes)
 
 **Heirlooms:**
+
 1. First Farmer's Letter - Soil-stained, foundational
 2. Cracked Music Locket - Plays ancestral theme
 3. Heirloom Seeds - Pure genetics, can be stolen
@@ -101,9 +113,11 @@
 ### 5. Family Tree UI ✅
 
 **Files:**
+
 - `scripts/ui/FamilyTreeUI.gd` - Family tree interface
 
 **Features:**
+
 - ✅ Visual family tree across generations
 - ✅ Generation selection
 - ✅ Character portraits (placeholder system)
@@ -116,6 +130,7 @@
 ### Memory Across Generations
 
 NPCs remember:
+
 - Broken contracts from grandfather's time
 - Marriage alliances (positive or negative)
 - Theft of heirlooms
@@ -123,6 +138,7 @@ NPCs remember:
 - Reputation built or lost
 
 Quotes reflect memory:
+
 - "I remember when your kin broke the contract."
 - "Your grandfather knew better than to trust machines."
 - "The old ways are dying. Your bloodline chose metal over life."
@@ -130,11 +146,13 @@ Quotes reflect memory:
 ### Shame & Regret
 
 Heirlooms carry shame:
+
 - Broken contracts passed down
 - Decisions that haunt generations
 - NPCs remember and judge based on past
 
 Rumors spread shame:
+
 - "They say your kin brought the bandits."
 - "Nothing good grows from iron wombs."
 - "Your ancestors left a stain on that name."
@@ -142,11 +160,13 @@ Rumors spread shame:
 ### Hope & Legacy
 
 Heirlooms carry hope:
+
 - First Farmer's Letter: foundational wisdom
 - Heirloom Seeds: untainted genetics
 - Music Locket: connection to ancestors
 
 NPCs offer redemption:
+
 - Positive quotes when reputation improves
 - Memory can be balanced by new actions
 - Contracts can be honored despite past
@@ -156,24 +176,28 @@ NPCs offer redemption:
 ### With Existing Systems
 
 **NPC System** connects to:
+
 - LineageSystem (marriage memories)
 - RumorSystem (generates rumors)
 - SettlementController (NPC locations)
 - JournalSystem (quotes in journal)
 
 **Rumor System** connects to:
+
 - NPCSystem (delivery via NPCs)
 - WorldEventSystem (event rumors)
 - JournalSystem (journal entries)
 - AtmosphereManager (world feeling alive)
 
 **World Events** connect to:
+
 - SettlementController (price changes)
 - LineageSystem (voided contracts)
 - HeirloomSystem (stolen heirlooms)
 - RumorSystem (event rumors)
 
 **Heirlooms** connect to:
+
 - Player stats (bonuses)
 - FactionSystem (access)
 - MusicSystem (ancestral themes)
@@ -249,6 +273,7 @@ heirloom_system.pass_to_next_generation(successor_data)
 
 **Generation 1:** Player breaks contract with Brass Guild
 **Generation 3:** NPCs still remember
+
 - Old Mara: "I remember when your grandfather broke the contract."
 - Opinion: -30
 - Rumor spreads: "The Brass Guild say the Coalroots broke a contract. Trust is gone."
@@ -292,4 +317,3 @@ heirloom_system.pass_to_next_generation(successor_data)
 ---
 
 **Status**: ✅ Core soul systems complete - World feels alive with people, memories, and consequences
-

@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"Every system connects. The farm feeds the settlements. The settlements trade with factions. The factions remember your bloodline. The soil remembers your crops. The world is one great machine." — Engineer's Manual*
+> *"Every system connects. The farm feeds the settlements. The settlements trade with factions. The factions remember
+your bloodline. The soil remembers your crops. The world is one great machine." — Engineer's Manual*
 
 ---
 
 ## At a Glance
 
-This document describes the runtime architecture of Embers of the Earth: system components, signal flow, data dependencies, and integration points. Written for developers and contributors.
+This document describes the runtime architecture of Embers of the Earth: system components, signal flow, data
+dependencies, and integration points. Written for developers and contributors.
 
 ---
 
@@ -23,12 +25,14 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Central coordinator for game state
 
 **Manages**:
+
 - Day/year/season advancement
 - Save/load state
 - Player reference
 - System initialization
 
 **Signals**:
+
 - `day_advanced(day)`
 - `year_advanced(year)`
 - `season_changed(season)`
@@ -44,12 +48,14 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Coordinating atmosphere systems (music, weather, visuals, journal)
 
 **Manages**:
+
 - Procedural music system
 - Weather system
 - Visual effects system
 - Journal system
 
 **Signals**:
+
 - `weather_changed(weather_type)`
 - `music_mode_changed(mode)`
 - `journal_entry_added(entry)`
@@ -63,12 +69,14 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: NPC management (opinions, memory, schedules)
 
 **Manages**:
+
 - NPC state and opinions
 - Memory system
 - Daily schedules
 - Opinion calculation
 
 **Signals**:
+
 - `npc_opinion_changed(npc_id, target_id, new_opinion)`
 - `npc_aged(npc_id, new_age)`
 
@@ -81,11 +89,13 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Rumor generation and propagation
 
 **Manages**:
+
 - Active rumors list
 - Rumor lifecycle (birth, propagation, decay)
 - Delivery channels (journal, tavern, market, letter, overheard)
 
 **Signals**:
+
 - `new_rumor_available(rumor_text, source, type)`
 - `rumor_propagated(rumor_id, to_settlement)`
 - `rumor_decayed(rumor_id)`
@@ -99,11 +109,13 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Dynamic world event triggering
 
 **Manages**:
+
 - World event definitions
 - Event trigger conditions
 - Event effects (settlement changes, faction changes, rumors)
 
 **Signals**:
+
 - `event_triggered(event_id, event_data)`
 
 ---
@@ -115,11 +127,13 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Dual-path entropy tracking (Order vs Wild)
 
 **Manages**:
+
 - Order and Wild meters (0-100)
 - Milestone tracking (25, 50, 75)
 - Ending triggers (75% threshold)
 
 **Signals**:
+
 - `entropy_changed(order, wild)`
 - `entropy_milestone_reached(type, threshold)`
 - `ending_triggered(ending_type, ending_data)`
@@ -133,6 +147,7 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Generational succession and inheritance
 
 **Manages**:
+
 - Player aging and death
 - Heir selection
 - Trait inheritance
@@ -140,6 +155,7 @@ This document describes the runtime architecture of Embers of the Earth: system 
 - Family tree
 
 **Signals**:
+
 - `player_aged(age)`
 - `player_died(player_data)`
 - `heir_selected(heir_data)`
@@ -155,11 +171,13 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Heirloom management (acquisition, loss, inheritance)
 
 **Manages**:
+
 - Owned heirlooms list
 - Heirloom effects (stat bonuses, faction access)
 - Lost heirlooms tracking
 
 **Signals**:
+
 - `heirloom_acquired(heirloom_id)`
 - `heirloom_lost(heirloom_id)`
 - `heirloom_passed(heirloom_id, from_generation, to_generation)`
@@ -173,12 +191,14 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Tile-based farming system
 
 **Manages**:
+
 - 10×10 grid of tiles
 - Soil types and memory
 - Crop lifecycle (planting, growth, harvest)
 - Soil mood calculation
 
 **Signals**:
+
 - `tile_changed(tile)`
 - `crop_ready(tile)`
 - `soil_mood_changed(tile, old_mood, new_mood)`
@@ -192,12 +212,14 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Production buildings and recipe queues
 
 **Manages**:
+
 - Building placement
 - Recipe queues
 - Input/output conversion
 - Production timing
 
 **Signals**:
+
 - `building_placed(building_id, position)`
 - `recipe_started(building_id, recipe_id)`
 - `recipe_completed(building_id, recipe_id, output)`
@@ -211,12 +233,14 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Overworld travel and settlement management
 
 **Manages**:
+
 - Regions and settlements
 - Travel routing
 - Encounter triggering
 - Settlement economy
 
 **Signals**:
+
 - `travel_started(from, to, days)`
 - `travel_completed(to, days_consumed)`
 - `encounter_triggered(encounter_id)`
@@ -231,12 +255,14 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Generational stat system (Resolve, Mechanica, Soilcraft, Diplomacy, Vigor)
 
 **Manages**:
+
 - Player stats (5 core stats)
 - Stat progression (action-based, no XP bars)
 - Stat inheritance (parent to child)
 - Progression milestones
 
 **Signals**:
+
 - `stat_changed(stat_name, new_value)`
 - `skill_milestone_reached(stat_name, milestone)`
 
@@ -249,11 +275,13 @@ This document describes the runtime architecture of Embers of the Earth: system 
 **Responsibility**: Earned titles and their effects
 
 **Manages**:
+
 - Earned titles list
 - Title requirements checking
 - Title effects (stat bonuses, faction opinions)
 
 **Signals**:
+
 - `title_earned(title_id, title_name)`
 - `title_lost(title_id)`
 
@@ -263,7 +291,7 @@ This document describes the runtime architecture of Embers of the Earth: system 
 
 ### Day Advancement
 
-```
+```text
 GameManager.day_advanced
   → FarmGrid._on_day_advanced (crop growth)
   → ProductionSystem._on_day_advanced (recipe progress)
@@ -277,7 +305,7 @@ GameManager.day_advanced
 
 ### Year Advancement
 
-```
+```text
 GameManager.year_advanced
   → Player._on_year_advanced (aging, death check)
   → NPCSystem._on_year_advanced (NPC aging)
@@ -288,7 +316,7 @@ GameManager.year_advanced
 
 ### Event Triggering
 
-```
+```text
 WorldEventSystem.event_triggered
   → RumorSystem._on_world_event_triggered (rumor generation)
   → NPCSystem._on_world_event_triggered (opinion changes)
@@ -299,7 +327,7 @@ WorldEventSystem.event_triggered
 
 ### Death & Succession
 
-```
+```text
 Player._die
   → LineageSystem._on_player_died (heir selection)
   → HeirloomSystem._on_player_died (heirloom passing)
@@ -315,6 +343,7 @@ Player._die
 **Location**: `data/` directory
 
 **Types**:
+
 - Crops: `data/crops.json`
 - NPCs: `data/npcs/npcs.json`
 - Events: `data/world/events/world_events.json`
@@ -333,6 +362,7 @@ Player._die
 **Format**: Versioned JSON schema
 
 **Structure**:
+
 - Schema version
 - Game state (year, day, season)
 - Player state (name, age, stats, traits, heirlooms)
@@ -347,23 +377,23 @@ Player._die
 
 ### Atmosphere ↔ Gameplay
 
-**Weather** → Farming (crop damage, growth speed)  
-**Music** → Entropy (mode shifts by Order/Wild)  
+**Weather** → Farming (crop damage, growth speed)
+**Music** → Entropy (mode shifts by Order/Wild)
 **Journal** → NPCs (quotes, rumors, events)
 
 ---
 
 ### Systems ↔ Player
 
-**Farming** → Resources → Trade → Marriages  
-**NPCs** → Reputation → Prices → Contracts  
+**Farming** → Resources → Trade → Marriages
+**NPCs** → Reputation → Prices → Contracts
 **Entropy** → Choices → Endings → Epilogue
 
 ---
 
 ### Data ↔ Systems
 
-**JSON** → DataLoader → Systems → Game State  
+**JSON** → DataLoader → Systems → Game State
 **Game State** → SaveSchema → JSON → Persistence
 
 ---
@@ -387,5 +417,5 @@ Player._die
 
 **Cross-References:**
 
-- [File Structure](file_structure.md) • [Modding Guide](modding_guide.md) • [Save System](save_system.md) • [Content Pipelines](content_pipelines.md) • [Game Design](../GAME_DESIGN.md)
-
+- [File Structure](file_structure.md) • [Modding Guide](modding_guide.md) • [Save System](save_system.md) • [Content
+  Pipelines](content_pipelines.md) • [Game Design](../GAME_DESIGN.md)

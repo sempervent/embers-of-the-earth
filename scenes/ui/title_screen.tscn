@@ -52,4 +52,3 @@ horizontal_alignment = 1
 visible = false
 
 [node name="TitleAnimation" type="AnimationPlayer" parent="."]
-

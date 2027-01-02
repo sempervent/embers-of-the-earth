@@ -4,13 +4,15 @@
 
 Build: Early Access • Docs v1.0
 
-> *"Old Mara remembers when your grandfather broke the contract. She remembers everything. The soil remembers. The people remember." — Settlement Wisdom*
+> *"Old Mara remembers when your grandfather broke the contract. She remembers everything. The soil remembers. The
+people remember." — Settlement Wisdom*
 
 ---
 
 ## At a Glance
 
-The NPC and rumor system manages named characters with opinions (-100..+100), daily schedules, memory of past events, and procedural rumor generation/propagation. NPCs remember your bloodline's actions. Rumors spread and fade over time.
+The NPC and rumor system manages named characters with opinions (-100..+100), daily schedules, memory of past events,
+and procedural rumor generation/propagation. NPCs remember your bloodline's actions. Rumors spread and fade over time.
 
 ---
 
@@ -90,6 +92,7 @@ The NPC and rumor system manages named characters with opinions (-100..+100), da
 **Display**: Shown in NPC dialogue panel
 
 **Effects**:
+
 - **Positive (>20)**: Friendly dialogue, better trade prices, offers help
 - **Neutral (-20 to +20)**: Standard dialogue, normal prices
 - **Negative (<-20)**: Hostile dialogue, higher prices, refuses trade
@@ -97,6 +100,7 @@ The NPC and rumor system manages named characters with opinions (-100..+100), da
 ### Memory System
 
 **NPCs Remember**:
+
 - Broken contracts (grandfather's shame)
 - Marriages (faction relationships)
 - Betrayals (shame events)
@@ -117,6 +121,7 @@ The NPC and rumor system manages named characters with opinions (-100..+100), da
 ### Rumor Delivery
 
 **Channels**:
+
 1. **Journal** — Written entries appear in player journal
 2. **Tavern** — Overheard dialogue when visiting tavern
 3. **Market** — NPCs mention rumors during trade
@@ -132,11 +137,13 @@ The NPC and rumor system manages named characters with opinions (-100..+100), da
 ### Birth
 
 **Triggers**:
+
 - World events (settlement burns, faction collapse)
 - Player actions (betrayal, marriage, heirloom loss)
 - Random generation (5% chance per day)
 
 **Initial State**:
+
 - Created at source settlement
 - Decay timer starts (default: 60 days)
 - Propagation chance (30% per day)
@@ -146,6 +153,7 @@ The NPC and rumor system manages named characters with opinions (-100..+100), da
 **Mechanism**: Each day, rumor has 30% chance to spread to adjacent settlement
 
 **Spread Pattern**:
+
 - Settlement A → Settlement B (if connected)
 - Maximum 3 settlements per rumor
 - Each propagation resets decay timer by 20 days
@@ -202,11 +210,13 @@ The NPC and rumor system manages named characters with opinions (-100..+100), da
 - **Rumor Decay**: Days until expiration (default: 60)
 
 **Safe Tweaks**:
+
 - Adjust rumor birth/propagation rates (±5%)
 - Modify decay timer (±10 days)
 - Tune opinion modifiers (±5 points)
 
 **Risky Tweaks**:
+
 - Removing memory system (removes core mechanic)
 - Auto-forgetting all events (breaks immersion)
 
@@ -278,7 +288,7 @@ The NPC and rumor system manages named characters with opinions (-100..+100), da
   "delivery": {
     "method": "tavern",
     "npc": "mara_old",
-    "context": "Old Mara whispers over her ale: 'I remember when your grandfather broke the contract. The Brotherhood never forgets.'"
+    "context": "Old Mara whispers: I remember when your grandfather broke the contract."
   }
 }
 ```
@@ -287,5 +297,5 @@ The NPC and rumor system manages named characters with opinions (-100..+100), da
 
 **Cross-References:**
 
-- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Lineage System](lineage_system.md) • [Player Guide](../PLAYER_GUIDE/marriage_and_factions.md) • [Technical](../TECHNICAL/architecture_overview.md)
-
+- [Game Design](../GAME_DESIGN.md) • [Lore Bible](../LORE_BIBLE.md) • [Lineage System](lineage_system.md) • [Player
+  Guide](../PLAYER_GUIDE/marriage_and_factions.md) • [Technical](../TECHNICAL/architecture_overview.md)
